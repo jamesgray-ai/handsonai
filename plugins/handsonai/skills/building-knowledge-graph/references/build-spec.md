@@ -6,7 +6,7 @@ Read `types.md` at the project root. Fetch the latest OKF spec (https://raw.gith
 
 - A bundle is a folder of markdown files. Every `.md` in it except `index.md` and `log.md` that has YAML frontmatter with a non-empty `type` is a concept; a `.md` without `type` is not a concept (consumers skip it; a validator warns), so every page this graph writes carries `type`. Any file that is not `.md` (a PDF, an image) is an asset: it can be linked, and it is never a concept. `title` and `description` are recommended on every concept. Type names are not registered anywhere; the user chooses them.
 - Links between concepts are ordinary markdown links. Two forms are valid: bundle-absolute, starting with `/` and resolved from the bundle root (`/clients/acme.md`), and relative, resolved from the folder of the page that holds it. This graph uses the bundle-absolute form for every link between concepts, because it survives moving the page that holds the link. Only `[text](target)` links count; `[[wikilinks]]` are not links in OKF. A link asserts a relationship; its kind is conveyed by the surrounding prose (for us: the section heading), not by the link. A link to a page that does not exist yet is legitimate, not an error.
-- `index.md` may appear in any folder and lists contents for progressive disclosure: sections with `* [Title](link) - description` lines. The bundle-root `index.md` may carry frontmatter: `okf_version` (this graph writes only that key; the standard also allows `title`, `description` and `license`, and a regenerated index keeps whatever is there). A subfolder `index.md` has no frontmatter.
+- `index.md` may appear in any folder and lists contents for progressive disclosure: sections with `* [Title](link) - description` lines. The bundle-root `index.md` may carry frontmatter: `okf_version`, `title`, `description` and `license` (this graph writes the first three; a regenerated index keeps whatever is there). A subfolder `index.md` has no frontmatter.
 - `log.md` is a flat list of date-grouped entries, newest first: `## YYYY-MM-DD` headings with `* **Word**: prose` bullets. The bold word (Creation, Update, Ingest, Query, Lint, Deprecation) is a convention. `log.md` has no frontmatter.
 - Provenance: `sources` is a list; each entry has a required `resource` (a URL; a path, where a value starting with `/` resolves from the bundle root and any other from the page's own folder, and a path that leaves the bundle is external, so a consumer will not open it from disk; or a plain descriptor of something that cannot be followed), an optional stable `id`, and an optional `title`. A claim in the body is attributed with a footnote whose label equals a `sources[].id`: `…sharded daily.[^acme-msa-2026]` and `[^acme-msa-2026]: Master services agreement`.
 - Trust: `generated: { by, at }` records who wrote the current content and when; `at` is the last *meaningful* change, so a trivial edit (formatting, whitespace, a link or path repair) does not move it. `verified: { by, at }` (or a list of them) records who confirmed it. Actors: `human:<id>` for people, `process:<id>` for automated processes, `<producer>/<version>` for agents. Trust tier is derived: no `verified` = unverified; non-human verifiers = machine-confirmed; a `human:` verifier = human-reviewed. Only **current** verifications count toward the tier: one whose `at` is at or after the page's `generated.at`. A page rewritten after it was confirmed drops back (a human check no longer counts for text the human has not read) until someone confirms it again; the older `verified` stays in the file as history, and lint reports the page as changed since verified.
@@ -19,7 +19,7 @@ Read `types.md` at the project root. Fetch the latest OKF spec (https://raw.gith
 
 ### `knowledge/SCHEMA.md`
 
-Frontmatter first (it is a concept too), then the rulebook. Fill from `types.md`; the example below shows the shape with the worked example's types. **Replace every Acme-flavoured value with the user's.** `SCHEMA.md` replaces `types.md`, which is deleted after the build, so everything the graph's rules need from `types.md` lands here: each type's definition, `System of record:` line and examples, and every relationship with its sentence, its heading on each side and whether order matters. Record links are not copied here: they exist in `types.md` only to seed each page's `records:` line (or a link in the page's text), and the pages keep them.
+Frontmatter first (it is a concept too), then the rulebook. Fill from `types.md`; the example below shows the shape with the worked example's types. **Replace every Acme-flavoured value with the user's.** `SCHEMA.md` replaces `types.md`, which is deleted after the build, so everything the graph's rules need from `types.md` lands here: the user's questions, each type's definition, `System of record:` line and examples, and every relationship with its sentence, its heading on each side and whether order matters. Record links are not copied here: they exist in `types.md` only to seed each page's `records:` line (or a link in the page's text), and the pages keep them.
 
 ```markdown
 ---
@@ -34,6 +34,12 @@ This bundle follows the Open Knowledge Format (read the latest version at
 https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md
 before setting up or checking this graph). Built to OKF <version the fetched spec declares>.
 Scope: the work of <person | team | company: name>.
+
+## Questions this graph answers
+
+1. Which playbooks did we use on the Acme engagements, and what did we change along the way?
+2. Why did Bowman stop after the data review?
+3. What did we promise each client, and when does it end?
 
 ## Types
 
@@ -161,7 +167,7 @@ declared relationship, and may be one-way.
   individual HR records.
 ```
 
-Each type's `System of record:` line comes from `types.md`. The `## Relationships` list copies `types.md`'s `# How they connect` lines, one per declared relationship, in the same order. On a fresh build, if every type's system is `none`, leave out the four `records:` bullets in Conventions (from "`records:` links a page" through "`records:` is this graph's own frontmatter key"); keep the test, the maintained-claims bullet, and the `System of record:` bullet. Adding the convention to an existing graph (SKILL.md Phase 0) always includes the four bullets, because the user asked for it. Otherwise, in the `records:` example, use the user's system name and keep the link as `<placeholders>`: record links live on the pages, never in `SCHEMA.md`.
+`## Questions this graph answers` copies `types.md`'s `# Questions`, in the user's words and order; leave the section out if `types.md` has none. Each type's `System of record:` line comes from `types.md`. The `## Relationships` list copies `types.md`'s `# How they connect` lines, one per declared relationship, in the same order. On a fresh build, if every type's system is `none`, leave out the four `records:` bullets in Conventions (from "`records:` links a page" through "`records:` is this graph's own frontmatter key"); keep the test, the maintained-claims bullet, and the `System of record:` bullet. Adding the convention to an existing graph (SKILL.md Phase 0) always includes the four bullets, because the user asked for it. Otherwise, in the `records:` example, use the user's system name and keep the link as `<placeholders>`: record links live on the pages, never in `SCHEMA.md`.
 
 ### Concept pages
 
@@ -228,6 +234,8 @@ This graph covers <the work you do | your team's work | the whole company>: <one
 ```markdown
 ---
 okf_version: "0.3"
+title: "Solo AI Practice Knowledge Graph"
+description: "The clients, engagements and playbooks of a solo AI consulting practice. Use it for questions about clients, engagements and playbooks."
 ---
 # Knowledge Graph Index
 
@@ -251,7 +259,7 @@ _None yet._
 * [Schema](/SCHEMA.md) - The types, relationships, and conventions for this knowledge graph.
 ```
 
-Set `okf_version` to the version the fetched spec declares; `"0.3"` if unreachable. One line per page, description copied from its frontmatter.
+Set `okf_version` to the version the fetched spec declares; `"0.3"` if unreachable. `title` is `<Scope name> Knowledge Graph`. `description` is one sentence on what the work is, then "Use it for questions about <the type folder names, in plain words>." Build both from the scope and the types, never by pasting the user's question text, and always write them as double-quoted strings. One line per page, description copied from its frontmatter.
 
 ### `knowledge/log.md`
 
@@ -347,4 +355,4 @@ description: Health-check the knowledge graph. Use when the user says "lint", as
 
 ## Removing `types.md`
 
-After the two skills are written and before the `log.md` Creation entry, compare `types.md` with the `SCHEMA.md` you wrote. Every type in `# The types` has a `### <Type>` entry with the same definition, `System of record:` line and examples; every record link under a type's `Record links:` is on its page, as `records:` or, for a link that needs its `?` part, in the page's text; every line in `# How they connect` appears in `## Relationships` with the same headings and order. Add anything missing to `SCHEMA.md` (a missing record link goes on its page, never in `SCHEMA.md`), then delete `types.md`. If you cannot delete a file, say so and ask the user to delete it. From now on nothing reads `types.md`: `SCHEMA.md` is the only rulebook.
+After the two skills are written and before the `log.md` Creation entry, compare `types.md` with the `SCHEMA.md` you wrote. Every line in `# Questions` appears in `## Questions this graph answers`, in the same order; every type in `# The types` has a `### <Type>` entry with the same definition, `System of record:` line and examples; every record link under a type's `Record links:` is on its page, as `records:` or, for a link that needs its `?` part, in the page's text; every line in `# How they connect` appears in `## Relationships` with the same headings and order. Add anything missing to `SCHEMA.md` (a missing record link goes on its page, never in `SCHEMA.md`), then delete `types.md`. If you cannot delete a file, say so and ask the user to delete it. From now on nothing reads `types.md`: `SCHEMA.md` is the only rulebook.

@@ -167,7 +167,7 @@ Follow `references/interview-guide.md` § Phase 4.
 
 ONLY when the user sends the word **build** as its own message. Construct the graph from `types.md`, following the latest OKF spec (fetch it now; fall back to `references/build-spec.md` § OKF rules if unreachable) and the exact shapes in `references/build-spec.md`:
 
-(a) **The graph**, in `knowledge/`: `SCHEMA.md` with frontmatter (`type: Schema`); a folder per type; every named example seeded as a concept page with `type`, `title`, `description`, `generated`, its declared relationship sections, and bundle-absolute links, plus `records:` where its type declares a system of record and the user gave the record link; `notes/` (empty, with `.gitkeep`); `overview.md`; one `index.md` at the bundle root with `okf_version` as its only frontmatter; `log.md` in OKF §9 form, written last, after (d), naming only what was actually written. Confirm `raw/` exists at the project root; create it if missing (resume and gap-filling modes skip Phase 1).
+(a) **The graph**, in `knowledge/`: `SCHEMA.md` with frontmatter (`type: Schema`); a folder per type; every named example seeded as a concept page with `type`, `title`, `description`, `generated`, its declared relationship sections, and bundle-absolute links, plus `records:` where its type declares a system of record and the user gave the record link; `notes/` (empty, with `.gitkeep`); `overview.md`; one `index.md` at the bundle root with `okf_version`, `title` and `description` as its frontmatter; `log.md` in OKF §9 form, written last, after (d), naming only what was actually written. Confirm `raw/` exists at the project root; create it if missing (resume and gap-filling modes skip Phase 1).
 
 (b) **The standing rules**: about thirty lines at the project root under this platform's name, from the template in `references/build-spec.md`, including the user's actor id.
 
@@ -177,7 +177,7 @@ ONLY when the user sends the word **build** as its own message. Construct the gr
 
 Then report everything you built, grouped as **graph**, **rules**, and **skills**, say where each thing is, and say that `types.md` is now part of `knowledge/SCHEMA.md`.
 
-If the user says the build produced something they did not want and nothing of theirs is in `knowledge/` yet, offer to start the build again: rewrite `types.md` at the project root from `SCHEMA.md` and the seeded pages (their links, as `Pairs:`, and each page's record link from its `records:` line or its text), in the Phase 4 shape, then delete `knowledge/`, fix `types.md` with the user, show it with the Phase 4 line, and build when they send **build**. Replace the `# Knowledge graph` block and the two skills you wrote; never add second copies. Once real content is in the graph, never rebuild; fix the specific thing.
+If the user says the build produced something they did not want and nothing of theirs is in `knowledge/` yet, offer to start the build again: rewrite `types.md` at the project root from `SCHEMA.md` (its questions included) and the seeded pages (their links, as `Pairs:`, and each page's record link from its `records:` line or its text), in the Phase 4 shape, then delete `knowledge/`, fix `types.md` with the user, show it with the Phase 4 line, and build when they send **build**. Replace the `# Knowledge graph` block and the two skills you wrote; never add second copies. Once real content is in the graph, never rebuild; fix the specific thing.
 
 Follow `references/interview-guide.md` § Phase 5.
 
