@@ -6,11 +6,11 @@ howto_steps:
   - name: Open your working folder in a tool that writes files
     text: Claude Code, the Claude desktop app, or the ChatGPT desktop app's Codex view. Open your working folder, ai-workspace, the one that holds registry/ (any folder works if you aren't on the course); the knowledge graph goes beside it. A browser chat window cannot build one.
   - name: Say "Build my knowledge graph."
-    text: Your assistant confirms the folder, looks at what is already there, makes a raw/ folder for your documents, and interviews you about the work you, your team, or your company does (about 30 minutes end to end).
+    text: Your assistant confirms the folder, looks at what is already there, makes a raw/ folder for your documents, and interviews you about the work you, your team, or your company does, starting from the questions you'd love to be able to ask about it.
   - name: Approve the type list, then send the word build
     text: Your assistant proposes four to seven kinds of things and the sentences that connect them, writes them to a blueprint file, types.md, when you approve, and builds the knowledge/ folder only when you send the single word "build". The build moves the blueprint into the graph's rulebook and deletes types.md.
   - name: Run the loop once
-    text: Check the ingest and lint skills load in your tool, then ingest one document, ask one question across a connection, run lint, and confirm one page. Then seed the graph on your real material.
+    text: Check the ingest and lint skills load in your tool, then ingest one document, ask one of your own questions, run lint, and confirm one page. Then seed the graph on your real material.
 ---
 
 Your **knowledge graph** is what your AI reads before it answers a question about your work: your clients, offerings, processes, people, tools, and policies, one Markdown page per concept, linked to each other, written and kept current by your AI assistant. It lives in a `knowledge/` folder on your computer, in an open format called the [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), so it opens in any editor and moves to any tool. Your knowledge graph collects the knowledge that exists in none of your systems of record.
@@ -52,7 +52,7 @@ Before the build there is one more file at the top of the folder: `types.md`, th
 
 Ask of any fact: **is there a system your team already updates when this changes?** Yes → that system owns it; the page links to the record. No → it is your knowledge — meaning, judgment, history, how things connect — and it lives in the graph.
 
-The interview asks this once for each kind of thing. For a client, your CRM already holds the deals and contacts, so the client page keeps what the CRM does not: who really decides, what the client is like to work with, what happened and why. The page links to the CRM record with one extra line at the top, shown here with a fictional record:
+The interview asks this once, after your kinds of things are settled. For a client, your CRM already holds the deals and contacts, so the client page keeps what the CRM does not: who really decides, what the client is like to work with, what happened and why. The page links to the CRM record with one extra line at the top, shown here with a fictional record:
 
 ```
 records: { hubspot: https://app.hubspot.com/contacts/00000000/record/0-2/12345678 }
@@ -71,7 +71,7 @@ The [AI Registry](../ai-registry-setup/) records what you build *with* AI: your 
    Haven't set up the skills yet? Follow [Install the Hands-on AI Plugin](../../ai-workflow-framework/skills/) for your tool, then come back here.
 2. **Your working folder.** Use `ai-workspace`, the working folder you made in the course's Build Your Working Folder lesson, which holds your `registry/`. The graph's `knowledge/` folder goes beside it. Not on the course? Any folder works, on your computer or in a synced cloud-drive folder. Open your AI at the folder's root, not inside `knowledge/`.
 3. **Two or three real documents about your work** handy: a proposal, a client summary, a process doc, a team charter. The skill asks where they are and makes the `raw/` folder for them. Leave out anything with personal data about identifiable people: payroll, health, individual HR records.
-4. **A jotted list** of the five to ten most important named things in your work: clients, products, projects, tools, policies, teams. The interview starts there.
+4. **Three to five questions** you'd love to ask about your work, the kind you'd normally answer by asking around or digging through files, and the named things they're about: clients, products, projects, tools, policies, teams. The interview starts there.
 
 ## What You Need
 
@@ -90,14 +90,14 @@ Your assistant works in phases and never moves on until you say so. Nothing is b
 
 | Phase | What your assistant does | What you do | You know it worked when |
 |---|---|---|---|
-| **Home** | States the folder it is in, your platform, and what is already there (a registry, an earlier graph, a saved type list) | Confirm the folder; give the name it should record you as | It asked a question and created nothing |
+| **Home** | States the folder it is in, your platform, and what is already there (a registry, an earlier graph, a saved type list) | Confirm the folder | It asked a question and created nothing |
 | **Look around** | Makes `raw/`, scans your folder, asks where your documents are, reports what it found | Point it at your documents, or say skip | It said what it found and what it did not, in plain words |
-| **Interview** | Asks which work we are mapping (you, your team, the company), then the named things, who you serve, what repeats, what you look up | Answer as you would to a new hire | Every question was answered or skipped for a stated reason |
-| **Propose types** | Proposes four to seven kinds of things, each with three real examples, refines the list with you, then asks of each: is there a system your team already updates when this changes? | Rename, merge, delete. Push back. Name the system, or say none; paste a record link if you have one | You changed at least one thing on its draft, the list uses your words, and every kind (except Note) has a system or `none` |
-| **Connect them** | Proposes the sentences between the kinds, using your real examples, and asks what you would look up by following each | Confirm, correct, or strike each sentence | Every kept connection has a heading you chose |
+| **Interview** | Asks which work we are mapping (you, your team, the company), then your questions, the named things they're about, who you serve, what repeats; says which of your questions your documents cover and which only you can answer | Answer as you would to a new hire | Every question was answered or skipped for a stated reason |
+| **Propose types** | Proposes four to seven kinds of things, each with three real examples and the questions it is needed for, refines the list with you, then asks once, with its guess for each kind: is there a system your team already updates when this changes? | Rename, merge, delete. Push back. Confirm or correct its guess about your systems | You changed at least one thing on its draft, the list uses your words, and every kind (except Note) has a system or `none` |
+| **Connect them** | Proposes all the sentences between the kinds in one message, using your real examples, each with the question it serves and the heading on each side | Keep, change, or strike any sentence | Every kept connection has a heading you chose |
 | **Approve** | Writes exactly one file, `types.md`, and stops | Say the list is right | One file exists; nothing else has been created |
 | **build** | Constructs `knowledge/`, the rules file, and the two skills, then moves `types.md` into `SCHEMA.md` and deletes it | Send **`build`** as its own message | The folder above exists, with no `types.md`; the report lists graph, rules, skills |
-| **Run the loop** | Checks the ingest and lint skills load in your tool (and helps you add them if not), then guides one ingest, one question, one lint, one confirmed page | Ask for *ingest* by name, or type `/ingest` where your tool has slash commands; drop a document in `raw/`; ask; approve fixes; confirm a page | The ingest skill started; a page changed with a cited claim; the answer named files; the lint report named files; a page shows `verified` |
+| **Run the loop** | Checks the ingest and lint skills load in your tool (and helps you add them if not), then guides one ingest, one of your own questions, one lint, and one confirmed page (asking the name to record you as), and asks you for one answer no document holds | Ask for *ingest* by name, or type `/ingest` where your tool has slash commands; drop a document in `raw/`; ask your question; approve fixes; confirm a page; tell it what you know | The ingest skill started; a page changed with a cited claim; the answer named files; the lint report named files; a page shows `verified` |
 
 While it interviews you, your assistant may show a worked example from a fictional consulting practice. It illustrates the shape of a good answer and is never copied into your graph.
 
