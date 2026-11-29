@@ -70,8 +70,7 @@ One question at a time. Before each, check whether Phase 1 already answered it; 
 
 **1. Scope.** "Are we mapping the work *you* do, your *team's* work, or the *whole company's*? Pick the one you actually make decisions about day to day." Record the answer; Phase 5 writes it on `overview.md`.
 
-**2. Your questions.** "Imagine a colleague who has read every document about your work. What three to five questions would you ask them this month? Questions you'd normally answer by asking around or digging through files are perfect."
-*Why:* "Your questions decide what the graph needs to hold, so we build only what answers them."
+**2. Your questions.** "Imagine a colleague who has read every document about your work. What three to five questions would you ask them this month? Questions you'd normally answer by asking around or digging through files are perfect. Your questions decide what the graph holds, so we build only what answers them."
 
 Thin answers:
 - One question is enough; take it and move on.
