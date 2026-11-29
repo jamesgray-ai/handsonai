@@ -70,7 +70,7 @@ One question at a time. Before each, check whether Phase 1 already answered it; 
 
 **1. Scope.** "Are we mapping the work *you* do, your *team's* work, or the *whole company's*? Pick the one you actually make decisions about day to day." Record the answer; Phase 5 writes it on `overview.md`.
 
-**2. Your questions.** "Imagine a colleague who has read every document about your work. What three to five questions would you ask them this month? Questions you'd normally answer by asking around or digging through files are perfect. Your questions decide what the graph holds, so we build only what answers them." If they jotted questions before the lesson, take them.
+**2. Your questions.** "Your questions decide what the graph holds, so we build only what answers them. Imagine a colleague who has read every document about your work. The best questions are the ones you'd normally answer by asking around or digging through files. What three to five questions would you ask them this month?" If they jotted questions before the lesson, take them.
 
 Thin answers:
 - One question is enough; take it and move on.
@@ -144,7 +144,7 @@ Then:
 > "Acme has two Engagements: the AI Roadmap and the Pilot." For your question 1. Headings: *Engagements* on a Client page, *Client* on an Engagement page. Order: by start date.
 > "The Kickoff Checklist was used in the Acme Pilot." For your question 3. Headings: *Playbooks used* on an Engagement page, *Used in* on a Playbook page. Order: no.
 
-Propose only connections a question needs, or that the user's documents show they rely on; with no questions, the ones the user described. Don't ask which specific items pair up: a pairing the user hasn't confirmed is left `_None yet._` and ingest fills it. End with one question, which is also the approval: "Keep, change or strike any of these? If they're right, along with your kinds of things, say so and I'll write down your list."
+Propose only connections a question needs, or that the user's documents show they rely on; with no questions, the ones the user described. Don't ask which specific items pair up: a pairing the user hasn't confirmed is left `_None yet._` and ingest fills it. End with one question, which is also the approval: "If these and your kinds of things are right, say so and I'll write down your list. Otherwise, which would you keep, change or strike?"
 
 **A connection the user adds:** "Which of your questions needs that link?" (With no questions: "What would you look up by following that link?") If none: "Then we won't record it; it's not a connection you use."
 
