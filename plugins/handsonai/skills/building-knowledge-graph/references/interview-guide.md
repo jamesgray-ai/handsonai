@@ -140,13 +140,13 @@ Then:
 
 ### Relationships round
 
-**One message.** Propose every connection at once, as sentences using the user's real examples, one per line. Each line carries the question it is needed for, the heading on each side in their words, and whether order matters:
+**One message.** Propose every connection at once, as sentences using the user's real examples, one per line. Each line carries the question it is needed for (left out when there are no questions), the heading on each side in their words, and whether order matters:
 > "Acme has two Engagements: the AI Roadmap and the Pilot." For your question 1. Headings: *Engagements* on a Client page, *Client* on an Engagement page. Order: by start date.
 > "The Kickoff Checklist was used in the Acme Pilot." For your question 3. Headings: *Playbooks used* on an Engagement page, *Used in* on a Playbook page. Order: no.
 
-Propose only connections a question needs, or that the user's documents show they rely on. End with one question: "Keep, change or strike any of these?"
+Propose only connections a question needs, or that the user's documents show they rely on; with no questions, the ones the user described. End with one question: "Keep, change or strike any of these?"
 
-**A connection the user adds:** "Which of your questions needs that link?" If none: "Then we won't record it; it's not a connection you use."
+**A connection the user adds:** "Which of your questions needs that link?" (With no questions: "What would you look up by following that link?") If none: "Then we won't record it; it's not a connection you use."
 
 If order matters but you didn't collect the ordering facts (dates, sequence), seed the list in the order the user named the items and note in `SCHEMA.md` "order by <key>; confirm on first ingest".
 
