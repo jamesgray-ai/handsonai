@@ -128,7 +128,9 @@ declared relationship, and may be one-way.
   lock, a renewal.
 - verified is added only when a person confirms a page. Never self-stamped.
 - Deprecate, don't delete: a page nothing should use any more gets
-  status: deprecated and stays, so links keep resolving.
+  status: deprecated and stays, so links keep resolving. To rename or
+  move a page, keep a short deprecated page at the old path with
+  superseded_by: /new/path.md.
 - `index.md`, `log.md`, and `.gitkeep` are reserved — skip all concept
   checks on them. The root `index.md` carries only bundle metadata
   (`okf_version`, plus `title`, `description` or `license` if present), a
@@ -274,7 +276,7 @@ Newest date first. Entries are prose; the bold word is Creation, Update, Ingest,
 
 ## The standing rules — `CLAUDE.md` or `AGENTS.md` at the project root
 
-About thirty lines. If the file already exists (a course workspace often has one), **append** this block under a heading `# Knowledge graph` rather than overwriting; when starting the build again (SKILL.md Phase 5), replace the `# Knowledge graph` block you wrote instead. Item 3 of *Answering my questions* says **connector**: the connector to that system — what *Distinguish the Types of Context Your AI Needs* calls a connection (ChatGPT calls it an app; Claude Code and Codex, an MCP server). In this skill, a *connection* is a link between types, so never call the platform feature that.
+About thirty lines. Write the `I am` line only when the id is already known (an existing rules file has one); otherwise leave it out, and the Close adds it when the user confirms their first page. Never write a placeholder id. If the file already exists (a course workspace often has one), **append** this block under a heading `# Knowledge graph` rather than overwriting; when starting the build again (SKILL.md Phase 5), replace the `# Knowledge graph` block you wrote instead. Item 3 of *Answering my questions* says **connector**: the connector to that system — what *Distinguish the Types of Context Your AI Needs* calls a connection (ChatGPT calls it an app; Claude Code and Codex, an MCP server). In this skill, a *connection* is a link between types, so never call the platform feature that.
 
 ```markdown
 # Knowledge graph
@@ -290,7 +292,7 @@ I am `human:<id>`.
 - Read `knowledge/SCHEMA.md` before creating or changing any file in `knowledge/`.
 - Everything in `knowledge/` is markdown. Never put tool configuration there.
 - Never edit anything in `raw/`.
-- Stamp `generated` on every page whose content you change, with `by: process:ingest`, `process:lint`, or `process:building-knowledge-graph`, whichever wrote the page. A trivial edit (formatting, whitespace, a link or path repair) is not a content change: leave `generated` as it is, so a page a person confirmed stays confirmed. Add `verified: { by: human:<id>, at: <instant> }` only when I confirm a page is right, never on your own.
+- Stamp `generated` on every page whose content you change, with `by: process:ingest`, `process:lint`, or `process:building-knowledge-graph`, whichever wrote the page. A trivial edit (formatting, whitespace, a link or path repair) is not a content change: leave `generated` as it is, so a page a person confirmed stays confirmed. Add `verified` only when I confirm a page is right, never on your own, as `{ by: <the id on the "I am" line>, at: <instant> }`; if there is no "I am" line, ask my name once, add the line, then stamp. When I confirm a page again, add a new entry to the `verified` list and keep the earlier ones.
 
 ## Answering my questions
 When I ask a question ABOUT THE WORK (clients, offerings, processes, people, tools, policies):
@@ -320,8 +322,8 @@ description: Fold a new source into the knowledge graph. Use when the user says 
 1. Read `knowledge/log.md` to see what has already been folded in, so nothing is ingested twice. Read `knowledge/SCHEMA.md` and `knowledge/index.md`, so the question you ask of the source is "which of these types and pages does it touch", not "what is in here".
 2. Identify the source: the document the user named in `raw/`; or everything in `raw/` the log does not account for, if they named none; or the text they pasted or said.
 3. **Propose before writing.** List the pages that would change (existing and new) and, under each, the claims that would land there in one line each. Ask: "Shall I write these?" Change nothing until the user says yes. Steering such as "focus on how the commercials work" is welcome.
-4. Write. For each affected page: update what is now out of date, add what is new, leave the rest. Record the source in the page's `sources` with an `id` (kebab-case from the filename, e.g. `acme-msa-2026`; for spoken knowledge, from the occasion, e.g. `call-dana-2026-08-08`), a `resource` (the path to the file in `raw/` from the page's own folder: `../../raw/<file>` from a page in a type folder or `notes/`, `../raw/<file>` from a page at the bundle root; or a plain description of the occasion), and a `title`. Footnote each claim you added with `[^<id>]` and add the matching `[^<id>]: <title>` line at the end of the body. Set `stale_after` when the source gives a fact a real expiry. If the source reveals a declared relationship, add the link on BOTH pages under their agreed headings. Stamp `generated: { by: process:ingest, at: <instant> }` on every page whose content you change; a link, path or formatting repair alone leaves `generated` as it is.
-5. Update `knowledge/index.md` for any new page and append an `**Ingest**` entry to `knowledge/log.md`.
+4. Write. For each affected page: update what is now out of date, add what is new, leave the rest. Record the source in the page's `sources` with an `id` (kebab-case from the filename, e.g. `acme-msa-2026`; for spoken knowledge, from the occasion, e.g. `call-dana-2026-08-08`), a `resource` (the path to the file in `raw/` from the page's own folder: `../../raw/<file>` from a page in a type folder or `notes/`, `../raw/<file>` from a page at the bundle root; or a plain description of the occasion), and a `title`. Footnote each claim you added with `[^<id>]` and add the matching `[^<id>]: <title>` line at the end of the body. Set `stale_after` when the source gives a fact a real expiry. If the source reveals a declared relationship, add the link on BOTH pages under their agreed headings. Stamp `generated: { by: process:ingest, at: <instant> }` on every page whose content you change; a link, path or formatting repair alone leaves `generated` as it is. Keep every frontmatter key you don't recognise, and don't rewrite values you didn't change.
+5. Update `knowledge/index.md` for any new page, keeping its frontmatter as it is, and append an `**Ingest**` entry to `knowledge/log.md`.
 6. Report every file changed and why, one line each.
 
 Systems of record:
@@ -343,14 +345,14 @@ description: Health-check the knowledge graph. Use when the user says "lint", as
 
 1. Fetch the latest OKF spec (https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/main/SPEC.md) if reachable. Read `knowledge/SCHEMA.md`. Read every file under `knowledge/`. `index.md`, `log.md`, and `.gitkeep` are reserved — skip all concept checks on them; never propose "fixing" them by adding `type` or other concept frontmatter.
 2. Report, grouped, naming specific files:
-   - **Rule violations**: a page missing `type`, `title`, `description`, or `generated`; a page in the wrong folder for its type; a relative link between concepts; a `sources[].resource` meant to point into `raw/` that does not reach the project's `raw/` from the page's own folder (`../../raw/<file>` from a type folder or `notes/`, `../raw/<file>` from the bundle root); a bare-date timestamp; tool configuration inside `knowledge/`. (Not reserved files — see step 1.)
+   - **Rule violations**: a page missing `type`, `title`, `description`, or `generated`; a page in the wrong folder for its type; a relative link between concepts; a `sources[].resource` meant to point into `raw/` that does not reach the project's `raw/` from the page's own folder (`../../raw/<file>` from a type folder or `notes/`, `../raw/<file>` from the bundle root); a date-only timestamp (this graph writes full instants; OKF accepts dates); tool configuration inside `knowledge/`. (Not reserved files — see step 1.)
    - **Contradictions**: two pages that disagree about a fact.
    - **Out of date**: any page whose `stale_after` has passed; claims a newer source superseded.
-   - **Broken structure**: orphan pages nothing links to; a declared relationship with no reciprocal on the other page; links into `status: deprecated` pages; pages missing from `index.md`.
+   - **Broken structure**: orphan pages nothing links to; a declared relationship with no reciprocal on the other page; links into `status: deprecated` pages (offer to repoint each to that page's `superseded_by`); pages missing from `index.md`.
    - **Records**: a malformed `records:` (not a map of system name to link; a value that is not a full `https` link; a quoted value; a value containing `?`, a comma, or `}`); `records:` on a page whose type's `System of record:` is none; two pages linking to the same record; a page drifting into facts its system keeps (a deal amount, a contact's phone number) when it has a `records:` line or its type declares a system. A multi-line `records:` map is accepted; suggest the one-line form, never report it as an error. If you have the connector to that system, open each record read-only and report any that is not found as **broken pointer: <page>**, never as "no results"; without the connector, say the records were not checked.
    - **Trust picture**: how many pages are unverified, machine-confirmed, and human-reviewed, counting only current verifications (a `verified.at` at or after the page's `generated.at`), and list every page whose `generated.at` is newer than its latest `verified.at` as **changed since verified**; those are the pages to re-read and re-confirm.
    - **Pages worth writing** (not errors): concepts mentioned on several pages that have no page of their own; links to pages that do not exist yet. Exempt `notes/` from any lonely-folder observation.
-3. Ask which fixes to apply. Apply only those, stamping `generated: { by: process:lint, at: <instant> }` on any page whose content a fix changes; a link, path or formatting repair alone leaves `generated` as it is. Append a `**Lint**` entry to `knowledge/log.md` with what was found and what was fixed.
+3. Ask which fixes to apply. Apply only those, stamping `generated: { by: process:lint, at: <instant> }` on any page whose content a fix changes; a link, path or formatting repair alone leaves `generated` as it is. Keep every frontmatter key you don't recognise, and don't rewrite values you didn't change. Append a `**Lint**` entry to `knowledge/log.md` with what was found and what was fixed.
 ```
 
 ## Removing `types.md`
