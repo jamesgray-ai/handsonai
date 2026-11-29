@@ -74,8 +74,8 @@ One question at a time. Before each, check whether Phase 1 already answered it; 
 
 Thin answers:
 - One question is enough; take it and move on.
-- Stuck: show the example question from the row of the table below closest to their role, then: "Or tell me about a decision you made last week and what you had to look up."
-- A question about facts a system keeps (an amount, a deal, a contact's details): "That one your <system they named, or: a system like your CRM> answers, and your graph can link to it. What's a question about how things connect or why they happened?" Remember the question for Phase 3's system-of-record message.
+- Stuck: show the example question from a row of the table below in a *neighbouring* field, never their own (an example from their own field gets copied instead of adapted), then: "Or tell me about a decision you made last week and what you had to look up."
+- A question about facts a system keeps (an amount, a deal, a contact's details), in one line with no examples: "That one your <system they named, or: a system like your CRM> answers, and your graph can link to it. What's a question about how things connect or why they happened?" Remember the question for Phase 3's system-of-record message.
 - Nothing at all after that: say "Then we'll start from the things your work runs on," and go on to question 3.
 
 **After the answer, the read-back** (one line, no question; leave it out when the user gave no questions): name which questions the documents from Phase 1 cover and which they don't, and say that what they don't cover is knowledge only the user has, which you'll capture at the end. If Phase 1 read nothing, say instead that none of it is written down yet, so you'll capture it from them. Keep the uncovered questions for the Close.
@@ -88,7 +88,7 @@ Thin answers:
 
 **Probe list** (use it to check for gaps after the five questions; never propose types from it): the people or organizations you serve · the things you deliver · the work that repeats · the tools and systems you rely on · the rules and policies you work under · the assets or places you manage · the projects, cases, or engagements you run. If a family clearly matters to this user and nothing was said about it, ask one question about it. If it does not apply, leave it alone.
 
-**Example rows, shown as illustrations only.** Show at most one row, the closest to the user's role: its question when the user is stuck on question 2, its types only if they ask what a finished list looks like. Never copy one into `types.md`.
+**Example rows, shown as illustrations only.** Show at most one row: for a stuck question 2, a row from a neighbouring field (never the user's own); for what a finished list looks like, only if they ask, the row closest to their role. Never copy one into `types.md`.
 
 | Role | A question they asked | Types that came out of the interview |
 |---|---|---|
