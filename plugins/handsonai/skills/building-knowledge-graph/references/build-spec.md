@@ -292,7 +292,7 @@ I am `human:<id>`.
 - Read `knowledge/SCHEMA.md` before creating or changing any file in `knowledge/`.
 - Everything in `knowledge/` is markdown. Never put tool configuration there.
 - Never edit anything in `raw/`.
-- Stamp `generated` on every page whose content you change, with `by: process:ingest`, `process:lint`, or `process:building-knowledge-graph`, whichever wrote the page. A trivial edit (formatting, whitespace, a link or path repair) is not a content change: leave `generated` as it is, so a page a person confirmed stays confirmed. Add `verified` only when I confirm a page is right, never on your own, as `{ by: <the id on the "I am" line>, at: <instant> }`; if there is no "I am" line, ask my name once, add the line, then stamp. When I confirm a page again, add a new entry to the `verified` list and keep the earlier ones.
+- Stamp `generated` on every page whose content you change, with `by: process:ingest`, `process:lint`, or `process:building-knowledge-graph`, whichever wrote the page. A trivial edit (formatting, whitespace, a link or path repair) is not a content change: leave `generated` as it is, so a page a person confirmed stays confirmed. Add `verified` only when I confirm a page is right, never on your own: an entry `{ by: <the id on the "I am" line>, at: <instant> }` in the page's `verified` list; when I confirm a page again, add a new entry and keep the earlier ones. If there is no "I am" line, ask once for my first name in plain words, form the id yourself as `human:<lowercase-name>` (never ask me to type that form), and add the line ``I am `human:<id>`.`` here, under the opening paragraph.
 
 ## Answering my questions
 When I ask a question ABOUT THE WORK (clients, offerings, processes, people, tools, policies):

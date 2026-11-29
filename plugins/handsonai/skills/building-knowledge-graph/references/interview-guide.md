@@ -144,7 +144,7 @@ Then:
 > "Acme has two Engagements: the AI Roadmap and the Pilot." For your question 1. Headings: *Engagements* on a Client page, *Client* on an Engagement page. Order: by start date.
 > "The Kickoff Checklist was used in the Acme Pilot." For your question 3. Headings: *Playbooks used* on an Engagement page, *Used in* on a Playbook page. Order: no.
 
-Propose only connections a question needs, or that the user's documents show they rely on; with no questions, the ones the user described. End with one question: "Keep, change or strike any of these?"
+Propose only connections a question needs, or that the user's documents show they rely on; with no questions, the ones the user described. Don't ask which specific items pair up: a pairing the user hasn't confirmed is left `_None yet._` and ingest fills it. End with one question, which is also the approval: "Keep, change or strike any of these? If they're right, along with your kinds of things, say so and I'll write down your list."
 
 **A connection the user adds:** "Which of your questions needs that link?" (With no questions: "What would you look up by following that link?") If none: "Then we won't record it; it's not a connection you use."
 
@@ -162,7 +162,7 @@ If the user keeps a relationship in general ("clients have projects") but does n
 
 ## Phase 4 — Approve
 
-**Trigger:** the user says the list is right, explicitly. This comes after the relationships round; the approval covers types and connections together.
+**Trigger:** the user says the list is right, explicitly, usually in reply to the relationships message's closing question ("keep them all" counts). This comes after the relationships round; the approval covers types and connections together.
 
 **What to write:** exactly one file, `types.md`, at the project root, in this shape:
 
