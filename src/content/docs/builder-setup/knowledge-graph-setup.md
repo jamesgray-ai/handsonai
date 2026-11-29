@@ -119,7 +119,7 @@ An example question: *"Where does the Acme deal stand?"* Your assistant opens `k
 
 Tell your AI: *Use the building-knowledge-graph skill to upgrade my knowledge graph.* It checks what's out of date and brings it up to date in one go, then lists what it changed. Depending on when you built your graph, that can mean:
 
-- **Records:** pages can link to their record in a system of record, like your CRM, and the facts that system keeps stay there. It asks which system keeps each kind of thing, because only you know.
+- **Records:** pages can link to their record in a system of record, like your CRM, and the facts that system keeps stay there. It asks once which system keeps each kind of thing, with its guess for you to confirm, because only you know.
 - **Format:** the graph moves to the current version of the Open Knowledge Format (0.3). If `knowledge/index.md` says `okf_version: "0.2"` at the top, or no version, you need this. Fixing the paths that point into `raw/` doesn't count as changing your pages, so they keep their confirmations.
 - **Answers:** beside each page it cites, your assistant notes when that page isn't confirmed yet, has changed since you confirmed it, or is due for a check.
 - **Old file:** it deletes a leftover `types.md`. Your rulebook, `knowledge/SCHEMA.md`, is the copy it keeps up to date.

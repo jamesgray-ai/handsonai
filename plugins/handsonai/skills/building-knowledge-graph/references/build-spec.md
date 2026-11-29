@@ -276,7 +276,7 @@ Newest date first. Entries are prose; the bold word is Creation, Update, Ingest,
 
 ## The standing rules — `CLAUDE.md` or `AGENTS.md` at the project root
 
-About thirty lines. Write the `I am` line only when the id is already known (an existing rules file has one); otherwise leave it out, and the Close adds it when the user confirms their first page. Never write a placeholder id. If the file already exists (a course workspace often has one), **append** this block under a heading `# Knowledge graph` rather than overwriting; when starting the build again (SKILL.md Phase 5), replace the `# Knowledge graph` block you wrote instead. Item 3 of *Answering my questions* says **connector**: the connector to that system — what *Distinguish the Types of Context Your AI Needs* calls a connection (ChatGPT calls it an app; Claude Code and Codex, an MCP server). In this skill, a *connection* is a link between types, so never call the platform feature that.
+About thirty lines. The block has no `I am` line. Add ``I am `human:<id>`.`` as its own paragraph right after the block's opening paragraph only when the id is already known (an existing rules file has one); otherwise the Close adds it there when the user confirms their first page. Never write a placeholder id. If the file already exists (a course workspace often has one), **append** this block under a heading `# Knowledge graph` rather than overwriting; when starting the build again (SKILL.md Phase 5), replace the `# Knowledge graph` block you wrote instead. Item 3 of *Answering my questions* says **connector**: the connector to that system — what *Distinguish the Types of Context Your AI Needs* calls a connection (ChatGPT calls it an app; Claude Code and Codex, an MCP server). In this skill, a *connection* is a link between types, so never call the platform feature that.
 
 ```markdown
 # Knowledge graph
@@ -286,13 +286,11 @@ about the work itself, one concept per file, following the Open Knowledge
 Format. `knowledge/SCHEMA.md` is the rulebook. `raw/` at the project root
 holds source documents: read them, never edit them.
 
-I am `human:<id>`.
-
 ## Rules
 - Read `knowledge/SCHEMA.md` before creating or changing any file in `knowledge/`.
 - Everything in `knowledge/` is markdown. Never put tool configuration there.
 - Never edit anything in `raw/`.
-- Stamp `generated` on every page whose content you change, with `by: process:ingest`, `process:lint`, or `process:building-knowledge-graph`, whichever wrote the page. A trivial edit (formatting, whitespace, a link or path repair) is not a content change: leave `generated` as it is, so a page a person confirmed stays confirmed. Add `verified` only when I confirm a page is right, never on your own: an entry `{ by: <the id on the "I am" line>, at: <instant> }` in the page's `verified` list; when I confirm a page again, add a new entry and keep the earlier ones. If there is no "I am" line, ask once for my first name in plain words, form the id yourself as `human:<lowercase-name>` (never ask me to type that form), and add the line ``I am `human:<lowercase-name>`.`` here, under the opening paragraph.
+- Stamp `generated` on every page whose content you change, with `by: process:ingest`, `process:lint`, or `process:building-knowledge-graph`, whichever wrote the page. A trivial edit (formatting, whitespace, a link or path repair) is not a content change: leave `generated` as it is, so a page a person confirmed stays confirmed. Add `verified` only when I confirm a page is right, never on your own: an entry `{ by: <the id on the "I am" line>, at: <instant> }` in the page's `verified` list; when I confirm a page again, add a new entry and keep the earlier ones (if `verified` is a single `{ by, at }` map, turn it into a one-item list first). If there is no "I am" line, ask once for my first name in plain words, form the id yourself as `human:<lowercase-name>` (never ask me to type that form), and add the line ``I am `human:<lowercase-name>`.`` here, under the opening paragraph.
 
 ## Answering my questions
 When I ask a question ABOUT THE WORK (clients, offerings, processes, people, tools, policies):

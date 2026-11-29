@@ -48,7 +48,7 @@ Two words you will use constantly, and how to explain them if asked: a **type** 
 **Opening question:** "Do you have two or three documents that describe your work — a proposal, a client summary, a process doc, a team charter? Tell me where they are, drop them into the `raw/` folder I just made, or say skip and I'll learn it all from the interview."
 
 **Follow-ups:**
-- If your platform has connectors, saved memory, or another folder in the session: "I can also look at <your Drive | your email | what I remember from earlier conversations | the other folder open in this session> for the names of clients, projects, offerings, and processes. Want me to?" Describe what you would look for, not which files; never look without a yes.
+- If your platform has connectors, saved memory, or another folder in the session, fold the offer into the opening question as one more option, not a second question: "…or say skip and I'll learn it all from the interview. I can also look at <your Drive | your email | what I remember from earlier conversations | the other folder open in this session> for the names of clients, projects, offerings and processes, if you'd like." Describe what you would look for, not which files; never look without a yes.
 - If the user drops files in `raw/`: read them now.
 
 **Report, in plain words**, in this shape:
@@ -118,7 +118,7 @@ Always include:
 **Then say:** "This is a draft we refine together. Rename anything that isn't a word you actually use. Tell me which to merge, drop, or add."
 
 **Pushback lines** (use them; the user needs to be challenged):
-- Over-modeling: "None of your questions need Vendor on its own, and you named only one. Until that changes, Vendor is a line on the pages that use it. Fold it in?"
+- Over-modeling: "None of your questions need Vendor on its own, and you named only one. Until that changes, Vendor is a line on the pages that use it. Fold it in?" (With no questions: "You named one Vendor. Until there are three, Vendor is a line on the pages that use it. Fold it in?")
 - Homeless item: "You mentioned the quarterly board deck twice and it has no home on this list. Is it a Deliverable, or a Note?"
 - Consultant word: "Would you say 'Engagement' to a colleague, or 'project'? Let's use your word."
 - Same-shape pages: "Client and Partner look identical on the page. Same kind with a label, or genuinely different?"
@@ -130,11 +130,11 @@ Always include:
 Once the types are right, one message. Note and Overview are always `none` and are not listed. It carries, in this order:
 1. The test: "One more check, and it decides what goes on your pages. Ask of any fact: **is there a system your team already updates when this changes?** Yes → that system keeps it, and your page links to the record. No → it's your knowledge — meaning, judgment, history, how things connect — and it lives in your graph."
 2. If a question was redirected in Phase 2, one line naming it: "Your question about <it> is one <system> answers."
-3. Your guess, one line per type: `<Type>: <system> keeps <the facts>` for a system the user has named in this session, and `<Type>: none` for every other type. Never guess a system the user hasn't named.
+3. Your guess, one line per type: `<Type>: <system> keeps <the facts you'd expect>` for a system the user has named in this session (`<Type>: <system>` when you can't tell what it keeps), and `<Type>: none` for every other type. Never guess a system the user hasn't named.
 4. One question: "Is that right, or does another system keep any of these?"
 
 Then:
-- **A system confirmed or added:** if the user named the system but not the facts it keeps, ask once which facts ("a deal, a contact, an invoice?"). Record `System of record: <name> (<the facts it keeps>)`. The type stays: its pages keep what no system holds and link to their record later; the ingest skill proposes those links.
+- **A system confirmed or added:** record the facts the user confirmed. If no facts were confirmed for it, ask once which facts ("a deal, a contact, an invoice?"). Record `System of record: <name> (<the facts it keeps>)`. The type stays: its pages keep what no system holds and link to their record later; the ingest skill proposes those links.
 - **No such system at all:** every type is `none`; say "Then everything lives in the graph, and there's nothing else to set up." Don't mention records again.
 - Don't ask for record links. If the user pastes some anyway, keep them for Phase 4, stripping anything from a `?` onward. If a link doesn't work without its `?` part, say: "That system's record links only work with the part after the `?`, so I can't store them as links in the page's frontmatter. I'll put the link in the page's text instead."
 
@@ -142,7 +142,7 @@ Then:
 
 **One message.** Propose every connection at once, as sentences using the user's real examples, one per line. Each line carries the question it is needed for (left out when there are no questions), the heading on each side in their words, and whether order matters:
 > "Acme has two Engagements: the AI Roadmap and the Pilot." For your question 1. Headings: *Engagements* on a Client page, *Client* on an Engagement page. Order: by start date.
-> "The Kickoff Checklist was used in the Acme Pilot." For your question 3. Headings: *Playbooks used* on an Engagement page, *Used in* on a Playbook page. Order: no.
+> "The Kickoff Checklist was used in the Acme Pilot." For your question 1. Headings: *Playbooks used* on an Engagement page, *Used in* on a Playbook page. Order: no.
 
 Propose only connections a question needs, or that the user's documents show they rely on; with no questions, the ones the user described. Don't ask which specific items pair up: a pairing the user hasn't confirmed is left `_None yet._` and ingest fills it. End with one question, which is also the approval: "If these and your kinds of things are right, say so and I'll write down your list. Otherwise, which would you keep, change or strike?"
 

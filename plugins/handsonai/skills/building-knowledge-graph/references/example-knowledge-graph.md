@@ -81,7 +81,8 @@ title: Acme Manufacturing
 description: Mid-market logistics manufacturer, client since 2024.
 records: { hubspot: https://app.hubspot.com/contacts/00000000/record/0-2/12345678 }
 generated: { by: process:ingest, at: 2026-09-21T15:10:00Z }
-verified: { by: human:jamesgray, at: 2026-09-21T15:20:00Z }
+verified:
+  - { by: human:jamesgray, at: 2026-09-21T15:20:00Z }
 stale_after: 2027-03-31T00:00:00Z
 sources:
   - id: acme-msa-2026
