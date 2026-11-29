@@ -99,7 +99,7 @@ Thin answers:
 | Nonprofit director | Which funders care most about the literacy program, and why did the spring campaign fall short? | Program, Funder, Partner, Campaign, Policy |
 | E-commerce operator | Why did we drop the wholesale channel, and which suppliers did that affect? | Product, Supplier, Channel, Campaign, Standard Operating Procedure |
 
-**Stalled-interview fallback** (only if the user cannot get started after five minutes): "Let's start from four kinds that fit almost any work and correct them: **Offerings** (what you deliver), **People you serve** (use your own word: clients, patients, members), **Processes** (the work that repeats), and **Notes** (what you've learned that doesn't belong anywhere else yet). Which of these are wrong for you, and what's missing?"
+**Stalled-interview fallback** (only if the user still cannot get started after the thin-answer lines in question 2 and the named-things question): "Let's start from four kinds that fit almost any work and correct them: **Offerings** (what you deliver), **People you serve** (use your own word: clients, patients, members), **Processes** (the work that repeats), and **Notes** (what you've learned that doesn't belong anywhere else yet). Which of these are wrong for you, and what's missing?"
 
 **What to write:** nothing.
 
@@ -109,8 +109,8 @@ Thin answers:
 
 ### Types round
 
-**Propose** 4–7 types in this shape, one block per type, with three real named examples (two if that is genuinely all there are — see the pushback line below):
-> **Client** — an organization you do paid work for. Real ones you mentioned: Acme Manufacturing, Bowman Foods, Reston Health.
+**Propose** 4–7 types in this shape, one block per type, with three real named examples (two if that is genuinely all there are — see the pushback line below) and the user's questions it is needed for (leave that part out if the user gave no questions):
+> **Client** — an organization you do paid work for. Real ones you mentioned: Acme Manufacturing, Bowman Foods, Reston Health. Needed for your questions 1 and 3.
 
 Always include:
 > **Note** — anything you learn that doesn't belong to one of the others yet, and answers worth keeping. Starts empty; that's expected.
@@ -118,37 +118,41 @@ Always include:
 **Then say:** "This is a draft we refine together. Rename anything that isn't a word you actually use. Tell me which to merge, drop, or add."
 
 **Pushback lines** (use them; the user needs to be challenged):
-- Over-modeling: "You named one Vendor. Until there are three, Vendor is a line on the pages that use it, not a kind of its own. Fold it in?"
+- Over-modeling: "None of your questions need Vendor on its own, and you named only one. Until that changes, Vendor is a line on the pages that use it. Fold it in?"
 - Homeless item: "You mentioned the quarterly board deck twice and it has no home on this list. Is it a Deliverable, or a Note?"
 - Consultant word: "Would you say 'Engagement' to a colleague, or 'project'? Let's use your word."
 - Same-shape pages: "Client and Partner look identical on the page. Same kind with a label, or genuinely different?"
 
-**Then the system-of-record test, once per type** (Note and Overview are always `none`; don't ask about them). Say first: "One more test for each kind, and it decides what goes on its pages. Ask of any fact: **is there a system your team already updates when this changes?** Yes → that system owns it; the page links to the record. No → it is your knowledge — meaning, judgment, history, how things connect — and it lives in the graph." Then, per type: "When something about one of your <type, in their words> changes, is there a system your team already updates? A CRM, an accounting tool, a booking system?" For a client-like type, if the answer is unsure, probe once: "a deal, a contact, an invoice?"
-
-- **Yes:** ask which facts it keeps ("HubSpot: deals, contacts, invoices") and record `System of record: <name> (<the facts it keeps>)`. The type stays: its pages keep what no system holds — who really decides, what they're like to work with, history, how things connect — and link to their record; the facts the system keeps stay out of the pages. Then: "If you have the links to those records handy, open each one, copy the address, and paste it here; I'll put each on its page. If not, skip it; the ingest skill can propose them later." Strip anything from a `?` onward. If a link doesn't work without its `?` part, say: "That system's record links only work with the part after the `?`, so I can't store them as links in the page's frontmatter. I'll put the link in the page's text instead." If the user mentions reading those records from here, explain once: "If your AI has the connector to that system — what *Distinguish the Types of Context Your AI Needs* calls a connection (ChatGPT calls it an app; Claude Code and Codex, an MCP server) — I can read a linked record when a question needs it. I won't change anything in it."
-- **No:** record `System of record: none`. Everything about that type lives on its pages.
-- **No such system at all:** every type is `none`; say "Then everything lives in the graph, and there's nothing else to set up." Collect no links and don't mention `records:` again.
-
 **Iterate** until the user says the types are right. Ask explicitly: "Are the types right?"
+
+### The system-of-record question (once, for all types)
+
+Once the types are right, one message. Note and Overview are always `none` and are not listed. It carries, in this order:
+1. The test: "One more check, and it decides what goes on your pages. Ask of any fact: **is there a system your team already updates when this changes?** Yes → that system keeps it, and your page links to the record. No → it's your knowledge — meaning, judgment, history, how things connect — and it lives in your graph."
+2. If a question was redirected in Phase 2, one line naming it: "Your question about <it> is one <system> answers."
+3. Your guess, one line per type: `<Type>: <system> keeps <the facts>` for a system the user has named in this session, and `<Type>: none` for every other type. Never guess a system the user hasn't named.
+4. One question: "Is that right, or does another system keep any of these?"
+
+Then:
+- **A system confirmed or added:** if the user named the system but not the facts it keeps, ask once which facts ("a deal, a contact, an invoice?"). Record `System of record: <name> (<the facts it keeps>)`. The type stays: its pages keep what no system holds and link to their record later; the ingest skill proposes those links.
+- **No such system at all:** every type is `none`; say "Then everything lives in the graph, and there's nothing else to set up." Don't mention records again.
+- Don't ask for record links. If the user pastes some anyway, keep them for Phase 4, stripping anything from a `?` onward. If a link doesn't work without its `?` part, say: "That system's record links only work with the part after the `?`, so I can't store them as links in the page's frontmatter. I'll put the link in the page's text instead."
 
 ### Relationships round
 
-**Say first:** "Now the sentences that connect them. I'll say what I think is true using your real examples; you correct me."
+**One message.** Propose every connection at once, as sentences using the user's real examples, one per line. Each line carries the question it is needed for, the heading on each side in their words, and whether order matters:
+> "Acme has two Engagements: the AI Roadmap and the Pilot." For your question 1. Headings: *Engagements* on a Client page, *Client* on an Engagement page. Order: by start date.
+> "The Kickoff Checklist was used in the Acme Pilot." For your question 3. Headings: *Playbooks used* on an Engagement page, *Used in* on a Playbook page. Order: no.
 
-**Propose** connections as sentences, one per line, using named examples:
-> "Acme has two Engagements: the AI Roadmap and the Pilot."
-> "The Kickoff Checklist was used in the Acme Pilot."
-> "Priya is the sponsor at Acme."
+Propose only connections a question needs, or that the user's documents show they rely on. End with one question: "Keep, change or strike any of these?"
 
-**For each sentence the user keeps, ask the earn-its-place question:** "What would you look up by following that link?" If they cannot answer, drop it: "Then we won't record it; it's not a connection you use."
+**A connection the user adds:** "Which of your questions needs that link?" If none: "Then we won't record it; it's not a connection you use."
 
-**Then agree the heading on each side, in their words:** "On a Client page that's a section called *Engagements*. On an Engagement page, a section called *Client*. Good names, or would you call them something else?"
-
-**Ask about order once per relationship where it could matter:** "Does the order of those matter, like steps or a timeline? If so I'll keep the list in order and say so in the rulebook." If order matters but you didn't collect the ordering facts (dates, sequence), seed the list in the order the user named the items and note in `SCHEMA.md` "order by <key>; confirm on first ingest".
+If order matters but you didn't collect the ordering facts (dates, sequence), seed the list in the order the user named the items and note in `SCHEMA.md` "order by <key>; confirm on first ingest".
 
 If the user keeps a relationship in general ("clients have projects") but does not confirm a specific pairing, record the relationship in `types.md` and `SCHEMA.md` and leave the link sections `_None yet._` on the pages; never guess a pairing.
 
-**Cap:** one to three relationships per type. If the user wants more, use the earn-its-place question again.
+**Cap:** one to three relationships per type. If the user wants more, ask which question needs each.
 
 **Example to show:** the `# How they connect` section inside the `types.md` block in `references/example-knowledge-graph.md` (§ "types.md"), only if asked.
 
@@ -163,6 +167,12 @@ If the user keeps a relationship in general ("clients have projects") but does n
 **What to write:** exactly one file, `types.md`, at the project root, in this shape:
 
 ```markdown
+# Questions
+
+1. Which playbooks did we use on the Acme engagements, and what did we change along the way?
+2. Why did Bowman stop after the data review?
+3. What did we promise each client, and when does it end?
+
 # The types
 
 ## Client
@@ -192,7 +202,7 @@ Examples: none yet
   Pairs: Acme AI Roadmap uses Kickoff Checklist, Discovery Interview
 ```
 
-A relationship's `Pairs:` line lists the specific pairings the user confirmed, so the build can link the pages; leave it out when none was confirmed. Every type carries a `System of record:` line, `none` included. Record links the user pasted go at the end of the matching type's section, one per line, under `Record links:` (`- Acme Manufacturing: https://app.hubspot.com/contacts/00000000/record/0-2/12345678`); leave the heading out when there are none.
+`# Questions` holds the user's questions in their words, numbered as in the interview; leave the section out if they gave none. A relationship's `Pairs:` line lists the specific pairings the user confirmed, so the build can link the pages; leave it out when none was confirmed. Every type carries a `System of record:` line, `none` included. Record links the user pasted go at the end of the matching type's section, one per line, under `Record links:` (`- Acme Manufacturing: https://app.hubspot.com/contacts/00000000/record/0-2/12345678`); leave the heading out when there are none.
 
 **Then say:** "That's your blueprint. Read it once, top to bottom. When I build, everything in it moves into your graph's rulebook and this file is deleted, so there's only one copy to keep up to date. When you're ready for me to build the graph from it, send the single word **build** on its own."
 
