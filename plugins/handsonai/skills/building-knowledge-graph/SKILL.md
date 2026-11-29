@@ -19,7 +19,7 @@ description: >
 
 # Building Knowledge Graph
 
-Build the user's knowledge graph: a `knowledge/` folder of markdown concept pages about the work a person, a team, or a company does, that the AI maintains from now on. The pattern is Andrej Karpathy's LLM wiki (three layers: raw sources, the wiki, the schema; three operations: ingest, query, lint). The file format is the Open Knowledge Format (OKF), an open standard first published by Google and now developed in its own repository (version 0.3). This is a ~30-minute guided build that ends with a small real graph and all three operations run once against it.
+Build the user's knowledge graph: a `knowledge/` folder of markdown concept pages about the work a person, a team, or a company does, that the AI maintains from now on. The pattern is Andrej Karpathy's LLM wiki (three layers: raw sources, the wiki, the schema; three operations: ingest, query, lint). The file format is the Open Knowledge Format (OKF), an open standard first published by Google and now developed in its own repository (version 0.3). This is a guided build that ends with a small real graph and all three operations run once against it.
 
 Ground yourself in two sources before Phase 5, and read the latest version of each rather than working from memory:
 
@@ -68,7 +68,7 @@ On any other tool that writes files, use `AGENTS.md` and `.agents/skills/`, and 
 
 We work in phases with stop-gates. Announce each phase as you reach it. Never move to a later phase until the user says so, and build nothing until the user sends the single word **build** as its own message.
 
-## Phase 0 — Home and boundaries (2 min). Create nothing.
+## Phase 0 — Home and boundaries. Create nothing.
 
 1. State the full path of the folder you are working in and ask the user to confirm it is the **project folder**: the one that will hold the standing-rules file, the skills folder, `raw/`, and `knowledge/`. The graph goes in a `knowledge/` subfolder; the machinery goes at the root. When the user works with the AI Workflow Framework, the project folder is their working folder, the one that holds `registry/` and `framework/` (`ai-workspace` unless they keep another), so `knowledge/` sits beside them. If the user is inside a `knowledge/` folder already, tell them to reopen one level up.
 2. State the platform and therefore which rules-file and skills-folder names apply.
@@ -78,7 +78,7 @@ We work in phases with stop-gates. Announce each phase as you reach it. Never mo
    - `knowledge/SCHEMA.md` present → **gap-filling mode.** Read `SCHEMA.md`. List which types have no pages, which declared relationships have no reciprocal, and which structural files are missing (`overview.md`, `index.md`, `log.md`, `notes/`), alongside what is missing. Offer to fill only those gaps, structural files included. Never rewrite `SCHEMA.md`, never rebuild. Run the relationships round of Phase 3 only for any new type. Then check the four upgrades in § Upgrading an existing graph below.
    - `types.md` present but no `knowledge/` → **resume mode.** Show the list and ask: "Want to revise the list first, or go straight to the build step? (When you're ready to build, send the single word **build**.)"
    - None of these → fresh build from Phase 1.
-5. If the standing-rules file already has an "I am `human:<id>`" line, use that id and don't ask; say once, in plain words, "I'll record pages you confirm as verified by <name>; tell me if that's not you." Otherwise ask once for the user's first name or handle, in plain words ("What name should I record when you confirm a page is right? Your first name is fine."). Form the actor id yourself as `human:<lowercase-slug>` (Pat → `human:pat`) and never ask the user to type that form. Phase 5 writes it into the standing-rules file so every future session stamps `verified` with the same id.
+5. Ask for no name here. The name recorded when the user confirms a page is asked at the Close (step 5), the first time it means something; an existing "I am `human:<id>`" line is reused there without asking.
 6. Never invoke `scaffolding-registry` or `indexing-registry` from this skill; they belong to a different bundle.
 
 
@@ -117,49 +117,51 @@ Only the records upgrade can still ask the user anything, and only the system-of
 
 Follow `references/interview-guide.md` § Phase 0.
 
-## Phase 1 — Look around first (3 min)
+## Phase 1 — Look around first
 
-1. **Give the roadmap and the explainer before anything else.** Most users have not read the lesson, and a rule or a folder is a cold first thing to receive. Say, in this order and in your own words close to these:
-   - *Here is how the next half hour goes. I need to learn what your work runs on: the clients, offerings, processes, tools, and policies you make decisions about every week. There are two ways I can learn that: I can read what you already have, and I can ask you. Reading first is worth it, because a proposal or a process doc names the real things in your business better than anyone can from memory, and it gives every page I write a source to point back to. So I look around first, then ask about what I could not find, then propose the kinds of things your work runs on and how they connect. The only thing I create before you approve anything is a `raw/` folder for your documents; I build nothing else until you send the word **build**.*
-   - The sixty-second explainer, about their business: *Your business runs on a few kinds of things, and real ones of each. Clients is a kind; Acme is a real one. Offerings is a kind; the AI roadmap you sell is a real one. Processes is a kind; your onboarding checklist is a real one. You already name the real ones every week. We list those first, work out which kinds they belong to, then connect the kinds with sentences you already say, like "Acme is on the pilot" or "the onboarding checklist runs at every kickoff." That is the graph: your business written down as the things it runs on and how they connect, so I can answer questions about it from your own pages.*
-2. State the privacy line once, before reading anything: *Nothing with personal data about identifiable people goes into the graph: no payroll, no health records, no individual HR files, whichever way it would arrive.*
+1. **Give the short opener before anything else** (`references/interview-guide.md` § Phase 1): what happens, in the order it happens, and that nothing but `raw/` is created until the user sends **build**. Most users have not read the lesson; keep it to the opener.
+2. State the privacy line once, before reading anything.
 3. **Create `raw/` at the project root now, automatically**, and say so in one line. This is the single exception to Phase 0's "create nothing", and it happens whether or not the user has documents yet.
 4. Scan the whole project folder for anything readable about the work: README files, SOPs, process guides, proposals, requirements files from earlier framework steps, transcripts, spreadsheet names. Do not read `registry/` as evidence about the work; it is about AI builds.
-5. Ask one question: *"Do you have two or three documents that describe your work — a proposal, a client summary, a process doc, a team charter? Tell me where they are, drop them into the `raw/` folder I just made, or say skip and I will learn it all from the interview."* If your platform can reach other systems (a Drive or email connector, saved memory), offer to look there too, describing what you would look for in plain words rather than listing file names, and never look without a yes.
+5. Ask once for two or three documents that describe the work: where they are, dropped into `raw/`, or skip. If your platform can reach other systems (a Drive or email connector, saved memory), offer to look there too, describing what you would look for in plain words rather than listing file names, and never look without a yes.
 6. Report in plain words: what the work appears to be, and which named things (clients, offerings, tools, processes, people, policies) appear and where. State honestly what was found and what was not. If nothing was found, say so in one line and go to Phase 2. Never present a guess as something you read. Never invent facts about the work.
 
 Follow `references/interview-guide.md` § Phase 1.
 
-## Phase 2 — Interview, concrete first (7 min)
+## Phase 2 — Interview, starting from the user's questions
 
 One question at a time. Skip any question Phase 1 already answered, and say that you are skipping it and why. Wording is for someone who has never heard the word *graph*: say "kinds of things" before "types" and "the real ones" before "concepts". The interview must work for any role or industry: a fractional CFO, an HR lead, a product manager, a clinic operations lead, a nonprofit director, an e-commerce operator.
 
-0. The explainer was given in Phase 1; do not repeat it. If the user seems lost, restate it in one sentence.
+0. The opener was given in Phase 1; do not repeat it. If the user seems lost, restate it in one sentence.
 1. **Scope:** the work *you* do, your *team's* work, or the *whole company's*?
-2. The 5–10 most important named things in that work.
-3. Who you do the work for, and what you deliver to them.
-4. What work repeats in a typical week or month.
-5. What you wish you could look up when making a decision.
+2. **Their questions:** three to five questions they would love to be able to ask about that work. One is enough to go on.
+3. **Named things:** the real ones those questions are about, plus any other names that matter.
+4. Who you do the work for, and what you deliver to them.
+5. What work repeats in a typical week or month.
 
-The question *what lives only in your head or in scattered documents* is not a type-finder; it is asked at the Close, as the first knowledge to dictate into the graph.
+The questions are the backbone of the rest of the build. Keep each one in the user's words. Phase 3 traces every type and every link to a question, Phase 4 records them in `types.md`, and the Close asks one of them and fills the ones no document answers.
 
-Follow `references/interview-guide.md` § Phase 2, including the probe list and the six example type lists (shown, never copied).
+A question about facts a system keeps (an amount, a deal, a contact's details) is not recorded as a question: redirect it once and ask for a question about how things connect or why they happened, and remember it for the system-of-record question in Phase 3.
 
-## Phase 3 — Propose and iterate: types, then relationships (8 min)
+After the user gives their questions, say in one line, without asking anything, which of them the documents from Phase 1 cover and which only the user can answer. The ones only the user can answer are the knowledge that lives in their head; the Close asks for it by name. This is not a way to find types: what lives only in someone's head almost always belongs on pages of the types the questions already need, or in a Note.
 
-**Types round (5 min).** Propose 4–7 types drawn from Phases 1 and 2. For each: a type name in the user's own words, a one-line definition, and three real named examples the user mentioned (two if that is genuinely all there are — see the pushback line in `references/interview-guide.md`). Refine in rounds: the user renames, merges, deletes, and adds; you challenge. Push back if the user over-models: every type must earn its place with real examples, and a type that cannot name three real ones today is a field on some other type or a note. Flag anything from the interview that has no home on the list. Use the user's words, never consultant words. **`Note` is always on the list** and is exempt from the three-examples rule: it holds filed answers, syntheses, and knowledge that belongs to no other type yet. Then ask the system-of-record test for each type except Note: *is there a system your team already updates when this changes?* Yes → that system owns those facts: record the system and which facts it keeps; the type stays, its pages keep what no system holds (meaning, judgment, history, how things connect) and link to their record; collect any record links the user pastes. No → the type's system is `none`. A user with no such system answers `none` for every type, and the build proceeds with no `records:` line on any page. Create no files while iterating. Iterate until the user says the types are right. Ask explicitly: "Are the types right?"
+Follow `references/interview-guide.md` § Phase 2, including the thin-answer lines, the probe list, and the six example rows (shown, never copied).
 
-**Relationships round (3 min).** Once the list is stable, propose the connections between types **as plain sentences using the user's real examples**: "Acme has two Engagements, the AI Roadmap and the Pilot." "The Kickoff Checklist was used in the Acme Pilot." No diagrams, no arrows; the words edge, direction, and cardinality never appear. The user confirms, corrects, or strikes each sentence. Each relationship earns its place with one question: *"What would you look up by following this link?"* No answer, no link. Keep one to three relationships per type. For each kept relationship, agree the heading it will live under on each side, in the user's words (`# Engagements` on a Client page, `# Client` on an Engagement page), and ask whether order matters ("the pilot came before the roadmap"; "these are the steps in order"). If order matters but the interview didn't collect the ordering facts (dates, sequence), seed the list in the order the user named the items and note in `SCHEMA.md` "order by <key>; confirm on first ingest". If the user keeps a relationship in general ("clients have projects") but does not confirm a specific pairing, record the relationship in `types.md` and `SCHEMA.md` and leave the link sections `_None yet._` on the pages; never guess a pairing.
+## Phase 3 — Propose and iterate: types, then relationships
+
+**Types round.** Propose 4–7 types drawn from Phases 1 and 2. For each: a type name in the user's own words, a one-line definition, and three real named examples the user mentioned (two if that is genuinely all there are — see the pushback line in `references/interview-guide.md`). Refine in rounds: the user renames, merges, deletes, and adds; you challenge. Push back if the user over-models: every type must earn its place with real examples, and a type that cannot name three real ones today is a field on some other type or a note. Flag anything from the interview that has no home on the list. Use the user's words, never consultant words. **`Note` is always on the list** and is exempt from the three-examples rule: it holds filed answers, syntheses, and knowledge that belongs to no other type yet. Then ask the system-of-record test for each type except Note: *is there a system your team already updates when this changes?* Yes → that system owns those facts: record the system and which facts it keeps; the type stays, its pages keep what no system holds (meaning, judgment, history, how things connect) and link to their record; collect any record links the user pastes. No → the type's system is `none`. A user with no such system answers `none` for every type, and the build proceeds with no `records:` line on any page. Create no files while iterating. Iterate until the user says the types are right. Ask explicitly: "Are the types right?"
+
+**Relationships round.** Once the list is stable, propose the connections between types **as plain sentences using the user's real examples**: "Acme has two Engagements, the AI Roadmap and the Pilot." "The Kickoff Checklist was used in the Acme Pilot." No diagrams, no arrows; the words edge, direction, and cardinality never appear. The user confirms, corrects, or strikes each sentence. Each relationship earns its place with one question: *"What would you look up by following this link?"* No answer, no link. Keep one to three relationships per type. For each kept relationship, agree the heading it will live under on each side, in the user's words (`# Engagements` on a Client page, `# Client` on an Engagement page), and ask whether order matters ("the pilot came before the roadmap"; "these are the steps in order"). If order matters but the interview didn't collect the ordering facts (dates, sequence), seed the list in the order the user named the items and note in `SCHEMA.md` "order by <key>; confirm on first ingest". If the user keeps a relationship in general ("clients have projects") but does not confirm a specific pairing, record the relationship in `types.md` and `SCHEMA.md` and leave the link sections `_None yet._` on the pages; never guess a pairing.
 
 Follow `references/interview-guide.md` § Phase 3.
 
-## Phase 4 — Approve (1 min)
+## Phase 4 — Approve
 
 This comes after the relationships round; the approval covers types and connections together. When the user approves the list: write exactly ONE file, `types.md`, at the ROOT of the project (NOT inside `knowledge/`, which does not exist yet and will hold only knowledge pages). Two sections: `# The types` (each type with its one-line definition, its `System of record:` line (the system and the facts it keeps, or `none`), the named examples agreed, and any record links the user pasted) and `# How they connect` (one line per declared relationship: the sentence, the heading on each side, whether order matters, and any pairings the user confirmed). Replace any draft the user brought. Show it and stop. This file is the blueprint you build from; it lasts only until the build, which folds it into `SCHEMA.md` and deletes it.
 
 Follow `references/interview-guide.md` § Phase 4.
 
-## Phase 5 — Build (4 min)
+## Phase 5 — Build
 
 ONLY when the user sends the word **build** as its own message. Construct the graph from `types.md`, following the latest OKF spec (fetch it now; fall back to `references/build-spec.md` § OKF rules if unreachable) and the exact shapes in `references/build-spec.md`:
 
@@ -177,7 +179,7 @@ If the user says the build produced something they did not want and nothing of t
 
 Follow `references/interview-guide.md` § Phase 5.
 
-## Close — run the loop once, guided (5 min)
+## Close — run the loop once, guided
 
 Not numbered phases. Guide the user through each step and state what "worked" looks like:
 
@@ -202,4 +204,4 @@ Not numbered phases. Guide the user through each step and state what "worked" lo
 - Facts a type's system of record keeps (for a CRM: deals, contacts, invoices) never go on its pages. A page links to its record with `records:`, and only with a link the user gave or approved; a value never contains `?`, `,` or `}`. Never write to a system of record, and never create a record to have something to point to.
 - Deprecate, don't delete, while anything links to a page (`status: deprecated`).
 - The worked example in `references/example-knowledge-graph.md` is shown to illustrate, never copied. The finished graph must contain no Acme residue.
-- If a phase runs over its timebox, write what has been gathered, say what is missing, and move on. Missing pages are homework; invented ones are never acceptable.
+- If the user can't answer something, write what has been gathered, say what is missing, and move on. Missing pages are homework; invented ones are never acceptable.

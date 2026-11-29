@@ -1,12 +1,12 @@
 # Knowledge Graph Interview Guide
 
-Phases 0–5 plus the Close, about 30 minutes. Timeboxes are budgets, not targets. If a phase overruns, write what you have, say what is missing, and move on. Missing pages are homework; invented ones are never a fallback.
+Phases 0–5 plus the Close. If the user can't answer something, write what you have, say what is missing, and move on. Missing pages are homework; invented ones are never a fallback.
 
 Two words you will use constantly, and how to explain them if asked: a **type** is a kind of thing (Client, Playbook); a **concept** is one real one (Acme, the kickoff checklist). Say "kind of thing" and "the real ones" until the user starts using the words themselves.
 
 ---
 
-## Phase 0 — Home and boundaries (2 min)
+## Phase 0 — Home and boundaries
 
 **Say first:** "I'm working in `<full path>`. Is this the project folder for your knowledge graph? It's the folder that will hold your rules file, your skills, a `raw/` folder for documents, and the `knowledge/` folder where the graph itself goes."
 
@@ -27,7 +27,7 @@ Two words you will use constantly, and how to explain them if asked: a **type** 
     Leave out the lines that don't apply (and **Answers** when **Records** is in the list, since Records replaces that section anyway). On a yes, make them all; if the user picks some, make only those.
 - `types.md` without `knowledge/`: "You have an approved type list from an earlier session but no graph yet. Want to revise the list first, or go straight to the build step? (When you're ready to build, send the single word **build**.)" → resume mode.
 
-**Actor id:** if the rules file already has an "I am `human:<id>`" line, don't ask; say: "I'll record pages you confirm as verified by <name>. Tell me if that's not you." Otherwise: "One housekeeping question: when you confirm a page is right, I'll record that as verified by you. What name should I record? Your first name is fine." Form the id yourself as `human:<lowercase-slug>` (Pat → `human:pat`); never ask the user to type that form.
+**No name question here.** The name recorded when the user confirms a page is asked at the Close, where it means something (§ Close, Verify).
 
 **Example to show:** none; this phase is about the user's environment.
 
@@ -35,11 +35,9 @@ Two words you will use constantly, and how to explain them if asked: a **type** 
 
 ---
 
-## Phase 1 — Look around first (3 min)
+## Phase 1 — Look around first
 
-**Say first (the roadmap):** "Here is how the next half hour goes. I need to learn what your work runs on: the clients, offerings, processes, tools, and policies you make decisions about every week. There are two ways I can learn that: I can read what you already have, and I can ask you. Reading first is worth it: a proposal or a process doc names the real things in your business better than anyone can from memory, and it gives every page I write a source to point back to. So I look around first, then ask about what I could not find, then propose the kinds of things your work runs on and how they connect. The only thing I create before you approve anything is a `raw/` folder for your documents; I build nothing else until you send the word **build**."
-
-**Then the sixty-second explainer, about their business:** "Here's the whole idea in a minute. Your business runs on a few kinds of things, and real ones of each. Clients is a kind; Acme is a real one. Offerings is a kind; the AI roadmap you sell is a real one. Processes is a kind; your onboarding checklist is a real one. You already name the real ones every week. We'll list those first, because they're easy to name, then work out which kinds they belong to. Then we'll connect the kinds using sentences you already say, like 'Acme is on the pilot' or 'the onboarding checklist runs at every kickoff.' That's the graph: your business written down as the things it runs on and how they connect, so I can answer questions about it from your own pages. You describe your work; I'll do the sorting." (Swap the examples for the user's own words as soon as you have them.)
+**Say first (the opener):** at most four sentences, in your own words, carrying: you'll read what they already have; then ask a few questions, starting with what they'd love to be able to ask about their work; then propose the kinds of things their work runs on and how they connect; and the only thing you create before they approve is a `raw/` folder for documents, nothing else until they send the word **build**. No time words, no "graph" jargon, no definitions.
 
 **Then the privacy line:** "One rule before I read anything: nothing with personal data about identifiable people goes into the graph. No payroll, no health records, no individual HR files, whichever way it would arrive."
 
@@ -64,34 +62,43 @@ If nothing was found: "I couldn't find anything about your work in this folder y
 
 ---
 
-## Phase 2 — Interview, concrete first (7 min)
+## Phase 2 — Interview, starting from the user's questions
 
 One question at a time. Before each, check whether Phase 1 already answered it; if so, say "I think I already know this one from <source>: <answer>. Right?" and move on when confirmed. If Phase 1 answered only part of a question, say what you already know and ask only for what is missing, then confirm the combined answer.
 
-**0. The explainer was already given in Phase 1.** Do not repeat it. If the user seems lost, restate it in one sentence: "kinds of things, and real ones of each; we find the real ones first."
+**0. The opener was already given in Phase 1.** Do not repeat it. If the user seems lost, restate it in one sentence: "you tell me what you'd love to be able to ask; I work out what your graph needs to hold to answer it."
 
 **1. Scope.** "Are we mapping the work *you* do, your *team's* work, or the *whole company's*? Pick the one you actually make decisions about day to day." Record the answer; Phase 5 writes it on `overview.md`.
 
-**2. Named things.** "What are the five to ten most important named things in that work? Clients, products, projects, tools, policies, teams, whatever they are. Real names, not categories." If they jotted a list before the lesson, take it.
+**2. Your questions.** "Imagine a colleague who has read every document about your work. What three to five questions would you ask them this month? Questions you'd normally answer by asking around or digging through files are perfect."
+*Why:* "Your questions decide what the graph needs to hold, so we build only what answers them."
 
-**3. Who and what.** "Who do you do this work for, and what do you deliver to them?" Accept any answer: customers, patients, members, students, internal stakeholders, the board. Use the user's word for them from now on.
+Thin answers:
+- One question is enough; take it and move on.
+- Stuck: show the example question from the row of the table below closest to their role, then: "Or tell me about a decision you made last week and what you had to look up."
+- A question about facts a system keeps (an amount, a deal, a contact's details): "That one your <system they named, or: a system like your CRM> answers, and your graph can link to it. What's a question about how things connect or why they happened?" Remember the question for Phase 3's system-of-record message.
+- Nothing at all after that: say "Then we'll start from the things your work runs on," and go on to question 3.
 
-**4. What repeats.** "Walk me through a typical week or month. What work comes back around?"
+**After the answer, the read-back** (one line, no question; leave it out when the user gave no questions): name which questions the documents from Phase 1 cover and which they don't, and say that what they don't cover is knowledge only the user has, which you'll capture at the end. If Phase 1 read nothing, say instead that none of it is written down yet, so you'll capture it from them. Keep the uncovered questions for the Close.
 
-**5. What you look up.** "When you're making a decision, what do you wish you could look up instead of asking someone or digging through files?"
+**3. Named things.** "Which real <clients, projects, products, whatever their questions are about, in their words> would those questions be about? Add any other names that matter in your work. Real names, not categories." If they jotted a list before the lesson, take it.
+
+**4. Who and what.** "Who do you do this work for, and what do you deliver to them?" Accept any answer: customers, patients, members, students, internal stakeholders, the board. Use the user's word for them from now on.
+
+**5. What repeats.** "Walk me through a typical week or month. What work comes back around?"
 
 **Probe list** (use it to check for gaps after the five questions; never propose types from it): the people or organizations you serve · the things you deliver · the work that repeats · the tools and systems you rely on · the rules and policies you work under · the assets or places you manage · the projects, cases, or engagements you run. If a family clearly matters to this user and nothing was said about it, ask one question about it. If it does not apply, leave it alone.
 
-**Example type lists, shown as illustrations only.** Show at most one, the closest to the user's role, and only if they ask what a finished list looks like. Never copy one into `types.md`.
+**Example rows, shown as illustrations only.** Show at most one row, the closest to the user's role: its question when the user is stuck on question 2, its types only if they ask what a finished list looks like. Never copy one into `types.md`.
 
-| Role | Types that came out of the interview |
-|---|---|
-| Fractional CFO | Client, Engagement, Deliverable, Playbook, Tool |
-| HR lead inside a company | Policy, Role, Team, Process, System |
-| Product manager | Product, Feature, Customer Segment, Release, Decision |
-| Clinic operations lead | Service, Provider, Protocol, Supplier, Location |
-| Nonprofit director | Program, Funder, Partner, Campaign, Policy |
-| E-commerce operator | Product, Supplier, Channel, Campaign, Standard Operating Procedure |
+| Role | A question they asked | Types that came out of the interview |
+|---|---|---|
+| Fractional CFO | Why did we move Bowman onto the 13-week cash playbook, and did it work? | Client, Engagement, Deliverable, Playbook, Tool |
+| HR lead inside a company | Why did we change the parental leave policy, and which teams did it affect most? | Policy, Role, Team, Process, System |
+| Product manager | Which decisions shaped the 3.0 release, and why did we cut offline mode? | Product, Feature, Customer Segment, Release, Decision |
+| Clinic operations lead | Why did we leave our old glove supplier, and which locations still order from them? | Service, Provider, Protocol, Supplier, Location |
+| Nonprofit director | Which funders care most about the literacy program, and why did the spring campaign fall short? | Program, Funder, Partner, Campaign, Policy |
+| E-commerce operator | Why did we drop the wholesale channel, and which suppliers did that affect? | Product, Supplier, Channel, Campaign, Standard Operating Procedure |
 
 **Stalled-interview fallback** (only if the user cannot get started after five minutes): "Let's start from four kinds that fit almost any work and correct them: **Offerings** (what you deliver), **People you serve** (use your own word: clients, patients, members), **Processes** (the work that repeats), and **Notes** (what you've learned that doesn't belong anywhere else yet). Which of these are wrong for you, and what's missing?"
 
@@ -99,9 +106,9 @@ One question at a time. Before each, check whether Phase 1 already answered it; 
 
 ---
 
-## Phase 3 — Propose and iterate (8 min)
+## Phase 3 — Propose and iterate
 
-### Types round (5 min)
+### Types round
 
 **Propose** 4–7 types in this shape, one block per type, with three real named examples (two if that is genuinely all there are — see the pushback line below):
 > **Client** — an organization you do paid work for. Real ones you mentioned: Acme Manufacturing, Bowman Foods, Reston Health.
@@ -125,7 +132,7 @@ Always include:
 
 **Iterate** until the user says the types are right. Ask explicitly: "Are the types right?"
 
-### Relationships round (3 min)
+### Relationships round
 
 **Say first:** "Now the sentences that connect them. I'll say what I think is true using your real examples; you correct me."
 
@@ -150,7 +157,7 @@ If the user keeps a relationship in general ("clients have projects") but does n
 
 ---
 
-## Phase 4 — Approve (1 min)
+## Phase 4 — Approve
 
 **Trigger:** the user says the list is right, explicitly. This comes after the relationships round; the approval covers types and connections together.
 
@@ -192,7 +199,7 @@ A relationship's `Pairs:` line lists the specific pairings the user confirmed, s
 
 ---
 
-## Phase 5 — Build (4 min)
+## Phase 5 — Build
 
 **Trigger:** the word `build` as its own message. A go-word buried in a sentence does not count; if you get one, say "Send **build** on its own and I'll go."
 
@@ -200,7 +207,7 @@ Follow `references/build-spec.md` exactly. Fetch the latest OKF spec first. Dele
 
 ---
 
-## Close — the loop, once (5 min)
+## Close — the loop, once
 
 Follow SKILL.md § Close. Lines to use:
 
