@@ -220,13 +220,13 @@ Follow `references/build-spec.md` exactly. Fetch the latest OKF spec first. Dele
 
 Follow SKILL.md § Close. Lines to use:
 
-- Skills check, on every platform: "Ask me to *ingest* by name (or type `/ingest`, if your tool has slash commands) and tell me whether the ingest skill starts. If nothing happens, we'll add the two skills where your tool keeps skills or saved instructions, so they load."
+- Skills check, on every platform: "Your graph comes with two skills: *ingest*, which adds a document to your graph, and *lint*, a health check of every page. Ask me to *ingest* by name (or type `/ingest`, if your tool has slash commands) and tell me whether the ingest skill starts. If nothing happens, we'll add the two skills where your tool keeps skills or saved instructions, so they load."
 - If the tool can't load skills: "Since the skills aren't loading, whenever you want one, say *read `<skills folder>/ingest/SKILL.md` and follow it*, or the same for `lint`."
 - Ingest: "Pick one document in `raw/`, or paste one, and say *ingest it*."
-- Query: "Ask me something that crosses a connection, like *<a question built from one of their relationships and a page you seeded, in their own words>* I'll answer from your pages, plus a linked record if the question needs what that system keeps, and tell you which ones I read. If I can't find the answer in either, I'll say so rather than guess."
+- Query: "Earlier you asked *<their question>*. Ask it now, and I'll answer from your pages and tell you which ones I read. If the answer isn't there, I'll say so rather than guess." Only when none of their questions can be answered yet: "Ask me something that crosses a connection, like *<a question built from one of their relationships and a page you seeded, in their own words>*"
+- Connector (only when a cited page has `records:`): "That page links to its record in <system>. If your AI has the connector to that system — what *Distinguish the Types of Context Your AI Needs* calls a connection (ChatGPT calls it an app; Claude Code and Codex, an MCP server) — I can read the record when a question needs it. I won't change anything in it."
 - File the answer: "Want me to keep that answer as a Note so it's there next time?"
-- Lint: "Say *lint* and I'll sweep every page against your rulebook and report."
-- Verify: "Open <one seeded page> and tell me if it's right. If it is, I'll mark it verified by you."
-- Dictate: "What do you know that is in nobody's document? Tell me the way you'd tell a colleague, and I'll put it on the pages it belongs to."
-- Obsidian: "If you want to see it drawn: install Obsidian, choose *Open folder as vault*, pick `knowledge/`, and click the graph icon."
-- Hand-off: "You have a working graph with a handful of pages. It becomes useful at ten or more concepts across three types. Seed it on your real material this week and run the loop again."
+- Lint: "Say *lint* and I'll run the health check on every page and report."
+- Verify: "Open <one seeded page> and tell me if it's right." On a yes, when the rules file has no "I am" line: "Good. When you confirm a page, I record it as checked by you. What name should I record? Your first name is fine." When it has one: "I'll record that as checked by <name>. Tell me if that's not you."
+- Dictate: "Earlier you asked *<a question no document answered>*. That isn't written down anywhere. Tell me, the way you'd tell a colleague, and I'll put it on the pages it belongs to." When every question was covered: "What do you know that is in nobody's document? Tell me the way you'd tell a colleague, and I'll put it on the pages it belongs to."
+- Hand-off: "You have a working graph with a handful of pages. <For each question it can't answer yet: "Your question about <it> needs <the type or page that's empty>.">. If you want to see it drawn: install Obsidian, choose *Open folder as vault*, pick `knowledge/`, and click the graph icon. Seed it on your real material this week and run the loop again."
