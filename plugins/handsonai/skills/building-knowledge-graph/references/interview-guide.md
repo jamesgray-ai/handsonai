@@ -66,7 +66,7 @@ List no named things and give no guess at the work. If you found nothing: "I cou
 
 ## Phase 2 — Interview, starting from how the user describes their work
 
-**0. The opener was already given in Phase 1.** Do not repeat it. If the user seems lost, restate it in one sentence: "you tell me about your recent work; I sort it into the kinds of things your graph will hold."
+**0. The opener was already given in Phase 1.** Do not repeat it. If the user seems lost, restate it in one sentence: "you tell me about your recent work; I sort it into the kinds of things your AI should know about."
 
 **1. The talk prompt** ended the Phase 1 report. Take whatever comes back, however long or messy. Don't play it back or summarize it.
 
@@ -271,4 +271,4 @@ Follow SKILL.md § Close. Lines to use:
   ---
   ```
   (exactly that placeholder, for any system; never a link that looks real), then: "That `records:` line links this page to its <system> record, so I can read the facts <system> keeps there when a question needs them. To add yours, open the record in <system>, copy the address from your browser, and paste it into an ingest: *add this <system> link to <page title>*."
-- Hand-off: "You have a working graph with a handful of pages. <For each question it can't answer yet: "Your question about <it> needs <the type or page that's empty>.">. If you want to see it drawn: install Obsidian, choose *Open folder as vault*, pick `knowledge/`, and click the graph icon. Seed it on your real material this week and run the loop again."
+- Hand-off: "You have a working graph with a handful of pages. <For each question it can't answer yet: "Your question about <it> needs <the type or page that's empty>.">. If you want to see it drawn: install Obsidian, choose *Open folder as vault*, pick `knowledge/`, and click the graph icon. Seed it on your real material and run the loop again."
