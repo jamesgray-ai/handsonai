@@ -17,7 +17,7 @@ Two words you will use constantly, and how to explain them if asked: a **type** 
 **Report what is already here**, one line each, only for things that exist:
 - `registry/`: "You have an AI registry here. It stays untouched; it records what you build with AI. This build models the work itself and goes in `knowledge/` beside it."
 - `knowledge/SCHEMA.md`: "You already have a knowledge graph. I'll read its rulebook and fill gaps rather than rebuild." → gap-filling mode.
-  - Upgrades (SKILL.md § Upgrading an existing graph): if the user asked to upgrade the graph, or for one upgrade by name, don't offer; make the changes in this turn and list them. Otherwise, when any apply, offer once, with one line per upgrade that applies:
+  - Upgrades (SKILL.md § Upgrading an existing graph): if the user asked to upgrade the graph, or for one upgrade by name, don't offer; once they've confirmed the folder, make the changes in your next reply and list them. Otherwise, when any apply, offer once, with one line per upgrade that applies:
     "Your graph is a few versions behind. Here's what I'd bring up to date:
     - **Records**: pages can link to their record in a system like your CRM, and the facts that system keeps stay there. I'll ask which system keeps each kind of thing, and I'll also start telling you, beside each page I cite, when it isn't confirmed or is due for a check.
     - **Format**: your graph moves to the current version of the Open Knowledge Format. I'll update two notes in your rulebook, the paths that point into `raw/`, your ingest and lint skills, and one line of your rules file. Fixing those paths doesn't count as changing your pages, so they keep their confirmations.
@@ -39,7 +39,7 @@ Two words you will use constantly, and how to explain them if asked: a **type** 
 
 **Say first (the opener):** at most four sentences, in your own words, carrying: you'll read what they already have; then ask a few questions, starting with what they'd love to be able to ask about their work; then propose the kinds of things their work runs on and how they connect; and the only thing you create before they approve is a `raw/` folder for documents, nothing else until they send the word **build**. No time words, no "graph" jargon, no definitions.
 
-**Then the privacy line:** "One rule before I read anything: nothing sensitive about other people goes into the graph. No payroll, no health records, no individual HR files, whichever way it would arrive. Your own personal life is yours to decide, but I'd keep it in its own graph in a separate folder, because this one is about your work and may be shared."
+**Then the privacy line:** "One rule before I read anything: nothing sensitive about other people goes into the graph. No payroll, no health records, no individual HR files, from any document or conversation. Your own personal life is yours to decide, but I'd keep it in its own graph in a separate folder, because this one is about your work and may be shared."
 
 **Then create `raw/`** at the project root and say: "I've made a `raw/` folder at the top of your project. That's where your source documents go. I'll read them; I'll never change them."
 
@@ -50,6 +50,7 @@ Two words you will use constantly, and how to explain them if asked: a **type** 
 **Follow-ups:**
 - If your platform has connectors, saved memory, or another folder in the session, fold the offer into the opening question as one more option, not a second question: "…or say skip and I'll learn it all from the interview. I can also look at <your Drive | your email | what I remember from earlier conversations | the other folder open in this session> for the names of clients, projects, offerings and processes, if you'd like." Describe what you would look for, not which files; never look without a yes.
 - If the user drops files in `raw/`: read them now.
+- If the documents are elsewhere in the project folder: ask once to move them into `raw/`, and move them, never copy, so there is one copy.
 
 **Report, in plain words**, in this shape:
 > "Here's what I can see so far. The work looks like <one sentence>. Named things I found: <list, each with where it came from: 'Acme (proposal-2026.pdf)'>. I didn't find anything about <gaps>. Correct me on any of it."
@@ -75,9 +76,9 @@ One question at a time. Before each, check whether Phase 1 already answered it; 
 Thin answers:
 - One question is enough; take it and move on.
 - Stuck: show the example question from a row of the table below in a *neighbouring* field, never their own (an example from their own field gets copied instead of adapted), then: "Or tell me about a decision you made last week and what you had to look up."
-- A question about facts a system keeps (an amount, a deal, a contact's details), in one line with no examples: "That one your <system they named, or: a system like your CRM> answers, and your graph can link to it. What's a question about how things connect or why they happened?" Remember the question for Phase 3's system-of-record message.
-- A question about an individual's personal matters (how a named employee is doing, someone's health or pay), in one line: "That one's about an individual person, which stays out of the graph. What's a question about the policy, team or process instead?" Don't record it.
-- A question about the user's own personal life (their health, family, personal goals), in one line: "That one's about your own life. It's yours to keep, in its own graph: run this again in a separate folder for it. For this one, what's a question about your work?" Don't record it, and don't raise the other graph again.
+- A question about facts a system keeps (an amount, a deal, a contact's details), in one line with no examples: "That one your <system they named, or: a system like your CRM> answers, and your graph can link to it." Only if they have no other questions left: "What's a question about how things connect or why they happened?" Remember the question for Phase 3's system-of-record message.
+- A question about an individual's personal matters (how a named employee is doing, someone's health or pay), in one line: "That one's about an individual's personal matters, and those stay out of the graph." Ask for a question about the policy, team or process instead only if they have no other questions left. Don't record it.
+- A question about the user's own personal life (their health, family, personal goals), in one line: "That one's about your own life. It's yours to keep, in its own graph: run this again in a separate folder for it." Ask for a work question only if they have none left. Don't record it, and don't raise the other graph again.
 - Nothing at all after that: say "Then we'll start from the things your work runs on," and go on to question 3.
 
 **After the answer, the read-back** (one line, no question; leave it out when the user gave no questions): name which questions the documents from Phase 1 cover and which they don't, and say that what they don't cover is knowledge only the user has, which you'll capture at the end. If Phase 1 read nothing, say instead that none of it is written down yet, so you'll capture it from them. Keep the uncovered questions for the Close.
@@ -130,7 +131,7 @@ Always include:
 
 ### The system-of-record question (once, for all types)
 
-Once the types are right, one message. Note and Overview are always `none` and are not listed. It carries, in this order:
+Once the types are right, one message. Note and Overview are always `none` and are not listed. If the user has already said they have no such systems, skip the test and the guess: say in one line that everything lives in the graph and record every type as `none`. Otherwise it carries, in this order:
 1. The test: "One more check, and it decides what goes on your pages. Ask of any fact: **is there a system your team already updates when this changes?** Yes → that system keeps it, and your page links to the record. No → it's your knowledge — meaning, judgment, history, how things connect — and it lives in your graph."
 2. If a question was redirected in Phase 2, one line naming it: "Your question about <it> is one <system> answers."
 3. Your guess, one line per type: `<Type>: <system> keeps <the facts you'd expect>` for a system the user has named in this session (`<Type>: <system>` when you can't tell what it keeps), and `<Type>: none` for every other type. Never guess a system the user hasn't named.
@@ -240,8 +241,8 @@ Follow SKILL.md § Close. Lines to use:
   type: Client
   title: <one of their seeded pages>
   description: <its description>
-  records: { <system, lowercase>: https://app.hubspot.com/contacts/00000000/record/0-2/12345678 }
+  records: { <system, lowercase>: <the record's address, copied from your browser> }
   ---
   ```
-  (use the placeholder link shape for their system; never a link that looks real), then: "That `records:` line links this page to its <system> record, so I can read the facts <system> keeps there when a question needs them. To add yours, open the record in <system>, copy the address from your browser, and paste it into an ingest: *add this <system> link to <page title>*."
+  (exactly that placeholder, for any system; never a link that looks real), then: "That `records:` line links this page to its <system> record, so I can read the facts <system> keeps there when a question needs them. To add yours, open the record in <system>, copy the address from your browser, and paste it into an ingest: *add this <system> link to <page title>*."
 - Hand-off: "You have a working graph with a handful of pages. <For each question it can't answer yet: "Your question about <it> needs <the type or page that's empty>.">. If you want to see it drawn: install Obsidian, choose *Open folder as vault*, pick `knowledge/`, and click the graph icon. Seed it on your real material this week and run the loop again."

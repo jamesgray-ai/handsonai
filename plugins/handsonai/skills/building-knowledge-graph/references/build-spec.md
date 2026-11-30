@@ -184,12 +184,16 @@ description: Mid-market logistics manufacturer, client since 2024.
 generated: { by: process:building-knowledge-graph, at: 2026-09-21T14:00:00Z }
 resource: https://example.com # canonical site, only when one exists
 records: { hubspot: https://app.hubspot.com/contacts/00000000/record/0-2/12345678 }
+sources:
+  - { id: acme-msa-2026, resource: ../../raw/acme-msa-2026.pdf, title: Acme master services agreement }
 ---
 # Who they are
-Family-owned, 400 staff, three factories. (Only what the user told you.)
+Family-owned, 400 staff, three factories. (What the user told you.)
 
 # What they buy
-_Fill from the first ingest._
+A two-phase AI roadmap, then a pilot on one production line.[^acme-msa-2026]
+
+[^acme-msa-2026]: Acme master services agreement
 
 # How the commercials work
 _None yet._
@@ -205,9 +209,11 @@ _None yet._
 2. [Acme Pilot](/engagements/acme-pilot.md)
 ```
 
-Write only what the user actually said. A seeded page with empty sections is correct; a seeded page with invented detail is a defect.
+Write what the user said and what the documents in `raw/` say, nothing else. Fill each page's sections from the documents the user gave in Phase 1, the way the ingest skill does: list each document in the page's `sources` (an `id` from the filename, a `resource` path from the page's own folder into `raw/`, a `title`) and footnote every claim taken from it. Distil, don't extract: a long document may give a page two sentences. Leave out anything sensitive about other people, and any fact a type's system of record keeps. A section neither the user nor a document speaks to stays `_None yet._`; empty sections are correct, invented detail is a defect.
 
 Write `records:` only on a page whose type has a `System of record:` other than none, and only with a record link the user gave you during the interview (listed under `Record links:` in `types.md`); otherwise leave the line out, and the first ingest can propose it. Strip any `?…` from a pasted link. Never write onto a page a fact its system keeps (for a CRM: deals, contacts, invoices), even if the user said it.
+
+When showing a user what a record link looks like (the Close's hand-off), never show a real-looking address: write `records: { <system, lowercase>: <the record's address, copied from your browser> }`, which works for any system.
 
 `notes/` is created with an empty `.gitkeep` file and no pages.
 
@@ -270,10 +276,10 @@ Set `okf_version` to the version the fetched spec declares; `"0.3"` if unreachab
 # Knowledge Graph Log
 
 ## 2026-09-21
-* **Creation**: Built the graph from types.md — 4 types (Client, Engagement, Playbook, Note), 9 seeded pages, overview, index, schema. Standing rules written to CLAUDE.md; ingest and lint skills written to .claude/skills/. types.md folded into SCHEMA.md and removed.
+* **Creation**: Built the graph from types.md — 4 types (Client, Engagement, Playbook, Note), 9 seeded pages, overview, index, schema. Seeded from raw/acme-msa-2026.pdf and raw/kickoff-checklist.md. Standing rules written to CLAUDE.md; ingest and lint skills written to .claude/skills/. types.md folded into SCHEMA.md and removed.
 ```
 
-Newest date first. Entries are prose; the bold word is Creation, Update, Ingest, Query, Lint, or Deprecation. Write the Creation entry last, after the standing rules and the two skills exist, and name only what was actually written.
+Newest date first. Entries are prose; the bold word is Creation, Update, Ingest, Query, Lint, or Deprecation. Write the Creation entry last, after the standing rules and the two skills exist, and name only what was actually written. Name every document in `raw/` the build drew on, so the ingest skill (which reads the log first) knows they are already folded in.
 
 ## The standing rules — `CLAUDE.md` or `AGENTS.md` at the project root
 
@@ -291,7 +297,7 @@ holds source documents: read them, never edit them.
 - Read `knowledge/SCHEMA.md` before creating or changing any file in `knowledge/`.
 - Everything in `knowledge/` is markdown. Never put tool configuration there.
 - Never edit anything in `raw/`.
-- Stamp `generated` on every page whose content you change, with `by: process:ingest`, `process:lint`, or `process:building-knowledge-graph`, whichever wrote the page. A trivial edit (formatting, whitespace, a link or path repair) is not a content change: leave `generated` as it is, so a page a person confirmed stays confirmed. Add `verified` only when I confirm a page is right, never on your own: an entry `{ by: <the id on the "I am" line>, at: <instant> }` in the page's `verified` list; when I confirm a page again, add a new entry and keep the earlier ones (if `verified` is a single `{ by, at }` map, turn it into a one-item list first). If there is no "I am" line, ask once for my first name in plain words, form the id yourself as `human:<lowercase-name>` (never ask me to type that form), and add the line ``I am `human:<lowercase-name>`.`` here, under the opening paragraph.
+- Stamp `generated` on every page whose content you change, with `by: process:ingest`, `process:lint`, or `process:building-knowledge-graph`, whichever wrote the page. A trivial edit (formatting, whitespace, a link or path repair) is not a content change: leave `generated` as it is, so a page a person confirmed stays confirmed. Add `verified` only when I confirm a page is right, never on your own: an entry `{ by: <the id on the "I am" line>, at: <instant> }` in the page's `verified` list; when I confirm a page again, add a new entry and keep the earlier ones (if `verified` is a single `{ by, at }` map, turn it into a one-item list first). If there is no "I am" line, ask once for my first name in plain words, form the id yourself as `human:<lowercase-slug>` (Mary Ann → `human:mary-ann`; never ask me to type that form), and add the line ``I am `human:<lowercase-slug>`.`` here, under the opening paragraph.
 
 ## Answering my questions
 When I ask a question ABOUT THE WORK (clients, offerings, processes, people, tools, policies):
@@ -327,7 +333,7 @@ description: Fold a new source into the knowledge graph. Use when the user says 
 
 Systems of record:
 - Keep every existing `records:` line exactly as it is.
-- If the source gives the link to a page's record in the system its type declares (a link the user pastes, such as "add this HubSpot link to Northwind Dental", is the source), propose adding `records:` in step 3, showing the record's name beside the page's title so the user can check they are the same, and write it only on an explicit yes. Strip any `?…` from the link. Never search for, guess, or create a record to point to.
+- If the source gives the link to a page's record in the system its type declares (a link the user pastes, such as "add this HubSpot link to Northwind Dental", is the source), propose adding `records:` in step 3, showing the record's name beside the page's title so the user can check they are the same, and write it only on an explicit yes. Adding only a `records:` line is not a content change: it writes no `sources` entry or footnote (a record is not a source), and `generated` stays as it is, so a confirmed page stays confirmed. Strip any `?…` from the link. Never search for, guess, or create a record to point to.
 - Leave out a fact the system keeps (for a CRM: deals, contacts and their details, invoices) only when the page has a `records:` line or its type's `System of record:` names a system; say in the proposal which facts you left with the system. In the proposal and the `**Ingest**` log entry, name what you withheld by kind and where it lives ("withheld the deal amount and contact details — HubSpot keeps them"), never the values: no amounts, dates, emails or phone numbers. Otherwise ingest it as usual.
 
 Rules: never edit `raw/`. Never invent. Leave out anything sensitive about other people (payroll, health, individual HR records), whatever the source; say in the proposal and the log entry what kind of thing you left out, never the details. Never copy the user's own personal life into this graph; it belongs in a separate one. A twelve-page contract may produce four sentences across two pages; that is correct. Distil, don't extract. If this skill is run unattended (a scheduled sweep), stop at step 3: write the proposal to `knowledge/log.md` under `**Ingest (proposed)**` and change no pages.
