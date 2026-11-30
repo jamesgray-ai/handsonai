@@ -134,7 +134,7 @@ Always include:
 Once the types are right, one message. Note and Overview are always `none` and are not listed. If the user has already said they have no such systems, skip the test and the guess: say in one line that everything lives in the graph and record every type as `none`. Otherwise it carries, in this order:
 1. The test: "One more check, and it decides what goes on your pages. Ask of any fact: **is there a system your team already updates when this changes?** Yes → that system keeps it, and your page links to the record. No → it's your knowledge — meaning, judgment, history, how things connect — and it lives in your graph."
 2. If a question was redirected in Phase 2, one line naming it: "Your question about <it> is one <system> answers."
-3. Your guess, one line per type: `<Type>: <system> keeps <the facts you'd expect>` for a system the user has named in this session (`<Type>: <system>` when you can't tell what it keeps), and `<Type>: none` for every other type. Never guess a system the user hasn't named.
+3. Your guess, one line per type: `<Type>: <system> keeps <the facts you'd expect>` (for a CRM: deals, contact details such as email and phone, invoices; never people's names, which stay on the pages) for a system the user has named in this session (`<Type>: <system>` when you can't tell what it keeps), and `<Type>: none` for every other type. Never guess a system the user hasn't named.
 4. One question: "Is that right, or does another system keep any of these?"
 
 Then:
