@@ -229,4 +229,14 @@ Follow SKILL.md § Close. Lines to use:
 - Lint: "Say *lint* and I'll run the health check on every page and report."
 - Verify: "Open <one seeded page> and tell me if it's right." On a yes, when the rules file has no "I am" line: "Good. When you confirm a page, I record it as checked by you. What name should I record? Your first name is fine." When it has one: "I'll record that as checked by <name>. Tell me if that's not you."
 - Dictate: "Earlier you asked *<a question no document answered>*. That isn't written down anywhere. Tell me, the way you'd tell a colleague, and I'll put it on the pages it belongs to." When every question was covered: "What do you know that is in nobody's document? Tell me the way you'd tell a colleague, and I'll put it on the pages it belongs to."
+- Record link (in the hand-off, only when a type names a system and no page has `records:`): show their page's frontmatter with the line added, for example
+  ```markdown
+  ---
+  type: Client
+  title: <one of their seeded pages>
+  description: <its description>
+  records: { <system, lowercase>: https://app.hubspot.com/contacts/00000000/record/0-2/12345678 }
+  ---
+  ```
+  (use the placeholder link shape for their system; never a link that looks real), then: "That `records:` line links this page to its <system> record, so I can read the facts <system> keeps there when a question needs them. To add yours, open the record in <system>, copy the address from your browser, and paste it into an ingest: *add this <system> link to <page title>*."
 - Hand-off: "You have a working graph with a handful of pages. <For each question it can't answer yet: "Your question about <it> needs <the type or page that's empty>.">. If you want to see it drawn: install Obsidian, choose *Open folder as vault*, pick `knowledge/`, and click the graph icon. Seed it on your real material this week and run the loop again."
