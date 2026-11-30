@@ -4,7 +4,7 @@ description: Build your business knowledge graph — a Markdown knowledge bundle
 schema_type: HowTo
 howto_steps:
   - name: Open your working folder in a tool that writes files
-    text: Claude Code, the Claude desktop app, or the ChatGPT desktop app's Codex view. Open your working folder, ai-workspace, the one that holds registry/ (any folder works if you aren't on the course); the knowledge graph goes beside it. A browser chat window cannot build one.
+    text: Claude Code, the Claude desktop app, the ChatGPT desktop app's Codex view, or Cowork in Microsoft 365 Copilot. Open your working folder, ai-workspace, the one that holds registry/ (any folder works if you aren't on the course); the knowledge graph goes beside it. A browser chat window cannot build one.
   - name: Say "Build my knowledge graph."
     text: Your assistant confirms the folder, makes a raw/ folder for your documents, reads what is already there (including your saved memory and the skills you made), then asks you to walk it through your last couple of weeks of work, using real names.
   - name: Approve the type list, then send the word build
@@ -75,11 +75,12 @@ The [AI Registry](../ai-registry-setup/) records what you build *with* AI: your 
 
 ## What You Need
 
-A tool that opens a folder on your computer and can both create files in it and change them afterwards: **Claude Code**, the **Claude desktop app**, or the **ChatGPT desktop app's Codex view**. Cursor, Codex CLI, and Google Antigravity (the `agy` CLI) also work with the ZIP. A browser chat window (Claude on the web, ChatGPT on the web, Microsoft 365 Copilot) cannot build a knowledge graph; the skill will say so and stop. The Gemini app (gemini.google.com) can create files in Drive but can't edit them, so it can't keep a graph up to date either (checked 2026-11-26).
+A tool that opens a folder and can both create files in it and change them afterwards: **Claude Code**, the **Claude desktop app**, the **ChatGPT desktop app's Codex view**, or **Cowork in Microsoft 365 Copilot**, with your folder in OneDrive. Cursor, Codex CLI, and Google Antigravity (the `agy` CLI) also work with the ZIP. A browser chat window (Claude on the web, ChatGPT on the web, a regular Microsoft 365 Copilot chat) cannot build a knowledge graph; the skill will say so and stop. The Gemini app (gemini.google.com) can create files in Drive but can't edit them, so it can't keep a graph up to date either (checked 2026-11-26).
 
 - **Claude Code:** open Terminal, type `cd ` (with a space), drag your folder into the Terminal window, press Enter, then type `claude` and press Enter. Or open the folder in the desktop app.
 - **Claude desktop app:** select the folder in the prompt window when you start.
 - **ChatGPT desktop:** in the **Codex** view, create a project, **Edit project → Add folder**, choose your folder, and **Make primary**.
+- **Microsoft 365 Copilot:** start a new **Cowork** chat in Copilot, with your working folder in OneDrive. A regular Copilot chat can't build one.
 - **Google Antigravity:** open Terminal, type `cd ` (with a space), drag your folder into the Terminal window, press Enter, then type `agy` and press Enter. It reads `AGENTS.md` and loads skills from `.agents/skills/` in that folder, each as a slash command (`/ingest`). Moving from Gemini CLI? Google's *Migrate to Antigravity* guide covers it. Antigravity plans with a free quota are for personal Google accounts; Google Workspace plans don't include Antigravity (checked 2026-11-26). See the [Antigravity CLI docs](https://antigravity.google/docs/getting-started?tab=cli).
 
 ## Build It
