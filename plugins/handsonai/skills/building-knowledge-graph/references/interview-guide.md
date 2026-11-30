@@ -45,9 +45,9 @@ Two words you will use constantly, and how to explain them if asked: a **type** 
 
 **Then read, quietly and without asking:**
 - the project folder: README files, SOPs, process guides, proposals, requirements files from earlier framework steps, transcripts, the names of spreadsheets, and anything already in `raw/`;
-- `registry/`, for clues only: a workflow's name, what it takes in and what it produces. Never build a page from it;
-- whatever memory this tool already lets you read in this session (not memory that needs a connector or another account);
-- the skills the user created. Leave out skills installed from a plugin or marketplace (including `handsonai`), anything named `plugin:skill`, the tool's built-in skills, and the ingest and lint skills this build writes. If you can't tell whether the user made one, leave it out.
+- `registry/`, for clues only: a workflow's name, what it takes in and what it produces. It never supplies an example and never becomes a page;
+- whatever memory this tool already lets you read in this session (not memory that needs a connector or another account). Anything in it about the user's own personal life is never used, cited or mentioned;
+- the skills the user created. Leave out skills installed from a plugin or marketplace, anything named `plugin:skill`, the tool's built-in skills, the ingest and lint skills this build writes, and every Hands-on AI skill (analyze, deconstruct, design, build, test and the rest of this skill's own plugin), however it was installed. If you can't tell whether the user made one, leave it out.
 
 Never sweep a drive, email or another folder.
 
@@ -79,11 +79,11 @@ Check for gaps against the **probe list** (never propose types from it): the peo
 
 **3. Scope, only if unclear.** "I…" means their own work, "we" or "my team…" their team's, the whole organization the company's. Ask only when the answer mixes them: "Is this graph for your own work, your team's, or the whole company's?" Record the answer; Phase 5 writes it on `overview.md`.
 
-**4. Documents, by name.** "You mentioned <the documents they named that you haven't read>. Can I read them? Drop them in `raw/` or tell me where they are." Where your platform can reach a cloud drive or another folder open in the session, add to the same question: "…or I can find them in your <Drive | OneDrive | other folder>." Search only for the documents named. If they named no documents: "Do you have two or three documents that describe your work — a proposal, a client summary, a process doc? Drop them in `raw/`, tell me where they are, or say skip." Skip the ask when you've read every document they mentioned.
+**4. Documents, by name.** "You mentioned <the documents they named that you haven't read>. Can I read them? Drop them in `raw/` or tell me where they are." Where your platform can reach a cloud drive or another folder open in the session, add to the same question: "…or I can find them in your <Drive | OneDrive | other folder>." Search only for the documents named. If they named no documents and `raw/` was empty in Phase 1: "Do you have two or three documents that describe your work — a proposal, a client summary, a process doc? Drop them in `raw/`, tell me where they are, or say skip." Skip the ask when you've read every document they mentioned.
 - Files dropped in `raw/`: read them now.
 - Documents elsewhere in the project folder: ask once to move them into `raw/`, and move them, never copy, so there is one copy.
 
-**Email, only when the user brings it up.** Never offer it. Read only the threads they name, or run one search they give you. If they ask you to go through their email: "Point me to a few threads, or give me a search to run." Never save email into `raw/`; a page that uses a thread cites it in `sources` by subject and date.
+**Email, only when the user brings it up.** Never offer it. Read only the threads they name, or run one search they give you. If they ask you to go through their email: "Point me to a few threads, or give me a search to run." From a search, read at most five threads, the best matches, and say which. Name other people's sensitive details by kind only. Never save email into `raw/`; a page that uses a thread cites it in `sources` by subject and date.
 
 **Redirects**, one line each, in your next message; don't record what was redirected, and don't raise it again:
 - Facts a system keeps (an amount, a deal, a contact's details): "That's something your <system they named, or: a system like your CRM> keeps, and your graph can link to it." Remember it for Phase 3's system-of-record message.
@@ -101,7 +101,7 @@ Check for gaps against the **probe list** (never propose types from it): the peo
 | Nonprofit director | Program, Funder, Partner, Campaign, Policy |
 | E-commerce operator | Product, Supplier, Channel, Campaign, Standard Operating Procedure |
 
-**Stalled-interview fallback** (only if the user still cannot get started after the follow-up): "Let's start from four kinds that fit almost any work and correct them: **Offerings** (what you deliver), **People you serve** (use your own word: clients, patients, members), **Processes** (the work that repeats), and **Notes** (what you've learned that doesn't belong anywhere else yet). Which of these are wrong for you, and what's missing?"
+**Stalled-interview fallback** (only if the user still cannot get started after the follow-up): "Let's start from four kinds that fit almost any work and correct them: **Offerings** (what you deliver), **People you serve** (use your own word: clients, patients, members), **Processes** (the work that repeats), and **Notes** (what you've learned that doesn't belong anywhere else yet). Give me one real name for each of the first three, and tell me which kind is wrong for you."
 
 **What to write:** nothing.
 
@@ -114,10 +114,10 @@ Check for gaps against the **probe list** (never propose types from it): the peo
 **Propose** 4–7 types, opening with: "Each kind gets a folder, and each real one gets its own Markdown file." Then one block per type, with three real named examples, each saying where it came from:
 > **Client** — an organization you do paid work for. Real ones: Acme Manufacturing (you said), Bowman Foods (proposal-2026.pdf), Reston Health (your memory).
 
-Short on examples: propose it anyway and show the gap:
-> **Proposal** — a written offer to a client. Real ones: Northwind Q1 renewal (you said), and who else?
+Short on examples: propose it anyway and show the gap as a statement:
+> **Proposal** — a written offer to a client. Real ones: Northwind Q1 renewal (you said); name any others in your reply.
 
-"and who else?" is the only prompt inside a type; ask nothing else there. A kind the user mentioned with no real example yet is not proposed: put it with the things that have no home, as a statement: "You mentioned campaigns but named none yet. Until you do, they're a line on each client's page." The user can answer it in their reply to the closing question.
+Ask nothing inside a type; the closing question is the message's only question. The registry never supplies an example. A kind the user mentioned with no real example yet is not proposed: put it with the things that have no home, as a statement: "You mentioned campaigns but named none yet. Until you do, they're a line on each client's page." The user can answer it in their reply to the closing question.
 
 Always include:
 > **Note** — anything you learn that doesn't belong to one of the others yet, and answers worth keeping. Starts empty; that's expected.
@@ -130,7 +130,7 @@ Always include:
 - Consultant word: "Would you say 'Engagement' to a colleague, or 'project'? Let's use your word."
 - Same-shape pages: "Client and Partner look identical on the page. Same kind with a label, or genuinely different?"
 
-**Iterate** until the user says the types are right. End each later round with: "Are the types right?"
+**Iterate** until the user says the types are right. End each later round with: "Are the types right?" In gap-filling mode, propose only new types with examples the user names, and skip the questions round.
 
 ### Questions round
 
@@ -139,7 +139,8 @@ Always include:
 > 2. Why did Bowman stop after the data review?
 
 - A question the user adds that a redirect covers: its redirect line, and don't record it.
-- Homeless question: "Your question about <it> has nothing on this list that would hold the answer. Add <a kind>, or keep it as a Note?"
+- Homeless question, as a statement in the same message: "Nothing on the list would hold the answer to question <n>; I'd keep it as a Note unless you add a kind."
+- If the user changes or adds questions: show the final list at the top of the next message, then the read-back, then the system-of-record question. Never two questions in one message.
 
 **The read-back** opens the next message (one line, no question): name which questions the documents you read cover and which they don't, and say that what they don't cover is knowledge only the user has, which you'll capture at the end. If you read no documents, say none of it is written down yet, so you'll capture it from them. Keep the uncovered questions for the Close.
 
