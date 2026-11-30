@@ -117,6 +117,8 @@ Check for gaps against the **probe list** (never propose types from it): the peo
 Short on examples: propose it anyway and show the gap:
 > **Proposal** — a written offer to a client. Real ones: Northwind Q1 renewal (you said), and who else?
 
+"and who else?" is the only prompt inside a type; ask nothing else there. A kind the user mentioned with no real example yet is not proposed: put it with the things that have no home, as a statement: "You mentioned campaigns but named none yet. Until you do, they're a line on each client's page." The user can answer it in their reply to the closing question.
+
 Always include:
 > **Note** — anything you learn that doesn't belong to one of the others yet, and answers worth keeping. Starts empty; that's expected.
 
