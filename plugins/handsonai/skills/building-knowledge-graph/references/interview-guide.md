@@ -41,7 +41,7 @@ Two words you will use constantly, and how to explain them if asked: a **type** 
 
 **Then the privacy line:** "One rule before I read anything: nothing sensitive about other people goes into the graph. No payroll, no health records, no individual HR files, from any document or conversation. Your own personal life is yours to decide, but I'd keep it in its own graph in a separate folder, because this one is about your work and may be shared."
 
-**Then create `raw/`** at the project root and say: "I've made a `raw/` folder at the top of your project. That's where your source documents go. I'll read them; I'll never change them."
+**Then create `raw/`** at the project root and say: "I've made a `raw/` folder at the top of your project. That's where your source documents go. I'll read them; I'll never change them." If it already exists: "You already have a `raw/` folder, so I'll use it. That's where your source documents go. I'll read them; I'll never change them."
 
 **Then read, quietly and without asking:**
 - the project folder: README files, SOPs, process guides, proposals, requirements files from earlier framework steps, transcripts, the names of spreadsheets, and anything already in `raw/`;
