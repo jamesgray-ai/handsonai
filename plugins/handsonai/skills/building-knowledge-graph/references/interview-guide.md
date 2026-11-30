@@ -244,7 +244,7 @@ One line per type folder, with the real file names and, in italics, whether they
 
 **Trigger:** the word `build` as its own message. A go-word buried in a sentence does not count; if you get one, say "Send **build** on its own and I'll go."
 
-Follow `references/build-spec.md` exactly. Fetch the latest OKF spec first. Delete `types.md` once `SCHEMA.md` carries all of it, then write `log.md`. Report at the end, grouped as graph, rules, skills, with paths, and say that `types.md` is now part of `knowledge/SCHEMA.md`.
+Follow `references/build-spec.md` exactly. Fetch the latest OKF spec first. Delete `types.md` once `SCHEMA.md` carries all of it, then write `log.md`. Report at the end, grouped as graph, rules, skills, with paths, and say that `types.md` is now part of `knowledge/SCHEMA.md`. Use plain words: "the rulebook", "pages", "every page links back", "add a document", "a health check"; never "authoritative", "seeded", "concept metadata", "reciprocal", "validated" or "maintenance skills".
 
 ---
 
