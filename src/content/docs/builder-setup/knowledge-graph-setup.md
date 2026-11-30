@@ -70,7 +70,7 @@ The [AI Registry](../ai-registry-setup/) records what you build *with* AI: your 
 
    Haven't set up the skills yet? Follow [Install the Hands-on AI Plugin](../../ai-workflow-framework/skills/) for your tool, then come back here.
 2. **Your working folder.** Use `ai-workspace`, the working folder you made in the course's Build Your Working Folder lesson, which holds your `registry/`. The graph's `knowledge/` folder goes beside it. Not on the course? Any folder works, on your computer or in a synced cloud-drive folder. Open your AI at the folder's root, not inside `knowledge/`.
-3. **Two or three real documents about your work** handy: a proposal, a client summary, a process doc, a team charter. The skill asks where they are and makes the `raw/` folder for them. Leave out anything with personal data about identifiable people: payroll, health, individual HR records.
+3. **Two or three real documents about your work** handy: a proposal, a client summary, a process doc, a team charter. The skill asks where they are and makes the `raw/` folder for them. Leave out anything sensitive about other people: payroll, health, individual HR records. Your own personal life is yours to capture, in its own graph: run the skill again in a separate folder.
 4. **Three to five questions** you'd love to ask about your work, the kind you'd normally answer by asking around or digging through files, and the named things they're about: clients, products, projects, tools, policies, teams. The interview starts there.
 
 ## What You Need

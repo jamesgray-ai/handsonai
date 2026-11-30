@@ -165,8 +165,9 @@ declared relationship, and may be one-way.
   not `resource` (the canonical address of the thing itself, such as a
   client's website) and not `sources` (what a page's claims were derived
   from).
-- No personal data about identifiable people: no payroll, health, or
-  individual HR records.
+- Nothing sensitive about other people: no payroll, health, or
+  individual HR records. The user's own personal life belongs in a
+  separate graph in its own folder, not this one.
 ```
 
 `## Questions this graph answers` copies `types.md`'s `# Questions`, in the user's words and order; leave the section out if `types.md` has none. Each type's `System of record:` line comes from `types.md`. The `## Relationships` list copies `types.md`'s `# How they connect` lines, one per declared relationship, in the same order. On a fresh build, if every type's system is `none`, leave out the four `records:` bullets in Conventions (from "`records:` links a page" through "`records:` is this graph's own frontmatter key"); keep the test, the maintained-claims bullet, and the `System of record:` bullet. Adding the convention to an existing graph (SKILL.md Phase 0) always includes the four bullets, because the user asked for it. Otherwise, in the `records:` example, use the user's system name and keep the link as `<placeholders>`: record links live on the pages, never in `SCHEMA.md`.
