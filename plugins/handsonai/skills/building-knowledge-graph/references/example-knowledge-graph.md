@@ -4,7 +4,7 @@ Worked example for the interview and build. **Never copy these pages into the us
 
 ## The interview, condensed
 
-Scope: the work I do (a solo AI consultant). Questions: which playbooks did we use on the Acme engagements, and what did we change along the way; why did Bowman stop after the data review; what did we promise each client, and when does it end. Named things: Acme Manufacturing, Bowman Foods, Reston Health, the AI Roadmap engagement, the Acme pilot, the kickoff checklist, the discovery interview, Notion, HubSpot. Who for: mid-market operations leaders. Delivered: roadmaps and pilots. Repeats: kickoffs, weekly client check-ins, monthly invoicing. Systems: HubSpot keeps each client's deals, contacts, and invoices, and is updated whenever one changes.
+What they said: "The last two weeks were the Acme pilot kickoff, where we ran our kickoff checklist again, a discovery interview for Reston Health, and the Bowman data review, which is where Bowman stopped. Weekly client check-ins, and invoicing every month. I sell roadmaps and pilots to mid-market operations leaders; HubSpot has every client's deals, contacts and invoices." Scope, inferred: the work I do (a solo AI consultant). Named things: Acme Manufacturing, Bowman Foods, Reston Health, the AI Roadmap engagement, the Acme pilot, the kickoff checklist, the discovery interview, Notion, HubSpot. Questions, drafted by the AI and kept: which playbooks did we use on the Acme engagements, and what did we change along the way; why did Bowman stop after the data review; what did we promise each client, and when does it end. Systems: HubSpot keeps each client's deals, contacts, and invoices, and is updated whenever one changes.
 
 ## `types.md`
 
