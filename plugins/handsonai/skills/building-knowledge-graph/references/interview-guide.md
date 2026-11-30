@@ -70,12 +70,13 @@ One question at a time. Before each, check whether Phase 1 already answered it; 
 
 **1. Scope.** "Are we mapping the work *you* do, your *team's* work, or the *whole company's*? Pick the one you actually make decisions about day to day." Record the answer; Phase 5 writes it on `overview.md`.
 
-**2. Your questions.** "Your questions decide what the graph holds, so we build only what answers them. Imagine a colleague who has read every document about your work. The best questions are the ones you'd normally answer by asking around or digging through files. What three to five questions would you ask them this month?" If they jotted questions before the lesson, take them.
+**2. Your questions.** "Your questions decide what the graph holds, so we build only what answers them. Imagine a colleague who has read every document about your work. The best questions are the ones you'd normally answer by asking around or digging through files. What three to five questions would you ask them this month, to make a decision or get a piece of work done?" If they jotted questions before the lesson, take them.
 
 Thin answers:
 - One question is enough; take it and move on.
 - Stuck: show the example question from a row of the table below in a *neighbouring* field, never their own (an example from their own field gets copied instead of adapted), then: "Or tell me about a decision you made last week and what you had to look up."
 - A question about facts a system keeps (an amount, a deal, a contact's details), in one line with no examples: "That one your <system they named, or: a system like your CRM> answers, and your graph can link to it. What's a question about how things connect or why they happened?" Remember the question for Phase 3's system-of-record message.
+- A question about an individual's personal matters (how a named employee is doing, someone's health or pay), in one line: "That one's about an individual person, which stays out of the graph. What's a question about the policy, team or process instead?" Don't record it.
 - Nothing at all after that: say "Then we'll start from the things your work runs on," and go on to question 3.
 
 **After the answer, the read-back** (one line, no question; leave it out when the user gave no questions): name which questions the documents from Phase 1 cover and which they don't, and say that what they don't cover is knowledge only the user has, which you'll capture at the end. If Phase 1 read nothing, say instead that none of it is written down yet, so you'll capture it from them. Keep the uncovered questions for the Close.
@@ -119,6 +120,7 @@ Always include:
 
 **Pushback lines** (use them; the user needs to be challenged):
 - Over-modeling: "None of your questions need Vendor on its own, and you named only one. Until that changes, Vendor is a line on the pages that use it. Fold it in?" (With no questions: "You named one Vendor. Until there are three, Vendor is a line on the pages that use it. Fold it in?")
+- Homeless question: "Your question about <it> has nothing on this list that would hold the answer. Add <a kind>, or keep it as a Note?"
 - Homeless item: "You mentioned the quarterly board deck twice and it has no home on this list. Is it a Deliverable, or a Note?"
 - Consultant word: "Would you say 'Engagement' to a colleague, or 'project'? Let's use your word."
 - Same-shape pages: "Client and Partner look identical on the page. Same kind with a label, or genuinely different?"
@@ -140,9 +142,11 @@ Then:
 
 ### Relationships round
 
-**One message.** Propose every connection at once, as sentences using the user's real examples, one per line. Each line carries the question it is needed for (left out when there are no questions), the heading on each side in their words, and whether order matters:
-> "Acme has two Engagements: the AI Roadmap and the Pilot." For your question 1. Headings: *Engagements* on a Client page, *Client* on an Engagement page. Order: by start date.
-> "The Kickoff Checklist was used in the Acme Pilot." For your question 1. Headings: *Playbooks used* on an Engagement page, *Used in* on a Playbook page. Order: no.
+**One message.** Propose every connection at once, as sentences using the user's real examples, one per line. Each line carries the question it is needed for (left out when there are no questions) and, only where it matters, the order:
+> "Acme has two Engagements: the AI Roadmap and the Pilot." For your question 1. In order of start date.
+> "The Kickoff Checklist was used in the Acme Pilot." For your question 1.
+
+Don't show headings here. Name the section each connection files under on each side yourself, from the user's own words (*Engagements* on a Client page, *Client* on an Engagement page); they appear in `types.md`, where the user can rename them at approval.
 
 Propose only connections a question needs, or that the user's documents show they rely on; with no questions, the ones the user described. Don't ask which specific items pair up: a pairing the user hasn't confirmed is left `_None yet._` and ingest fills it. End with one question, which is also the approval: "If these and your kinds of things are right, say so and I'll write down your list. Otherwise, which would you keep, change or strike?"
 
@@ -204,7 +208,7 @@ Examples: none yet
 
 `# Questions` holds the user's questions in their words, numbered as in the interview; leave the section out if they gave none. A relationship's `Pairs:` line lists the specific pairings the user confirmed, so the build can link the pages; leave it out when none was confirmed. Every type carries a `System of record:` line, `none` included. Record links the user pasted go at the end of the matching type's section, one per line, under `Record links:` (`- Acme Manufacturing: https://app.hubspot.com/contacts/00000000/record/0-2/12345678`); leave the heading out when there are none.
 
-**Then say:** "That's your blueprint. Read it once, top to bottom. When I build, everything in it moves into your graph's rulebook and this file is deleted, so there's only one copy to keep up to date. When you're ready for me to build the graph from it, send the single word **build** on its own."
+**Then say:** "That's your blueprint. Read it once, top to bottom, including the section names each connection files under; rename any that aren't your words. When I build, everything in it moves into your graph's rulebook and this file is deleted, so there's only one copy to keep up to date. When you're ready for me to build the graph from it, send the single word **build** on its own."
 
 ---
 
