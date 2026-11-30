@@ -117,7 +117,7 @@ Check for gaps against the **probe list** (never propose types from it): the peo
 Short on examples: propose it anyway and show the gap as a statement:
 > **Proposal** — a written offer to a client. Real ones: Northwind Q1 renewal (you said); name any others in your reply.
 
-Ask nothing inside a type; the closing question is the message's only question. The registry never supplies an example. A kind the user mentioned with no real example yet is not proposed: put it with the things that have no home, as a statement: "You mentioned campaigns but named none yet. Until you do, they're a line on each client's page." The user can answer it in their reply to the closing question.
+Ask nothing inside a type; the closing question is the message's only question. The registry never supplies an example and is never cited as a source. Cite the rules file's notes as "your notes in <CLAUDE.md | AGENTS.md>", never "standing notes". A kind the user mentioned with no real example yet is not proposed: put it with the things that have no home, as a statement: "You mentioned campaigns but named none yet. Until you do, they're a line on each client's page." The user can answer it in their reply to the closing question.
 
 Always include:
 > **Note** — anything you learn that doesn't belong to one of the others yet, and answers worth keeping. Starts empty; that's expected.
