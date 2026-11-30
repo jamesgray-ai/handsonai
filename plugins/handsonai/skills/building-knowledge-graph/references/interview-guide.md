@@ -130,7 +130,7 @@ Always include:
 - Consultant word: "Would you say 'Engagement' to a colleague, or 'project'? Let's use your word."
 - Same-shape pages: "Client and Partner look identical on the page. Same kind with a label, or genuinely different?"
 
-**Iterate** until the user says the types are right. End each later round with: "Are the types right?" In gap-filling mode, propose only new types with examples the user names, and skip the questions round.
+**Iterate** until the user says the types are right. End each later round with: "Are the types right?" A reply that makes changes and approves the rest ("otherwise that's right") is the approval: apply the changes, list the final kinds in one line, and go straight to the questions round. In gap-filling mode, propose only new types with examples the user names, and skip the questions round.
 
 ### Questions round
 
