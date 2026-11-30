@@ -4,13 +4,19 @@ Worked example for the interview and build. **Never copy these pages into the us
 
 ## The interview, condensed
 
-Scope: the work I do (a solo AI consultant). Named things: Acme Manufacturing, Bowman Foods, Reston Health, the AI Roadmap engagement, the Acme pilot, the kickoff checklist, the discovery interview, Notion, HubSpot. Who for: mid-market operations leaders. Delivered: roadmaps and pilots. Repeats: kickoffs, weekly client check-ins, monthly invoicing. Look up: what we promised each client and when it ends. Systems: HubSpot keeps each client's deals, contacts, and invoices, and is updated whenever one changes.
+Scope: the work I do (a solo AI consultant). Questions: which playbooks did we use on the Acme engagements, and what did we change along the way; why did Bowman stop after the data review; what did we promise each client, and when does it end. Named things: Acme Manufacturing, Bowman Foods, Reston Health, the AI Roadmap engagement, the Acme pilot, the kickoff checklist, the discovery interview, Notion, HubSpot. Who for: mid-market operations leaders. Delivered: roadmaps and pilots. Repeats: kickoffs, weekly client check-ins, monthly invoicing. Systems: HubSpot keeps each client's deals, contacts, and invoices, and is updated whenever one changes.
 
 ## `types.md`
 
 The blueprint approved in Phase 4. It exists only until the build, which copies all of it into `knowledge/SCHEMA.md` and deletes it.
 
 ```markdown
+# Questions
+
+1. Which playbooks did we use on the Acme engagements, and what did we change along the way?
+2. Why did Bowman stop after the data review?
+3. What did we promise each client, and when does it end?
+
 # The types
 
 ## Client
@@ -75,7 +81,8 @@ title: Acme Manufacturing
 description: Mid-market logistics manufacturer, client since 2024.
 records: { hubspot: https://app.hubspot.com/contacts/00000000/record/0-2/12345678 }
 generated: { by: process:ingest, at: 2026-09-21T15:10:00Z }
-verified: { by: human:jamesgray, at: 2026-09-21T15:20:00Z }
+verified:
+  - { by: human:jamesgray, at: 2026-09-21T15:20:00Z }
 stale_after: 2027-03-31T00:00:00Z
 sources:
   - id: acme-msa-2026

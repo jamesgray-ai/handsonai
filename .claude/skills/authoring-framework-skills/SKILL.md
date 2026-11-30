@@ -162,6 +162,8 @@ Format: **"Part N of M — [plain name]."** Phases are internal and their number
 
 ### 4. Question blocks: teaching at the point of asking
 
+Question blocks are for the five framework skills only. Other plugin skills that interview a leader, such as `building-knowledge-graph`, follow the runtime rules and vocabulary above but ask plain questions, giving any reason in one plain sentence inside the question, never as a labelled *Why*, *Example* or *Not sure?* line (James, 2026-11-29). In `building-knowledge-graph` two things differ on purpose: its grouped messages (the one system-of-record guess and the one connections-and-approval message, and a single combined offer) each count as one question; and *connection* there means a link between two kinds of things, so the platform feature is called a *connector* (its Never column doesn't apply).
+
 Every line the leader reads has to earn its place, and every line in the skill costs context the model needs for the interview. So a question gets only the teaching lines it needs, each tested on its own:
 
 - **Why:** only when answering needs a framework concept the leader hasn't met yet (a checkpoint, fixed or flexible, a must-have), or when what the answer is used for isn't obvious from the question.
