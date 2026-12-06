@@ -118,4 +118,5 @@ Build them outside both repositories, never in them, and never commit them.
 built: open the plugin repository, select **Releases** (to the right of the list of files), then
 **Draft a new release**. Under **Choose a tag**, pick `<plugin>-vX.Y.Z` (the tag the release already
 pushed). Title it `<plugin> vX.Y.Z`, drop the ZIP files into the box for files, and select **Publish
-release**. Tell them which folder on their computer holds the files.
+release**. Build the files in a folder beside their repositories (not a hidden temporary folder),
+name it, and open it for them. Once the release is published, that folder can be deleted.

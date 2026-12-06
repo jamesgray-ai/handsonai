@@ -268,8 +268,8 @@ On their yes:
    release can't go out and nothing was sent. If the plugin repository already has a release, undo
    this one's changes with `git -C <plugin folder> checkout -- . && git -C <plugin folder> clean -fd`;
    on a first release there's nothing to undo.
-3. Run `git -C <plugin folder> status --short` and check every file is under `plugins/` or
-   `.claude-plugin/`, or is `.agents/plugins/marketplace.json`, `.gitignore`, `.gitattributes`,
+3. Run `git -C <plugin folder> status --short --untracked-files=all` and check every file is under
+   `plugins/`, `.claude-plugin/` or `.agents/plugins/`, or is `.gitignore`, `.gitattributes`,
    `README.md` or `release-plan.txt`. Ask before including anything else.
 4. Commit the release in one commit: `git -C <plugin folder> add -A`, then commit with the subject
    `Release <plugin> vX.Y.Z[, <plugin> vX.Y.Z] from <source folder name>@<source commit>` (plugins in
@@ -294,8 +294,10 @@ On their yes:
    `gh release create <plugin>-vX.Y.Z <folder>/*.zip --verify-tag --title "<plugin> vX.Y.Z" --notes "<the body line>"`
    (if GitHub says that release already exists, `gh release upload <plugin>-vX.Y.Z <folder>/*.zip --clobber`),
    then delete the folder. If `gh` isn't installed or signed in, or the release fails, the version is
-   still released for Claude and ChatGPT: say so plainly, and give the by-hand steps in
-   `references/by-hand.md` (keep the folder until they're done). Never commit a ZIP file, and never
+   still released for Claude and ChatGPT: say so plainly, run
+   `zips <plugin> --out <the source repository's parent folder>/<plugin>-vX.Y.Z-zips` so the files sit
+   in a folder they can find beside their repositories, open that folder for them, and give the
+   by-hand steps in `references/by-hand.md`. Never commit a ZIP file, and never
    undo the push because of this step.
 
 #### Phase 6 — Get it to your team

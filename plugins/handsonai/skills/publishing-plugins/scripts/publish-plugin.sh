@@ -335,12 +335,13 @@ source_path() { # kind name -> path in the source. A skill in both skills folder
   elif [ -f "$b/SKILL.md" ]; then printf '%s' "$b"
   else printf '%s' "$a"; fi
 }
-conflicts() { # skills in both skills folders whose contents differ
+conflicts() { # skills in both skills folders whose contents differ (not those kept just for the user)
   [ "$SKILLS_DIR" != "$ALT_SKILLS_DIR" ] || return 0
   local d n
   for d in "$SOURCE/$ALT_SKILLS_DIR"/*/; do
     [ -f "${d}SKILL.md" ] || continue
     n="$(basename "$d")"
+    plan_lines | grep -qx "none skill $n" && continue
     [ -f "$SOURCE/$SKILLS_DIR/$n/SKILL.md" ] || continue
     diff -rq -x .DS_Store -x Thumbs.db -x desktop.ini -x .git -x node_modules -x __pycache__ -x '*.pyc' \
         "$SOURCE/$SKILLS_DIR/$n/" "$SOURCE/$ALT_SKILLS_DIR/$n/" >/dev/null 2>&1 \
@@ -906,8 +907,9 @@ do_bump() {
 make_zip() {
   local out="$1" dir="$2" tool="${PUBLISH_ZIP_TOOL:-}" py=""
   shift 2
-  command -v python3 >/dev/null 2>&1 && py=python3
-  [ -n "$py" ] || { command -v python >/dev/null 2>&1 && python -c 'import sys; sys.exit(sys.version_info[0] < 3)' 2>/dev/null && py=python; }
+  # Probe, don't just look: on Windows "python3" can be a store shortcut that only prints a message.
+  python3 -c 'import zipfile' >/dev/null 2>&1 && py=python3
+  [ -n "$py" ] || { python -c 'import sys, zipfile; sys.exit(sys.version_info[0] < 3)' >/dev/null 2>&1 && py=python; }
   if [ -z "$tool" ]; then
     if command -v zip >/dev/null 2>&1; then tool=zip
     elif [ -n "$py" ]; then tool=python
@@ -954,14 +956,17 @@ do_zips() {
   # and Copilot plugins hold only skills and connectors). A skill named like the plugin keeps its
   # own <skill>.zip, so the plugin archive becomes <plugin>-plugin.zip.
   archive="$1.zip"; [ -d "$dir/skills/$1" ] && archive="$1-plugin.zip"
+  [ ! -d "$dir/skills/${archive%.zip}" ] || die "skills named $1 and $1-plugin leave no name for the plugin archive; rename one of them"
   rm -f "$OUT/$archive"
-  make_zip "$OUT/$archive" "$dir" .claude-plugin .codex-plugin skills
+  make_zip "$OUT/$archive" "$dir" .claude-plugin .codex-plugin skills && [ -s "$OUT/$archive" ] \
+    || die "couldn't build $archive. Build the ZIP files by hand: see references/by-hand.md"
   note "built $archive"
   for skill in "$dir"/skills/*/; do
     [ -f "${skill}SKILL.md" ] || continue
     skill="$(basename "$skill")"
     rm -f "$OUT/$skill.zip"
-    make_zip "$OUT/$skill.zip" "$dir/skills" "$skill"
+    make_zip "$OUT/$skill.zip" "$dir/skills" "$skill" && [ -s "$OUT/$skill.zip" ] \
+      || die "couldn't build $skill.zip. Build the ZIP files by hand: see references/by-hand.md"
     note "built $skill.zip"
   done
   note "ZIPS $OUT"

@@ -438,6 +438,12 @@ grep -q 'Claude copy' "$C/plg/plugins/team/skills/memo/SKILL.md" && ok || bad "r
 printf 'draft\n' >> "$C/src/.agents/skills/brief/SKILL.md"
 expect_contains "$(run check --plugin-repo "$C/plg")" "not yet saved in its history" "uncommitted changes in .agents/skills are caught"
 g "$C/src" checkout -- .
+# a conflict on a skill kept just for the user doesn't block a release
+mkdir -p "$C/src/.claude/skills/mine" "$C/src/.agents/skills/mine"
+printf -- '---\nname: mine\n---\nOne\n' > "$C/src/.claude/skills/mine/SKILL.md"; printf -- '---\nname: mine\n---\nTwo\n' > "$C/src/.agents/skills/mine/SKILL.md"
+g "$C/src" add -A; g "$C/src" commit -m mine; run assign --plugin-repo "$C/plg" none skill mine >/dev/null
+out="$(run copy --plugin-repo "$C/plg")"; expect_code $? 0 "a conflict on a kept-back skill doesn't stop copy"
+expect_absent "$out" "CONFLICT" "a kept-back skill isn't a conflict to resolve"
 # a source with skills only in .agents/skills can be set up
 O="$TMP/codex-only"; mkdir -p "$O/src/.agents/skills/x" "$O/plg"; printf -- '---\nname: x\n---\n' > "$O/src/.agents/skills/x/SKILL.md"; git init -q "$O/plg"
 expect_contains "$(run setup --plugin-repo "$O/plg" --source "$O/src")" "saved settings" "a source with only .agents/skills is accepted"
@@ -474,6 +480,11 @@ out="$(run zips --plugin-repo "$PLG" sales)"; zd="$(printf '%s\n' "$out" | sed -
 rm -rf "$zd"
 [ -z "$(git -C "$PLG" status --porcelain)" ] && ok || bad "building ZIPs changed the plugin repository"
 expect_contains "$(run zips --plugin-repo "$PLG" nobody)" "no plugin named nobody" "zips for an unknown plugin refused"
+# a zip tool that fails (Windows' store shortcut for python3) stops zips instead of reporting success
+FB="$TMP/fakebin"; mkdir -p "$FB"; printf '#!/bin/sh\necho "Python was not found"; exit 9009\n' > "$FB/python3"; chmod +x "$FB/python3"
+out="$(PATH="$FB:$PATH" PUBLISH_ZIP_TOOL=python run zips --plugin-repo "$PLG" sales --out "$TMP/zips-broken")"; code=$?
+[ "$code" != "0" ] && ok || bad "a failed ZIP build exited 0"
+expect_absent "$out" "ZIPS " "a failed ZIP build doesn't name a folder"
 # a skill named like its plugin keeps its own ZIP
 N="$TMP/samename"; mkdir -p "$N/src/.claude/skills/team" "$N/plg"; printf -- '---\nname: team\n---\n' > "$N/src/.claude/skills/team/SKILL.md"
 git init -q "$N/src"; g "$N/src" add -A; g "$N/src" commit -m i; git init -q "$N/plg"

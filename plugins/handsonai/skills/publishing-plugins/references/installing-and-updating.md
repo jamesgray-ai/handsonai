@@ -120,7 +120,8 @@ their workspace admin.
 
 ## Microsoft 365 Copilot (Cowork)
 
-Copilot takes the **plugin archive**, `<plugin>.zip`, from the release (see
+Copilot takes the **plugin archive**, `<plugin>.zip` (`<plugin>-plugin.zip` when a skill has the
+plugin's name), from the release (see
 [Downloading the ZIP files](#downloading-the-zip-files)). It holds the skills only.
 
 **First release.**
