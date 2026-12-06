@@ -2,32 +2,40 @@
 name: publishing-plugins
 description: >-
   This skill should be used when the user wants to publish their skills and agents to their team as
-  Claude plugins, or release a change to plugins they already publish. It keeps two GitHub
-  repositories apart: the source repository where the user builds and changes skills and agents, and
-  a plugin repository that holds only released work and that teammates install from. One plugin
-  repository can hold several plugins; the user decides which skills and agents go into each, and
-  that decision is recorded. Each run copies what changed, recommends the new version number for
-  each plugin, saves the release and sends it to GitHub. Triggers: "publish my plugin", "publish my
-  skills", "release my plugin", "set up my plugin repository", "update my plugin", "add a plugin",
-  "add this skill to my plugin", "stop publishing this skill".
+  plugins for Claude and ChatGPT, or release a change to plugins they already publish. It keeps two
+  GitHub repositories apart: the source repository where the user builds and changes skills and
+  agents, and a plugin repository that holds only released work and that teammates install from in
+  Claude or ChatGPT. One plugin repository can hold several plugins; the user decides which skills
+  and agents go into each, and that decision is recorded. Each run copies what changed, recommends
+  the new version number for each plugin, saves the release, sends it to GitHub and attaches ZIP
+  files for Microsoft 365 Copilot and Gemini. Triggers: "publish my plugin", "publish my skills",
+  "release my plugin", "set up my plugin repository", "update my plugin", "add a plugin", "add this
+  skill to my plugin", "stop publishing this skill".
 ---
 
 # Publishing Plugins
 
 Publish skills and agents from the **source repository**, where they're built and changed, to a
-separate **plugin repository** that teammates install in Claude. Skills and agents live once, in the
-source repository's `.claude/skills/` and `.claude/agents/`. The plugin repository can hold several
-plugins (one per team, for example), and a **release plan** in it records which skills and agents go
-into each plugin, or which are kept just for the user. Nothing reaches a team until someone decides
-it should, and every release of a plugin gets a new version number.
+separate **plugin repository** that teammates install from. One release serves both platforms: each
+plugin installs in Claude and in ChatGPT from the same plugin repository, and every release also
+attaches ZIP files to GitHub for teammates on Microsoft 365 Copilot and Gemini, which take uploads
+instead. Skills live in the source repository's `.claude/skills/` (or `.agents/skills/`, where
+ChatGPT and Codex keep them) and agents in `.claude/agents/`. Agents go only to Claude: ChatGPT
+plugins and the ZIP files carry skills only. The plugin repository can hold several plugins (one per
+team, for example), and a **release plan** in it records which skills and agents go into each plugin,
+or which are kept just for the user. Nothing reaches a team until someone decides it should, and
+every release of a plugin gets a new version number.
 
-The script `scripts/publish-plugin.sh` does the copying, the release plan and the version numbers. It
-needs Bash and Git on the user's own computer: built into macOS; on Windows, Git for Windows (which
-brings Git Bash). It runs where Claude works on the user's computer: Claude Code, including the Code
-tab in the Claude desktop app. If you can't run commands on the user's computer, or `git` isn't
+The script `scripts/publish-plugin.sh` does the copying, the release plan, the version numbers, both
+platforms' files and the ZIP files. It needs Bash and Git on the user's own computer: built into
+macOS; on Windows, Git for Windows (which brings Git Bash). It runs where an AI works on the user's
+computer: Claude Code (including the Code tab in the Claude desktop app) and Codex on the user's
+computer. Codex asks before it changes files outside the folder it's working in or uses the internet:
+when it asks to change the plugin repository or send to GitHub, tell the leader it's part of
+publishing and to allow it. If you can't run commands on the user's computer, or `git` isn't
 installed, say so plainly and stop: "Publishing needs to run on your own computer. Open the Code tab
-in the Claude desktop app, choose this folder, and say 'publish my plugin' there." Where `bash` is
-missing but `git` works, follow `references/by-hand.md`.
+in the Claude desktop app, or Codex on your computer, choose this folder, and say 'publish my plugin'
+there." Where `bash` is missing but `git` works, follow `references/by-hand.md`.
 
 The leader never types a path, a Git command or a file name. You find folders, run commands, and
 play back what you found in plain words for them to confirm.
@@ -47,7 +55,9 @@ mentioned) as its `source=`, this is a release:
    show what Git said and stop.
 2. Run `list` and say in one line what you found (if it marks a version "not yet on GitHub", say
    that too): "Your source repository is my-ai-work; your plugin
-   repository acme-plugins holds sales-team-skills (version 1.0.2)."
+   repository acme-plugins holds sales-team-skills (version 1.0.2)." If a plugin with skills has no
+   ChatGPT files yet (no `plugins/<name>/.codex-plugin/`), add: "This release also adds what ChatGPT
+   needs, so teammates on ChatGPT can install your plugins too."
 3. If the user asked to add a plugin or move a skill, do Phase 2 for that. Then go to Phase 3.
 
 Otherwise this is the first time: start at Phase 1.
@@ -56,12 +66,13 @@ Otherwise this is the first time: start at Phase 1.
 
 Say: "Two places are involved. Your **source repository** is where you build and change your skills;
 it stays as it is. Your **plugin repository** is a second GitHub repository that holds only what you
-choose to share. Teammates add it to Claude once, and every update you release reaches them. Claude
-calls a repository like this a marketplace."
+choose to share. Teammates add it to Claude or ChatGPT once, and every update you release reaches
+them. Claude and ChatGPT call a repository like this a marketplace. Teammates on Microsoft 365
+Copilot or Gemini get ZIP files of each release to upload instead."
 
 1. **Find the source repository yourself.** Start from the folder you're working in. It's the source
-   repository if it has skills in `.claude/skills` (folders, each holding a `SKILL.md`) or agents in
-   `.claude/agents`. If not, look one level down in its folders. Play back what you found: "Your
+   repository if it has skills in `.claude/skills` or `.agents/skills` (folders, each holding a
+   `SKILL.md`) or agents in `.claude/agents`. If not, look one level down in its folders. Play back what you found: "Your
    source repository is **my-ai-work**. It has 6 skills (meeting-recap, proposal-writer, …) and 1
    agent (research-helper). Is that the right one?" Treat a vague yes ("it's my AI folder") as yes
    once you've named its skills back to them. If you can't find it, ask: "What's the name of
@@ -75,13 +86,13 @@ calls a repository like this a marketplace."
    recommend I create it for you on GitHub as **private**: these skills are your company's work, and
    private means only people you add can install them."
 3. **Name the plugin repository: its own question, never folded into another.** Ask: "What's your
-   company called? Your teammates see the plugin repository's name when they add it to Claude." Never
+   company called? Your teammates see the plugin repository's name when they add it." Never
    take a name from their GitHub account, their computer or a folder without asking. Suggest their
    answer with `-plugins` on the end and ask them to keep it or type their own: "I'll call it
    **acme-plugins**. Keep that name, or type another?" Keep it clearly different from the plugin
    names to come (`acme-plugins` holds `sales-team-skills`). It's lowercase with hyphens; convert
    whatever they say into that form. With their OK, run
-   `gh repo create <name> --private --clone --description "<company>'s Claude plugins, released from <source folder name>."`
+   `gh repo create <name> --private --clone --description "<company>'s plugins for Claude and ChatGPT, released from <source folder name>."`
    **in the source repository's parent folder**. If `gh` isn't installed or signed in, ask them to
    create an empty private repository with that name on github.com (no README, no license) and paste
    its web address here; then run `git clone <address>` in the source repository's parent folder
@@ -101,7 +112,7 @@ Never fill in an answer for them, and never offer a rename only through "Other".
 1. "Who should get these? One plugin for your whole team is the simple start; separate plugins make
    sense when different teams need different skills."
 2. **The plugin's name**, from their answer: "I'll call it **sales-team-skills**. Your teammates see
-   this name in Claude. Keep it, or type another?" Lowercase with hyphens; convert what they say.
+   this name when they install it. Keep it, or type another?" Lowercase with hyphens; convert what they say.
 3. **Its description**, one sentence a teammate reads before installing: "I'll describe it as:
    'Meeting, proposal and research skills for the sales team.' Keep it, or change it?"
 
@@ -114,6 +125,11 @@ Then run `add-plugin --plugin-repo <plugin folder> --name <name> --description "
   and the `name:` in its `SKILL.md`, then commit and push the rename in the source repository
   (their OK to rename covers this; don't ask again in Phase 3).
 - `EMPTY`: a skill whose `SKILL.md` has no name isn't finished. Say so and leave it out until it is.
+- `CONFLICT`: a skill is in both `.claude/skills` and `.agents/skills` and the two copies differ.
+  Never pick one yourself. Say what differs in a few words and ask: "[skill] is in your source
+  repository twice, and the two copies are different: [what differs]. Which one should your team
+  get?" With their answer, make the other copy match it (they're kept identical from then on),
+  commit and push that in the source repository, and run `check` again.
 
 Then for the `UNDECIDED` skills and agents, ask the user to choose, one plugin or "kept just for you"
 for each. **Who gets what is their decision: never mark a choice as recommended and never preselect
@@ -160,7 +176,8 @@ Otherwise act on what it reports, one item at a time:
 - **UNPUSHED:** a release was saved on this computer but never reached GitHub (an earlier send
   failed). Send it now with `git -C <plugin folder> push` (or `push -u origin HEAD` with no
   upstream), then run `check` again. If it fails again, say what went wrong in plain words and stop.
-- **RENAME, EMPTY, UNDECIDED:** back to Phase 2 for those items. Nothing undecided is shared.
+- **RENAME, EMPTY, CONFLICT, UNDECIDED:** back to Phase 2 for those items. Nothing undecided is
+  shared.
 - **MISSING** and **ONLY IN PLUGIN** mean this release would remove something from a plugin.
   - **They just asked to stop sharing it** (Phase 2): that's their approval. Don't ask again.
   - **It's no longer in the source repository** (deleted or renamed): if it's there under another
@@ -224,6 +241,7 @@ Play each plugin's changes back in plain words and recommend its version, with t
 | First release | 1.0.0 | "Its first release." |
 | A skill or agent removed | major (2.0.0) | "Anyone who used the removed one will notice it's gone." |
 | A skill or agent added | minor (1.1.0) | "Something new, nothing taken away." |
+| Added ChatGPT support (the plugin's first release since this skill wrote ChatGPT files) | minor (1.1.0) | "Teammates on ChatGPT can now install it; nothing changes for Claude." |
 | Only changes to existing ones | patch (1.0.1) | "Improvements to what's already there." |
 
 The biggest kind of change in a plugin wins. Ask once, naming each changed plugin with its version
@@ -241,7 +259,8 @@ On their yes:
    file so the version numbers always agree.
 2. **Validate** where the `claude` command is installed (`claude --version` works): run
    `claude plugin validate <plugin folder>` and `claude plugin validate <plugin folder>/plugins/<name>`
-   for each released plugin. The exit code decides: only a non-zero exit stops the release. Ignore
+   for each released plugin. (There's no ChatGPT checker to run; the script writes ChatGPT's files
+   from the Claude ones.) The exit code decides: only a non-zero exit stops the release. Ignore
    warnings, "passed with warnings" and notes about what the public plugin directory would require
    (such as a LICENSE file), and say nothing about them. On a failure, say what failed in plain words.
    If it's in a skill or agent, fix it in the source repository (never in the plugin repository),
@@ -250,8 +269,8 @@ On their yes:
    this one's changes with `git -C <plugin folder> checkout -- . && git -C <plugin folder> clean -fd`;
    on a first release there's nothing to undo.
 3. Run `git -C <plugin folder> status --short` and check every file is under `plugins/` or
-   `.claude-plugin/`, or is `.gitignore`, `.gitattributes`, `README.md` or `release-plan.txt`. Ask before including
-   anything else.
+   `.claude-plugin/`, or is `.agents/plugins/marketplace.json`, `.gitignore`, `.gitattributes`,
+   `README.md` or `release-plan.txt`. Ask before including anything else.
 4. Commit the release in one commit: `git -C <plugin folder> add -A`, then commit with the subject
    `Release <plugin> vX.Y.Z[, <plugin> vX.Y.Z] from <source folder name>@<source commit>` (plugins in
    alphabetical order) and a body with one line per released plugin:
@@ -264,15 +283,28 @@ On their yes:
    commit (`git -C <plugin folder> reset --soft HEAD~1`) and say the version was already released.
 6. Push it to GitHub with its tags: `git -C <plugin folder> push --follow-tags`. If the folder has no
    upstream yet (`git -C <plugin folder> rev-parse --abbrev-ref @{u}` fails), use
-   `git -C <plugin folder> push --follow-tags -u origin HEAD`. Push last: Claude decides an update is
-   ready from what it finds on GitHub, so it must only ever find a finished release. If the push
-   fails, say what went wrong in plain words and stop; never retry with force.
+   `git -C <plugin folder> push --follow-tags -u origin HEAD`. Push last: Claude and ChatGPT decide
+   an update is ready from what they find on GitHub, so they must only ever find a finished release.
+   If the push fails, say what went wrong in plain words and stop; never retry with force.
+7. **ZIP files for Microsoft 365 Copilot and Gemini**, after the push, for each released plugin that
+   has skills. This is part of every release: do it and say so in one line ("Attaching ZIP files to
+   version [X] on GitHub, for teammates on Microsoft 365 Copilot or Gemini."). Run
+   `zips <plugin>`; it builds the files in a new folder outside both repositories and prints
+   `ZIPS <folder>`. If `gh auth status` works, run in the plugin folder
+   `gh release create <plugin>-vX.Y.Z <folder>/*.zip --verify-tag --title "<plugin> vX.Y.Z" --notes "<the body line>"`
+   (if GitHub says that release already exists, `gh release upload <plugin>-vX.Y.Z <folder>/*.zip --clobber`),
+   then delete the folder. If `gh` isn't installed or signed in, or the release fails, the version is
+   still released for Claude and ChatGPT: say so plainly, and give the by-hand steps in
+   `references/by-hand.md` (keep the folder until they're done). Never commit a ZIP file, and never
+   undo the push because of this step.
 
-#### Phase 6 — Get it into Claude
+#### Phase 6 — Get it to your team
 
-Read `references/installing-and-updating.md` and give the steps for where they use Claude: on a
-plugin's first release, how to add the plugin repository and install the plugin, and how to give a
-teammate access; on later releases, how to get the new version. Close with: "Version [X] of
+Read `references/installing-and-updating.md`. On a plugin's first release, ask once: "Where do your
+teammates use AI: Claude, ChatGPT, Microsoft 365 Copilot or Gemini? More than one is fine." Then
+give only those platforms' steps: on a first release, how to add the plugin repository (or upload the
+ZIP files) and install the plugin, and how to give a teammate access; on later releases, how to get
+the new version. Say once that agents come only with the Claude install. Close with: "Version [X] of
 [plugin] is on GitHub. Every version is listed on your plugin repository's Tags page. Next time you
 change a skill, commit and push it in **[source folder]**, then say 'publish my plugin'. Your plugin
 repository is **[plugin folder]**, next to it."
@@ -280,8 +312,12 @@ repository is **[plugin folder]**, next to it."
 ## Output
 
 - In the plugin repository: `plugins/<name>/` for each plugin (its `.claude-plugin/plugin.json`,
-  `skills/`, `agents/`), `.claude-plugin/marketplace.json`, `release-plan.txt`, `README.md`, and one
-  commit per release, tagged `<plugin>-vX.Y.Z`, pushed to GitHub.
+  `.codex-plugin/plugin.json` when it has skills, `skills/`, `agents/`),
+  `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `release-plan.txt`,
+  `README.md`, and one commit per release, tagged `<plugin>-vX.Y.Z`, pushed to GitHub.
+- On GitHub, a release for each tag with `<plugin>.zip` (both manifests and the skills, no agents) and
+  one `<skill>.zip` per skill (the skill folder at the ZIP's root). A skill named like its plugin
+  makes the plugin archive `<plugin>-plugin.zip`. ZIP files are never committed.
 - A `.publish-plugin` settings file in the plugin repository, kept out of GitHub.
 - The source repository changes only when the user agrees: committing and pushing their own edits,
   or renaming a folder that can't be released.
@@ -294,7 +330,8 @@ repository is **[plugin folder]**, next to it."
   from, and that version is on GitHub, so anyone can trace a plugin version back to exactly what was
   shared.
 - **One release, one commit.** Each released plugin gets a higher version number; the marketplace
-  file is rebuilt from the plugins, never edited by hand.
+  files and the ChatGPT manifests are rebuilt from the plugins, never edited by hand, so all four
+  files always carry the same version.
 - **Never force-push and never rewrite the plugin repository's history.** Teammates install from it.
 - **The user approves the names, the description, who gets what, the versions and the release.** Ask
   each as its own question. Everything else is yours to do, including finding folders and running
@@ -304,7 +341,8 @@ repository is **[plugin folder]**, next to it."
   skill, plugin and folder, never "it". Never narrate the script's checks; say what is happening to
   their skills.
 - **Skills and agents only.** A skill is a folder holding `SKILL.md`; an agent is a `.md` file at
-  the top of the agents folder. Nothing else in the source repository is ever copied.
+  the top of the agents folder. Nothing else in the source repository is ever copied. Agents reach
+  Claude only.
 - `references/installing-and-updating.md`: read at Phase 6.
-- `references/by-hand.md`: read when `bash` won't run but `git` does, or the script reports an error
-  you can't resolve.
+- `references/by-hand.md`: read when `bash` won't run but `git` does, the script reports an error
+  you can't resolve, or the ZIP files can't be attached with `gh`.
