@@ -781,15 +781,17 @@ done
 # worked example: examples/weekly-status-report is an internal, unpublished fixture laid out as on Claude desktop:
 # Documents/ai-workspace/ is the working folder (registry/ beside framework/weekly-status-report/) and
 # Documents/status-reports/ is the workflow's folder, outside it. The registry lints with exactly
-# one expected warning (the re-check date has passed) and composes to a no-op.
+# one expected warning (the re-check date has passed) and composes to a no-op. Its backlog workflows are
+# dated 2026-06-01, so the "backlog for N days" warning fires once they pass 183 days old; that warning
+# depends on today's date, not on the code, so it is set aside here.
 EXROOT="$REPO_ROOT/examples/weekly-status-report"
 EX="$EXROOT/Documents/ai-workspace"
 EXW="$EX/framework/weekly-status-report"
 ex_out=$(cd "$EX" && node "$TOOLS/lint-registry.js" registry 2>&1) && ok "worked example lints with exit 0" || bad "worked example lint failed: $(tail -1 <<<"$ex_out")"
 grep -q "ERROR" <<<"$ex_out" && bad "worked example has lint errors" || ok "worked example has no lint errors"
-ex_warns=$(grep -c "^WARN" <<<"$ex_out" || true)
+ex_warns=$(grep "^WARN" <<<"$ex_out" | grep -vc "backlog for [0-9]* days -- triage or retire" || true)
 grep -q "WARN.*stale_after 2026-09-08 is past -- re-check due" <<<"$ex_out" && [ "$ex_warns" -eq 1 ] \
-  && ok "worked example: exactly the expected re-check-due warning" || bad "worked example: expected exactly one warning (re-check due), got $ex_warns: $(grep '^WARN' <<<"$ex_out")"
+  && ok "worked example: exactly the expected re-check-due warning" || bad "worked example: expected exactly one warning (re-check due), got $ex_warns: $(grep '^WARN' <<<"$ex_out" | grep -v 'backlog for [0-9]* days')"
 (cd "$EX" && node "$TOOLS/compose-registry.js" --check registry >/dev/null 2>&1) && ok "worked example composes to a no-op (REGISTRY.md, indexes, GENERATED blocks all current)" \
   || bad "worked example has stale derived views: $(cd "$EX" && node "$TOOLS/compose-registry.js" --check registry 2>&1 | grep STALE | tr '\n' ' ')"
 grep -q "| \[Weekly Status Report\](registry/workflows/weekly-status-report.md) | in-production | Live |" "$EX/REGISTRY.md" \
