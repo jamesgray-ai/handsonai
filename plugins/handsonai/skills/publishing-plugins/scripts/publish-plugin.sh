@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # publish-plugin.sh — release skills and agents from a source repository into one or more
-# Claude plugins in a separate plugin repository, with a version number per plugin.
+# plugins in a separate plugin repository, with a version number per plugin. Each plugin installs
+# in Claude and in ChatGPT (Codex) from the same repository, and the zips command builds ZIP files
+# for platforms that take uploads instead (Microsoft 365 Copilot, Gemini).
 # Needs only Bash and Git: built into macOS; on Windows, run it in Git Bash (Git for Windows).
 #
 # Usage: publish-plugin.sh <command> --plugin-repo <path> [options] [arguments]
@@ -22,12 +24,22 @@
 #   changes     Lists what changed per plugin since the last saved release, with the version
 #               change each one calls for.
 #   bump        <plugin> <major|minor|patch|first|X.Y.Z>   Sets that plugin's new version.
+#   zips        <plugin> [--out <dir>]   Builds <plugin>.zip (both manifests and skills/, no agents)
+#               and one <skill>.zip per skill (the skill folder at the ZIP root) in a new folder
+#               outside the plugin repository, and prints "ZIPS <folder>". Never committed.
+#
+# Skills are read from the source's skills folder (.claude/skills by default) and from
+# .agents/skills, where ChatGPT and Codex keep them. A skill in both with different contents is
+# reported as CONFLICT and nothing is copied until one copy is chosen. Agents come only from the
+# agents folder and go only into the Claude side: ChatGPT plugins carry skills only.
 #
 # Files in the plugin repository:
 #   .publish-plugin    settings (a path on this computer; kept out of Git)
 #   release-plan.txt   one line per skill or agent: <plugin|none> <skill|agent> <name>
-#   .claude-plugin/marketplace.json   rebuilt from the plugins on every change
+#   .claude-plugin/marketplace.json   Claude's list of plugins: rebuilt from the plugins on every change
+#   .agents/plugins/marketplace.json  ChatGPT's list (plugins with at least one skill): rebuilt the same way
 #   plugins/<name>/.claude-plugin/plugin.json, skills/, agents/
+#   plugins/<name>/.codex-plugin/plugin.json   ChatGPT's manifest: rebuilt from the Claude one, same version
 #
 # Exit codes: 0 ok · 1 usage or error · 2 needs attention · 3 possible secret found.
 # Never commits or pushes: the skill does that after the person approves.
@@ -45,7 +57,7 @@ json_escape() { printf '%s' "$1" | tr '\n\r\t' '   ' | sed 's/\\/\\\\/g; s/"/\\"
 cmd="${1:-}"; [ -n "$cmd" ] || die "no command. Run with no arguments to see usage in the file header."
 shift
 
-REPO=""; SOURCE=""; NAME=""; MARKET=""; DESCRIPTION=""; OWNER=""; SKILLS_DIR=""; AGENTS_DIR=""
+REPO=""; SOURCE=""; NAME=""; MARKET=""; DESCRIPTION=""; OWNER=""; SKILLS_DIR=""; AGENTS_DIR=""; OUT=""
 ARGS=""
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -57,6 +69,7 @@ while [ $# -gt 0 ]; do
     --owner)       OWNER="${2:-}"; shift 2 ;;
     --skills-dir)  SKILLS_DIR="${2:-}"; shift 2 ;;
     --agents-dir)  AGENTS_DIR="${2:-}"; shift 2 ;;
+    --out)         OUT="${2:-}"; shift 2 ;;
     -*)            die "unknown option $1" ;;
     *)             ARGS="$ARGS $1"; shift ;;
   esac
@@ -67,6 +80,8 @@ set -- $ARGS  # names never contain spaces
 [ -d "$REPO" ] || die "plugin repository folder not found: $REPO"
 REPO="$(cd "$REPO" && pwd -P)"
 MARKET_JSON="$REPO/.claude-plugin/marketplace.json"
+CODEX_MARKET_JSON="$REPO/.agents/plugins/marketplace.json"
+ALT_SKILLS_DIR=".agents/skills"   # where ChatGPT and Codex keep skills; always read as well
 PLAN="$REPO/$PLAN_FILE"
 
 # ---------- settings ----------
@@ -145,7 +160,7 @@ gen_marketplace() { # names...
 # differs from the plugin's own) belongs to another setup, and rewriting it could uninstall or
 # downgrade a plugin people already use. Called before any command changes anything.
 assert_managed() {
-  [ -f "$MARKET_JSON" ] || return 0
+  [ -f "$MARKET_JSON" ] || { assert_codex_managed; return 0; }
   strip_cr "$MARKET_JSON" | grep -Eq "$PLUGINS_KEY_RE" \
     || die "$MARKET_JSON has no \"plugins\" list this skill can manage. Nothing was changed. Use a new, empty plugin repository instead."
   local src listed="" foreign=""
@@ -170,6 +185,7 @@ assert_managed() {
     fi
     die "the marketplace file in this plugin repository isn't one this skill wrote. Nothing was changed. Use a new, empty plugin repository instead, or ask whoever set it up."
   fi
+  assert_codex_managed
 }
 
 # Rebuild the plugins list in marketplace.json from each plugin's plugin.json, so the two can
@@ -179,17 +195,119 @@ regen_marketplace() {
   local tmp="$MARKET_JSON.tmp.$$"
   # shellcheck disable=SC2046
   gen_marketplace $(plugin_names) > "$tmp" && mv "$tmp" "$MARKET_JSON"
+  regen_codex
+}
+
+# ---------- ChatGPT (Codex) files: rebuilt from the Claude ones, never edited by hand ----------
+# Same shape as OpenAI's own examples: .codex-plugin/plugin.json beside .claude-plugin/plugin.json,
+# and .agents/plugins/marketplace.json beside .claude-plugin/marketplace.json. ChatGPT plugins carry
+# skills only, so a plugin with no skills gets no ChatGPT manifest and isn't listed for ChatGPT.
+codex_json() { printf '%s/plugins/%s/.codex-plugin/plugin.json' "$REPO" "$1"; }
+has_skills() { local f; for f in "$REPO/plugins/$1/skills"/*/SKILL.md; do [ -f "$f" ] && return 0; done; return 1; }
+codex_plugin_names() { local p; for p in $(plugin_names); do has_skills "$p" && printf '%s\n' "$p"; done; return 0; }
+author_name() { # plugin.json -> the author's name (still escaped), or empty
+  strip_cr "$1" | awk '/"author"[[:space:]]*:/ { f = 1 } f { print } f && /\}/ { exit }' \
+    | grep -Eo '"name"[[:space:]]*:[[:space:]]*"([^"\\]|\\.)*"' | head -n 1 | sed -E 's/^"name"[[:space:]]*:[[:space:]]*"//; s/"$//'
+}
+gen_codex_plugin() { # plugin -> its .codex-plugin/plugin.json, from its Claude plugin.json
+  local pj desc author
+  pj="$(plugin_json "$1")"; desc="$(json_field "$pj" description)"
+  author="$(author_name "$pj")"; [ -n "$author" ] || author="$1"
+  printf '{\n'
+  printf '  "name": "%s",\n' "$1"
+  printf '  "version": "%s",\n' "$(json_field "$pj" version)"
+  printf '  "description": "%s",\n' "$desc"
+  printf '  "author": {\n    "name": "%s"\n  },\n' "$author"
+  printf '  "skills": "./skills/",\n'
+  printf '  "interface": {\n'
+  printf '    "displayName": "%s",\n' "$1"
+  printf '    "shortDescription": "%s",\n' "$desc"
+  printf '    "developerName": "%s",\n' "$author"
+  printf '    "category": "Productivity"\n'
+  printf '  }\n}\n'
+}
+gen_codex_marketplace() { # the .agents/plugins/marketplace.json for the plugins that have skills
+  local p first=1 m
+  m="$(json_top "$MARKET_JSON" name)"
+  printf '{\n  "name": "%s",\n  "interface": {\n    "displayName": "%s"\n  },\n  "plugins": [' "$m" "$m"
+  for p in $(codex_plugin_names); do
+    [ "$first" = "1" ] && printf '\n' || printf ',\n'
+    first=0
+    printf '    {\n      "name": "%s",\n' "$p"
+    printf '      "source": {\n        "source": "local",\n        "path": "./plugins/%s"\n      },\n' "$p"
+    printf '      "policy": {\n        "installation": "AVAILABLE",\n        "authentication": "ON_INSTALL"\n      },\n'
+    printf '      "category": "Productivity"\n    }'
+  done
+  [ "$first" = "1" ] && printf ']\n}\n' || printf '\n  ]\n}\n'
+}
+regen_codex() {
+  local p cj tmp
+  for p in $(plugin_names); do
+    cj="$(codex_json "$p")"
+    if has_skills "$p"; then
+      mkdir -p "$(dirname "$cj")"; tmp="$cj.tmp.$$"
+      gen_codex_plugin "$p" > "$tmp" && mv "$tmp" "$cj"
+    else
+      rm -f "$cj"; rmdir "$(dirname "$cj")" 2>/dev/null || true
+    fi
+  done
+  mkdir -p "$(dirname "$CODEX_MARKET_JSON")"; tmp="$CODEX_MARKET_JSON.tmp.$$"
+  gen_codex_marketplace > "$tmp" && mv "$tmp" "$CODEX_MARKET_JSON"
+}
+
+# The ChatGPT files are this script's to rebuild. Refuse a ChatGPT marketplace that lists plugins
+# from anywhere else (another setup's file), and stop on one changed by hand since the last release:
+# changed from what was released, and not what this script would write now.
+assert_codex_managed() {
+  local path rel expected edited="" src
+  if [ -f "$CODEX_MARKET_JSON" ]; then
+    strip_cr "$CODEX_MARKET_JSON" | grep -Eq '"(url|git-subdir|npm|package|sha|ref)"[[:space:]]*:' \
+      && die "this plugin repository's ChatGPT marketplace file lists a plugin from another location, which this skill doesn't manage. Nothing was changed. Use a new, empty plugin repository instead."
+    for src in $(strip_cr "$CODEX_MARKET_JSON" | grep -Eo '"path"[[:space:]]*:[[:space:]]*"[^"]*"' | sed -E 's/.*"([^"]*)"$/\1/'); do
+      case "$src" in
+        ./plugins/*) [ -f "$REPO/${src#./}/.claude-plugin/plugin.json" ] \
+          || die "this plugin repository's ChatGPT marketplace file lists $src, which this skill doesn't manage. Nothing was changed. Use a new, empty plugin repository instead." ;;
+        *) die "this plugin repository's ChatGPT marketplace file lists $src, which this skill doesn't manage. Nothing was changed. Use a new, empty plugin repository instead." ;;
+      esac
+    done
+  fi
+  git -C "$REPO" rev-parse --verify HEAD >/dev/null 2>&1 || return 0
+  for path in "$CODEX_MARKET_JSON" "$REPO"/plugins/*/.codex-plugin/plugin.json; do
+    [ -f "$path" ] || continue
+    rel="${path#"$REPO"/}"
+    git -C "$REPO" cat-file -e "HEAD:$rel" 2>/dev/null || continue
+    [ "$(git -C "$REPO" show "HEAD:$rel" | tr -d '\r')" = "$(strip_cr "$path")" ] && continue
+    if [ "$path" = "$CODEX_MARKET_JSON" ]; then expected="$(gen_codex_marketplace)"
+    else
+      expected="$(rel="${rel#plugins/}"; p="${rel%%/*}"; plugin_exists "$p" && has_skills "$p" && gen_codex_plugin "$p")"
+    fi
+    [ "$expected" = "$(strip_cr "$path")" ] || edited="$edited $rel"
+  done
+  if [ -n "$edited" ]; then
+    note "ATTENTION the plugin repository has changes made by hand:"
+    printf ' M %s\n' $edited
+    exit 2
+  fi
 }
 
 # Leftovers from a run that was interrupted never ship.
-clean_tmp() { rm -f "$MARKET_JSON".tmp.* "$PLAN".tmp.* "$REPO"/plugins/*/.claude-plugin/plugin.json.tmp.* 2>/dev/null; return 0; }
+clean_tmp() {
+  rm -f "$MARKET_JSON".tmp.* "$CODEX_MARKET_JSON".tmp.* "$PLAN".tmp.* "$REPO"/plugins/*/.claude-plugin/plugin.json.tmp.* \
+    "$REPO"/plugins/*/.codex-plugin/plugin.json.tmp.* 2>/dev/null
+  return 0
+}
 
 # ---------- source items ----------
+skill_dirs() { # the skills folders to read: the configured one, then .agents/skills
+  printf '%s\n' "$SKILLS_DIR"
+  [ "$SKILLS_DIR" = "$ALT_SKILLS_DIR" ] || printf '%s\n' "$ALT_SKILLS_DIR"
+}
 source_items() { # "skill <name>" / "agent <name>" for everything in the source, sorted
-  local d f
-  if [ -d "$SOURCE/$SKILLS_DIR" ]; then
-    for d in "$SOURCE/$SKILLS_DIR"/*/; do [ -f "${d}SKILL.md" ] && printf 'skill %s\n' "$(basename "$d")"; done
-  fi
+  local d f sd
+  for sd in $(skill_dirs); do
+    [ -d "$SOURCE/$sd" ] || continue
+    for d in "$SOURCE/$sd"/*/; do [ -f "${d}SKILL.md" ] && printf 'skill %s\n' "$(basename "$d")"; done
+  done | sort -u
   if [ -d "$SOURCE/$AGENTS_DIR" ]; then
     for f in "$SOURCE/$AGENTS_DIR"/*.md; do
       [ -f "$f" ] && grep -Eq '^name:[[:space:]]*[^[:space:]]' "$f" && printf 'agent %s\n' "$(basename "$f" .md)"
@@ -206,11 +324,30 @@ empty_skills() { # skills whose SKILL.md has no name: line
   local kind name
   source_items | while read -r kind name; do
     [ "$kind" = "skill" ] || continue
-    grep -Eq '^name:[[:space:]]*[^[:space:]]' "$SOURCE/$SKILLS_DIR/$name/SKILL.md" 2>/dev/null || printf 'skill %s\n' "$name"
+    grep -Eq '^name:[[:space:]]*[^[:space:]]' "$(source_path skill "$name")/SKILL.md" 2>/dev/null || printf 'skill %s\n' "$name"
   done
 }
-source_path() { # kind name -> path in the source
-  [ "$1" = "skill" ] && printf '%s/%s/%s' "$SOURCE" "$SKILLS_DIR" "$2" || printf '%s/%s/%s.md' "$SOURCE" "$AGENTS_DIR" "$2"
+source_path() { # kind name -> path in the source. A skill in both skills folders (identical, or
+                # it's a CONFLICT and never copied) is read from the real folder, not a shortcut to it.
+  if [ "$1" = "agent" ]; then printf '%s/%s/%s.md' "$SOURCE" "$AGENTS_DIR" "$2"; return; fi
+  local a="$SOURCE/$SKILLS_DIR/$2" b="$SOURCE/$ALT_SKILLS_DIR/$2"
+  if [ -f "$a/SKILL.md" ] && { [ ! -L "$a" ] || [ ! -f "$b/SKILL.md" ] || [ -L "$b" ]; }; then printf '%s' "$a"
+  elif [ -f "$b/SKILL.md" ]; then printf '%s' "$b"
+  else printf '%s' "$a"; fi
+}
+conflicts() { # skills in both skills folders whose contents differ (not those kept just for the user)
+  [ "$SKILLS_DIR" != "$ALT_SKILLS_DIR" ] || return 0
+  local d n
+  for d in "$SOURCE/$ALT_SKILLS_DIR"/*/; do
+    [ -f "${d}SKILL.md" ] || continue
+    n="$(basename "$d")"
+    plan_lines | grep -qx "none skill $n" && continue
+    [ -f "$SOURCE/$SKILLS_DIR/$n/SKILL.md" ] || continue
+    diff -rq -x .DS_Store -x Thumbs.db -x desktop.ini -x .git -x node_modules -x __pycache__ -x '*.pyc' \
+        "$SOURCE/$SKILLS_DIR/$n/" "$SOURCE/$ALT_SKILLS_DIR/$n/" >/dev/null 2>&1 \
+      || printf 'skill %s (%s/%s and %s/%s differ)\n' "$n" "$SKILLS_DIR" "$n" "$ALT_SKILLS_DIR" "$n"
+  done
+  return 0
 }
 
 # ---------- release plan ----------
@@ -285,7 +422,7 @@ do_setup() {
     if [ -d "$SOURCE/.claude/agents" ] || [ ! -d "$SOURCE/agents" ]; then AGENTS_DIR=".claude/agents"; else AGENTS_DIR="agents"; fi
   fi
   if [ -z "$(SKILLS_DIR="$SKILLS_DIR" AGENTS_DIR="$AGENTS_DIR" source_items)" ]; then
-    die "no skills or agents found in $SOURCE (looked in $SKILLS_DIR and $AGENTS_DIR)"
+    die "no skills or agents found in $SOURCE (looked in $SKILLS_DIR, $ALT_SKILLS_DIR and $AGENTS_DIR)"
   fi
   assert_managed
   clean_tmp
@@ -352,17 +489,20 @@ EOF
 
 $DESCRIPTION
 
-This repository is a Claude plugin marketplace. It holds only released versions of skills and
-agents, in \`plugins/\`. They are built and changed in a separate source repository, and
-\`$PLAN_FILE\` records which plugin each one is released in.
+This repository is a plugin marketplace for Claude and ChatGPT. It holds only released versions of
+skills and agents, in \`plugins/\`. They are built and changed in a separate source repository, and
+\`$PLAN_FILE\` records which plugin each one is released in. Agents install in Claude only.
 
 ## Install
 
-- **Claude (web, desktop app):** Customize › Plugins › Add › Add marketplace, enter
-  \`$slug\`, then install the plugin your team uses. For a private repository, connect
-  GitHub when asked and give the Claude GitHub App access to this repository only.
+- **Claude (web, desktop app):** on the Plugins page (claude.ai/customize/plugins), Add › Add
+  marketplace, enter \`$slug\`, then install the plugin your team uses. For a private
+  repository, connect GitHub when asked and give the Claude GitHub App access to this repository.
 - **Claude Code:** \`/plugin marketplace add $slug\`, then
   \`/plugin install <plugin>@$MARKET\`.
+- **ChatGPT:** a workspace admin imports this repository under Admin Console › Plugins › Add ›
+  Import marketplace. On your own computer: \`codex plugin marketplace add $slug\`.
+- **Microsoft 365 Copilot and Gemini:** download the ZIP files from this repository's Releases page.
 
 Updates arrive when a new version is released. Don't edit files here by hand: changes are made in
 the source repository and published with the \`publishing-plugins\` skill.
@@ -512,6 +652,8 @@ do_check() {
   if [ -n "$r" ]; then note "RENAME these need a lowercase-with-hyphens name before they can be released:"; printf '%s\n' "$r"; attention=1; fi
   local e; e="$(empty_skills)"
   if [ -n "$e" ]; then note "EMPTY these skills have no name in their SKILL.md:"; printf '%s\n' "$e"; attention=1; fi
+  local cf; cf="$(conflicts)"
+  if [ -n "$cf" ]; then note "CONFLICT these skills are in both skills folders with different contents (choose one copy):"; printf '%s\n' "$cf"; attention=1; fi
   local m; m="$(missing_items)"
   if [ -n "$m" ]; then note "MISSING the release plan lists these, but they're no longer in the source:"; printf '%s\n' "$m"; attention=1; fi
   local u; u="$(undecided_items)"
@@ -527,7 +669,8 @@ do_check() {
   stray="$(git -C "$REPO" -c core.quotepath=off status --porcelain --untracked-files=all | awk '{
       path = substr($0, 4); gsub(/^"|"$/, "", path)
       if (path == "release-plan.txt" || path == ".gitignore" || path == ".gitattributes" || path ~ /^\.claude-plugin\// \
-          || path ~ /^plugins\/[^\/]+\/(\.claude-plugin|skills|agents)(\/|$)/ \
+          || path == ".agents/plugins/marketplace.json" || path ~ /^\.agents\/(plugins\/)?$/ \
+          || path ~ /^plugins\/[^\/]+\/(\.claude-plugin|\.codex-plugin|skills|agents)(\/|$)/ \
           || (substr($0, 1, 2) == "??" && path == "README.md")) next
       print
     }')"
@@ -565,7 +708,7 @@ do_check() {
 
   if git -C "$SOURCE" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     local dirty
-    dirty="$(git -C "$SOURCE" status --porcelain -- "$SKILLS_DIR" "$AGENTS_DIR" 2>/dev/null)"
+    dirty="$(git -C "$SOURCE" status --porcelain -- "$SKILLS_DIR" "$ALT_SKILLS_DIR" "$AGENTS_DIR" 2>/dev/null)"
     if [ -n "$dirty" ]; then
       note "ATTENTION the source has skill or agent changes not yet saved in its history:"
       printf '%s\n' "$dirty"
@@ -608,6 +751,12 @@ do_copy() {
     note "SECRET files that look like passwords or keys would be released. Nothing was copied:"
     printf '%s\n' "$secrets"
     exit 3
+  fi
+  local cf; cf="$(conflicts)"
+  if [ -n "$cf" ]; then
+    note "CONFLICT these skills are in both skills folders with different contents. Nothing was copied:"
+    printf '%s\n' "$cf"
+    exit 2
   fi
   assert_managed
   clean_tmp
@@ -657,13 +806,26 @@ list_units() { # plugin
 
 do_changes() {
   load_settings
-  local has_head=0 p units kind unit before now added removed updated cur any=0 path
+  local has_head=0 p units kind unit before now added removed updated cur any=0 path codex cb cn
   git -C "$REPO" rev-parse --verify HEAD >/dev/null 2>&1 && has_head=1
   for p in $(plugin_names); do
     units="$(list_units "$p")"
-    [ -n "$units" ] || continue
+    cur="$(released_version "$p")"
+    # A plugin released before this skill wrote ChatGPT files gains them on its next release.
+    codex=""
+    if [ -n "$cur" ] && [ "${cur%%.*}" != "0" ]; then
+      cb=0; [ -n "$(git -C "$REPO" ls-tree HEAD "plugins/$p/.codex-plugin/plugin.json")" ] && cb=1
+      cn=0; [ -f "$(codex_json "$p")" ] && cn=1
+      [ "$cb$cn" = "01" ] && codex="added"
+      [ "$cb$cn" = "10" ] && codex="removed"
+    fi
+    [ -n "$units" ] || [ -n "$codex" ] || continue
     any=1; added=0; removed=0; updated=0
     note "plugin $p:"
+    case "$codex" in
+      added)   note "  added ChatGPT support (its skills can now be installed in ChatGPT too)"; added=$((added + 1)) ;;
+      removed) note "  removed ChatGPT support (it no longer has any skills)"; removed=$((removed + 1)) ;;
+    esac
     while IFS="$(printf '\t')" read -r kind unit; do
       [ -n "$kind" ] || continue
       if [ "$kind" = "skill" ]; then path="plugins/$p/skills/$unit"; now=0; [ -d "$REPO/$path" ] && now=1
@@ -677,7 +839,6 @@ do_changes() {
     done <<EOF
 $units
 EOF
-    cur="$(released_version "$p")"
     if   [ -z "$cur" ] || [ "${cur%%.*}" = "0" ]; then note "  suggested bump: first"   # never released
     elif [ "$removed" -gt 0 ];   then note "  suggested bump: major"
     elif [ "$added" -gt 0 ];     then note "  suggested bump: minor"
@@ -740,6 +901,77 @@ do_bump() {
   note "$1 version: $cur -> $new"
 }
 
+# ---------- ZIP files for platforms that take uploads (Microsoft 365 Copilot, Gemini) ----------
+# make_zip <archive> <dir> <item>...: zips the items, as named, from inside dir. Uses zip where it's
+# installed, else Python, else Windows' own tar.exe (Git Bash has no zip). PUBLISH_ZIP_TOOL forces one.
+make_zip() {
+  local out="$1" dir="$2" tool="${PUBLISH_ZIP_TOOL:-}" py=""
+  shift 2
+  # Probe, don't just look: on Windows "python3" can be a store shortcut that only prints a message.
+  python3 -c 'import zipfile' >/dev/null 2>&1 && py=python3
+  [ -n "$py" ] || { python -c 'import sys, zipfile; sys.exit(sys.version_info[0] < 3)' >/dev/null 2>&1 && py=python; }
+  if [ -z "$tool" ]; then
+    if command -v zip >/dev/null 2>&1; then tool=zip
+    elif [ -n "$py" ]; then tool=python
+    elif [ -n "${SYSTEMROOT:-}" ] && [ -x "$(cygpath -u "$SYSTEMROOT" 2>/dev/null)/System32/tar.exe" ]; then tool=wintar
+    else die "no way to make ZIP files on this computer (zip, Python or Windows' tar). Build them by hand: see references/by-hand.md"
+    fi
+  fi
+  case "$tool" in
+    zip)    (cd "$dir" && zip -qr -X "$out" "$@") ;;
+    python) (cd "$dir" && "${py:-python3}" - "$out" "$@" <<'PY'
+import os, sys, zipfile
+out, items = sys.argv[1], sys.argv[2:]
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    for item in items:
+        if os.path.isfile(item):
+            z.write(item); continue
+        for root, dirs, files in os.walk(item):
+            dirs.sort()
+            for f in sorted(files):
+                z.write(os.path.join(root, f))
+PY
+            ) ;;
+    wintar) (cd "$dir" && "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -a -c -f "$(cygpath -w "$out")" "$@") ;;
+    *)      die "unknown PUBLISH_ZIP_TOOL $tool" ;;
+  esac
+}
+
+do_zips() {
+  load_settings
+  [ $# -eq 1 ] || die "zips needs: <plugin> [--out <folder>]"
+  plugin_exists "$1" || die "no plugin named $1"
+  has_skills "$1" || die "$1 has no skills, so there are no ZIP files to build (agents aren't uploaded as ZIPs)"
+  [ -f "$(codex_json "$1")" ] || die "$1 has no ChatGPT manifest yet. Run copy and bump first."
+  local dir="$REPO/plugins/$1" skill archive
+  if [ -n "$OUT" ]; then
+    mkdir -p "$OUT" || die "couldn't create $OUT"
+    OUT="$(cd "$OUT" && pwd -P)"
+  else
+    OUT="$(mktemp -d 2>/dev/null || mktemp -d -t publish-zips)" || die "couldn't create a temporary folder"
+  fi
+  case "$OUT/" in "$REPO/"*) die "the ZIP folder must be outside the plugin repository: ZIP files are never committed" ;; esac
+  case "$OUT/" in "$SOURCE/"*) die "the ZIP folder must be outside the source repository" ;; esac
+  # The plugin archive: both manifests at its root and the skills, no agents (ChatGPT ignores them
+  # and Copilot plugins hold only skills and connectors). A skill named like the plugin keeps its
+  # own <skill>.zip, so the plugin archive becomes <plugin>-plugin.zip.
+  archive="$1.zip"; [ -d "$dir/skills/$1" ] && archive="$1-plugin.zip"
+  [ ! -d "$dir/skills/${archive%.zip}" ] || die "skills named $1 and $1-plugin leave no name for the plugin archive; rename one of them"
+  rm -f "$OUT/$archive"
+  make_zip "$OUT/$archive" "$dir" .claude-plugin .codex-plugin skills && [ -s "$OUT/$archive" ] \
+    || die "couldn't build $archive. Build the ZIP files by hand: see references/by-hand.md"
+  note "built $archive"
+  for skill in "$dir"/skills/*/; do
+    [ -f "${skill}SKILL.md" ] || continue
+    skill="$(basename "$skill")"
+    rm -f "$OUT/$skill.zip"
+    make_zip "$OUT/$skill.zip" "$dir/skills" "$skill" && [ -s "$OUT/$skill.zip" ] \
+      || die "couldn't build $skill.zip. Build the ZIP files by hand: see references/by-hand.md"
+    note "built $skill.zip"
+  done
+  note "ZIPS $OUT"
+}
+
 case "$cmd" in
   setup)      do_setup ;;
   add-plugin) do_add_plugin ;;
@@ -751,5 +983,6 @@ case "$cmd" in
   copy)       do_copy ;;
   changes)    do_changes ;;
   bump)       do_bump ${1+"$@"} ;;
+  zips)       do_zips ${1+"$@"} ;;
   *)          die "unknown command '$cmd'" ;;
 esac
