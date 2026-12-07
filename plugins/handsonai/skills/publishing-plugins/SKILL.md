@@ -72,11 +72,12 @@ Copilot or Gemini get ZIP files of each release to upload instead."
 
 1. **Find the source repository yourself.** Start from the folder you're working in. It's the source
    repository if it has skills in `.claude/skills` or `.agents/skills` (folders, each holding a
-   `SKILL.md`) or agents in `.claude/agents`. If not, look one level down in its folders. Play back what you found: "Your
-   source repository is **my-ai-work**. It has 6 skills (meeting-recap, proposal-writer, …) and 1
-   agent (research-helper). Is that the right one?" Treat a vague yes ("it's my AI folder") as yes
-   once you've named its skills back to them. If you can't find it, ask: "What's the name of
-   the folder where you keep your skills? You can also drag it into this chat." Never ask for a path.
+   `SKILL.md`) or agents in `.claude/agents`. If not, look one level down in its folders. Play
+   back what you found: "Your source repository is **my-ai-work**. It has 6 skills
+   (meeting-recap, proposal-writer, …) and 1 agent (research-helper). Is that the right one?"
+   Treat a vague yes ("it's my AI folder") as yes once you've named its skills back to them. If
+   you can't find it, ask: "What's the name of the folder where you keep your skills? You can also
+   drag it into this chat." Never ask for a path.
 2. **The plugin repository.** First ask: "Do you already have a GitHub repository for your plugins?"
    If yes, find its folder on their computer the same way, run `setup` on it, and play back what it
    holds. If setup says nothing was changed because the repository lists a plugin this skill doesn't
