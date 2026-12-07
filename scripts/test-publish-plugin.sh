@@ -480,8 +480,10 @@ out="$(run zips --plugin-repo "$PLG" sales)"; zd="$(printf '%s\n' "$out" | sed -
 rm -rf "$zd"
 [ -z "$(git -C "$PLG" status --porcelain)" ] && ok || bad "building ZIPs changed the plugin repository"
 expect_contains "$(run zips --plugin-repo "$PLG" nobody)" "no plugin named nobody" "zips for an unknown plugin refused"
-# a zip tool that fails (Windows' store shortcut for python3) stops zips instead of reporting success
-FB="$TMP/fakebin"; mkdir -p "$FB"; printf '#!/bin/sh\necho "Python was not found"; exit 9009\n' > "$FB/python3"; chmod +x "$FB/python3"
+# a zip tool that fails (Windows' store shortcut for python3) stops zips instead of reporting success.
+# Stub python too, or the script's fallback to a real python on this machine builds the ZIPs anyway.
+FB="$TMP/fakebin"; mkdir -p "$FB"
+for p in python3 python; do printf '#!/bin/sh\necho "Python was not found"; exit 9009\n' > "$FB/$p"; chmod +x "$FB/$p"; done
 out="$(PATH="$FB:$PATH" PUBLISH_ZIP_TOOL=python run zips --plugin-repo "$PLG" sales --out "$TMP/zips-broken")"; code=$?
 [ "$code" != "0" ] && ok || bad "a failed ZIP build exited 0"
 expect_absent "$out" "ZIPS " "a failed ZIP build doesn't name a folder"
