@@ -61,6 +61,8 @@ Then ask which are must have (the first version is useless without them) and whi
 - *Why:* the early signal tells you you're on track; the real outcome is what the problem's cost gets measured against.
 - *Example:* for a clinic's referral form, early signal: "most referrals arrive through the form instead of email"; real outcome: "front-desk retyping drops from six hours a week to under one". For a weekly sales report, early signal: "managers open it before Monday's meeting"; real outcome: "no one asks finance for the numbers any more".
 
+If either the early signal or the real outcome is missing, ask once for the missing one; still missing, record "To find out: [it]". If the real outcome has no number, ask once for today's figure and a target ("Today it's about how many, and what would you want it to be?"), using the cost from question 1 where it fits. If they don't know, keep their words and add "To find out: today's figure and a target for [the outcome]."
+
 **7. What could get in the way**
 "What could get in the way? Think about people, money, rules you must follow, or something you're assuming is true but haven't checked."
 - *Example:* "staff may keep using email out of habit"; "we're assuming customers will check a page rather than call."
@@ -71,7 +73,7 @@ Then ask which are must have (the first version is useless without them) and whi
 
 ### Phase 3 — The brief
 
-Draft the brief from `references/vision-brief-template.md`, in its section order, in the leader's own words where possible. Before showing it, check it: no technical words, nothing about how the app will be built, platforms, tools or data storage, no time estimates, every "not sure" listed as something to find out, every suggestion they didn't accept left out.
+Draft the brief from `references/vision-brief-template.md`, in its section order, in the leader's own words where possible. Open it with **In one sentence**, which you write from their answers: for [who], who [the problem], this lets them [the outcome]. Keep it under 30 words, naming the main people and the one outcome that matters most; the sections below carry the rest. Before showing it, check it: no technical words, nothing about how the app will be built, platforms, tools or data storage, no time estimates, every "not sure" listed as something to find out, every suggestion they didn't accept left out, and the real outcome giving today's figure and a target (or listed as something to find out).
 
 Show the draft as readable text in the chat (headings and short paragraphs, never a code block or the raw file), then ask:
 
@@ -83,11 +85,13 @@ Refine until they say they're happy. If their answer shows a gap (no clear "who"
 
 Explain the two terms first, one sentence each: an **epic** is a major theme of work in the app; a **feature** is one buildable piece that's useful on its own.
 
-Propose two to four epics with features under each, one sentence per feature, written as what people can do. Check every feature against three tests before showing it:
+Propose two to four epics with features under each, one sentence per feature, written as what people can do, marked must have or nice to have. Check every feature against three tests before showing it:
 
-1. **Useful on its own:** someone gets value from it even if nothing else is built yet.
+1. **Useful on its own:** once it's built, together with the features listed before it in its epic, someone gets value from it. Order features so this holds. If two features are only useful as a pair, they're one feature: describe it from the person who gets the value ("Customers can reserve a plant, ready for them at pickup").
 2. **One sentence:** if it needs "and" to describe, it's probably two features.
 3. **A behaviour, not a part:** "Visitors can book a call" is a feature; "a booking button" is not.
+
+Then check the breakdown as a whole: every must-have capability in the brief is covered by at least one feature; every feature traces back to a capability; every epic holds at least two features (a lone feature joins the closest epic); and within each epic, must-have features come first.
 
 Show the breakdown and ask what to add, combine, split or move. Re-run the three tests on every change; iterate until every feature passes and they're happy.
 
@@ -99,16 +103,21 @@ If the whole vision is one feature, say so plainly ("This is small enough to be 
 
 **Check you can create issues**, without asking: `gh auth status`, then `gh repo view --json nameWithOwner,url`. If the GitHub CLI isn't installed or signed in, or this folder isn't a GitHub repository, say so in plain words ("I can't reach GitHub from here: [the plain reason, such as 'this folder isn't connected to a GitHub project' or 'GitHub isn't signed in on this computer']."), say the brief and breakdown are saved at [path], and offer that as the result: skip the rest of this phase.
 
-**Explain and ask.** Say in one line what an issue is: an item on the repository's list of work (the repository is the project's folder on GitHub), which people can discuss, assign and close. List every issue you'll create (each epic, labelled epic, and each feature under it, labelled feature), say each feature will sit under its epic and link back to the brief, and ask before creating any:
+**Look for issues already made**, without asking: `gh issue list --state open --search "[brief path] in:body" --json number,title`. If this brief already has issues, list them and offer to update them and add only what's missing, instead of creating them again.
 
-"Shall I create these [N] issues in [repository]?"
+**Check how this repository sorts issues**, without asking: `gh api graphql -f query='{ repository(owner:"OWNER", name:"REPO"){ issueTypes(first:25){ nodes{ name isEnabled } } } }'`. Features take the issue type **Feature** if it's listed and enabled; otherwise the label `feature`. Epics take an issue type named **Epic** if one is listed and enabled (none exists by default); otherwise the label `epic`.
 
-Create nothing until they say yes. On yes:
+**Explain and ask.** Say in one line what an issue is: an item on the repository's list of work (the repository is the project's folder on GitHub), which people can discuss, assign and close. Then, in the same message:
 
-1. **Labels.** `gh label list --limit 200`; create any missing one with `gh label create epic --description "A major theme of work" --color 5319E7` and `gh label create feature --description "One buildable piece, useful on its own" --color 0E8A16`. Use exactly `epic` and `feature`.
-2. **Epics.** One per epic: `gh issue create --title "[epic name]" --label epic --body-file [file]`. Body: one or two sentences on the theme, the names of the features it holds (GitHub lists them under the epic once they're linked), and a link to the brief.
-   `gh issue create` prints the new issue's link; its number is the last part of it.
-3. **Features.** One per feature, labelled `feature`, body: the one-sentence feature, whether it's must have or nice to have, and a link to the brief. Add each as a sub-issue of its epic. Check the current way first: if `gh issue create --help` lists `--parent`, use `gh issue create ... --parent [epic number]`. Otherwise create the issue, then link it through the REST API: `gh api repos/{owner}/{repo}/issues/[feature number] --jq .id` gives its id, and `gh api -X POST repos/{owner}/{repo}/issues/[epic number]/sub_issues -F sub_issue_id=[id]` links it (the id, not the number).
+- list every issue you'll create: each epic, then its features under it, must-haves first;
+- say each feature sits under its epic, links back to the brief, and the must-haves go into a "First version" milestone, so GitHub shows how far along the first version is;
+- show one must-have feature issue in full, as it will appear (title and body from `references/issue-bodies.md`, as readable text), naming its epic by name; say the issue numbers are filled in when they're created.
+
+Then ask: "Shall I create these [N] issues in [repository]?" Their changes to the sample apply to every issue; create nothing until they say yes. On yes:
+
+1. **Labels and milestone.** Create only what's needed and missing: the labels `epic` and `feature` (`gh label create epic --description "A major theme of work" --color 5319E7`, `gh label create feature --description "One buildable piece, useful on its own" --color 0E8A16`) where the issue type isn't used; and the milestone, if `gh api repos/{owner}/{repo}/milestones --jq '.[].title'` doesn't list it: `gh api repos/{owner}/{repo}/milestones -f title="First version" -f description="The must-have features from the vision brief"`.
+2. **Epics.** One per epic: `gh issue create --title "[theme]" --body-file [file]` plus `--type Epic` or `--label epic`. Body from `references/issue-bodies.md`. `gh issue create` prints the new issue's link; its number is the last part of it.
+3. **Features.** One per feature, must-haves first within each epic: `gh issue create --title "[feature sentence]" --body-file [file]` plus `--type Feature` or `--label feature`, and `--milestone "First version"` for must-haves. If setting the type is refused, use the label instead. Add each as a sub-issue of its epic. Check the current way first: if `gh issue create --help` lists `--parent`, add `--parent [epic number]`. Otherwise create the issue, then link it through the REST API: `gh api repos/{owner}/{repo}/issues/[feature number] --jq .id` gives its id, and `gh api -X POST repos/{owner}/{repo}/issues/[epic number]/sub_issues -F sub_issue_id=[id]` links it (the id, not the number).
 4. **Verify.** `gh api repos/{owner}/{repo}/issues/[epic number]/sub_issues --jq '.[].number'` lists each epic's features. If sub-issues fail, add a checklist of its features (`- [ ] #[number] [feature]`) to the end of the epic's existing body (read it with `gh issue view [epic] --json body`, then `gh issue edit [epic] --body-file`), and tell them: "Linking features under their epic didn't work here, so each epic lists its features as a checklist instead."
 
 **Link to the brief** as `[url from gh repo view]/blob/[current branch]/[path]`. If the current branch isn't the default one, tell them the links open on GitHub once the brief is saved there, and point to the main project once that branch is merged. After the issues are made, put the real issue numbers into the brief's Feature Breakdown. The links open only once the brief is on GitHub, so say so and ask once whether to save it there now. On yes, commit only the brief (message: "Add vision brief: [name]") and push the current branch; if the push is refused, say so in plain words and leave the brief saved in the folder.
@@ -129,7 +138,7 @@ With no issues (one feature, or GitHub unreachable), name the feature and the br
 ## Output
 
 - The vision brief, saved in the folder (the repository, when there is one), with its Feature Breakdown and recommended first feature.
-- With the leader's OK: one GitHub issue per epic (label `epic`) and per feature (label `feature`, a sub-issue of its epic, or listed in the epic's checklist), each linking to the brief.
+- With the leader's OK: one GitHub issue per epic (Epic type or label `epic`) and per feature (Feature type or label `feature`, a sub-issue of its epic, or listed in the epic's checklist), each standing on its own and linking to the brief; must-have features in the "First version" milestone.
 
 ## Guidelines
 
@@ -138,6 +147,7 @@ With no issues (one feature, or GitHub unreachable), name the feature and the br
 - Plain business words. Never say: API, database, backend, frontend, platform, framework, stack, deploy, integration, MVP, user story, acceptance criteria, sprint, PRD, spec. Say "the app", "people can…", "the first version".
 - Never name a build method, tool or AI product in the brief or the questions. The handoff is the only place a way of starting appears, and only as above.
 - Read `references/vision-brief-template.md` when drafting the brief in Phase 3, and again when filling in the breakdown in Phase 5.
+- Read `references/issue-bodies.md` in Phase 5, before showing the sample issue.
 
 ## Gotchas
 
@@ -147,3 +157,5 @@ With no issues (one feature, or GitHub unreachable), name the feature and the br
 - A suggestion you offered for a thin answer is not their answer until they accept it.
 - A pasted note may answer several questions at once: don't ask them again, but do confirm anything you're unsure you read correctly.
 - `gh issue create --parent` needs a recent GitHub CLI; always check `--help` before using it.
+- "Done when" drifts into how it works ("the form saves to the database"). Keep it to what people can see or do.
+- Issue types, not labels, are GitHub's built-in way to say what kind of issue something is; use a label only where the type isn't available.

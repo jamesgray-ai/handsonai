@@ -107,7 +107,7 @@ Steps 0 and 1 of the lifecycle are powered by two skills from the Hands-on AI pl
 
 **Command:** `/handsonai:writing-vision-briefs`
 
-**What it does:** Plans an app idea in one conversation, written for business leaders rather than developers. Claude asks business questions only, one at a time, and writes a vision brief in plain language: The Problem, Who Feels It, The Vision, Key Capabilities (must have / nice to have), What Success Looks Like (early signal / real outcome), and Risks and Open Questions. Nothing in the brief assumes how the app will be built. Then it breaks the vision into epics and features, creates them as GitHub issues, and recommends one feature to start with.
+**What it does:** Plans an app idea in one conversation, written for business leaders rather than developers. Claude asks business questions only, one at a time, and writes a vision brief in plain language, opening with the idea in one sentence: The Problem, Who Feels It, The Vision, Key Capabilities (must have / nice to have), What Success Looks Like (early signal / real outcome), and Risks and Open Questions. Nothing in the brief assumes how the app will be built. Then it breaks the vision into epics and features, creates them as GitHub issues, and recommends one feature to start with.
 
 **When to use it:** Use this when you have an idea for an app, tool or page and want to plan it before anything is built.
 
@@ -117,7 +117,7 @@ Steps 0 and 1 of the lifecycle are powered by two skills from the Hands-on AI pl
 2. **Questions** — the problem and what it costs, who has it, how it's handled now, the outcome, what people must be able to do, how you'll know it worked, and what could get in the way. "Not sure" is always fine: it's recorded as something to find out
 3. **The brief** — Claude shows the draft and asks whether someone who wasn't in the conversation could say what it's for, who it's for and how they'd know it worked, then refines it with you
 4. **Breakdown** — Claude explains epics (major themes of work) and features (one buildable piece, useful on its own) and proposes both. Every feature must be useful on its own, fit in one sentence, and be something people can do rather than a part ("Visitors can book a call", not "a booking button")
-5. **Save and issues** — Claude saves the brief in your repository, lists the issues it will create, and asks first. Epics are labelled `epic`; features are labelled `feature` and added as sub-issues of their epic; each links back to the brief
+5. **Save and issues** — Claude saves the brief in your repository, lists the issues it will create, shows you one in full, and asks first. Features use GitHub's Feature issue type (or a `feature` label where it isn't available) and sit as sub-issues under their epic; each one says why it matters, who it's for and how you'll know it's done, and links back to the brief. Must-have features go into a "First version" milestone
 6. **Handoff** — Claude recommends one first feature and suggests how to start it. If you have the Superpowers plugin, that's brainstorming the feature before building anything; either way, the pull request that builds it says `Closes #[issue number]`
 
 **How visions become features:**

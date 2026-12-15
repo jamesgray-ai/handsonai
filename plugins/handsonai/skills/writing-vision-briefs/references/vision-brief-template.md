@@ -9,6 +9,10 @@ Use these sections, in this order. Write in plain business language, in the lead
 **Date:** [date]
 **Owner:** [the leader's name or role]
 
+**In one sentence:** For [who], who [the problem], this lets them [the outcome].
+
+> *Example: "For the clinic's front desk and referring doctors, who lose hours and patients to retyped and lost referrals, this gets every referral into the diary the same day it arrives."*
+
 ## The Problem
 
 [What goes wrong today and what it costs: time, money, missed chances. Rough numbers are fine. If the cost isn't known, say so here and list it under Risks and Open Questions.]
@@ -44,7 +48,7 @@ Use these sections, in this order. Write in plain business language, in the lead
 ## What Success Looks Like
 
 - **Early signal:** [what you'd see soon after people start using it]
-- **Real outcome:** [the result that shows it was worth it, measured against the problem's cost]
+- **Real outcome:** [the result that shows it was worth it: today's figure and a target, measured against the problem's cost. No figure yet: list it under Risks and Open Questions]
 
 > *Example: Early signal: "Most referrals arrive through the new form instead of fax or email." Real outcome: "Retyping drops from six hours a week to under one, and no referral is lost in a month."*
 
@@ -59,12 +63,12 @@ Use these sections, in this order. Write in plain business language, in the lead
 
 ## Feature Breakdown
 
-[Added after the breakdown is agreed. Leave out the epic headings if the whole vision is one feature.]
+[Added after the breakdown is agreed. Leave out the epic headings if the whole vision is one feature. Each epic holds at least two features, must-haves first; every must-have capability above is covered by a feature. Must-haves go in the "First version" milestone.]
 
 ### Epic: [Name] (#[issue])
 
-- [ ] #[issue] [People can… one sentence]
-- [ ] #[issue] [People can… one sentence]
+- [ ] #[issue] [People can… one sentence] (must have)
+- [ ] #[issue] [People can… one sentence] (nice to have)
 
 > *Example: Epic: "Taking in referrals" (#1). Features: "#2 Referring doctors can send a referral through one form." "#3 The front desk can see every new referral in one list, newest first."*
 

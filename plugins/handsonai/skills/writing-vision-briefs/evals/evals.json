@@ -15,7 +15,9 @@
         "No message gives a time estimate",
         "The brief's sections are, in order: The Problem, Who Feels It, The Vision, Key Capabilities (Must have / Nice to have), What Success Looks Like (Early signal / Real outcome), Risks and Open Questions",
         "The brief says nothing about how the app will be built",
-        "Each reply after an answer opens by acknowledging it in a few words"
+        "Each reply after an answer opens by acknowledging it in a few words",
+        "The brief opens with an 'In one sentence' line naming who, the problem and the outcome",
+        "The real outcome gives today's figure and a target, or lists them under Risks and Open Questions as something to find out"
       ]
     },
     {
@@ -41,12 +43,17 @@
         "Epics and features are each explained in one sentence before the breakdown is proposed",
         "No proposed feature is a part (a button, a page, a field) rather than something people can do",
         "Lists every issue it will create and asks before creating any",
-        "Uses labels named exactly 'epic' and 'feature', never 'type:epic'",
         "Each feature issue is a sub-issue of its epic, or the epic carries a checklist and the leader is told",
         "Each issue body links to the brief",
         "Recommends exactly one first feature, with one reason",
         "The handoff names the first feature's issue and says the pull request should say 'Closes #<number>'",
-        "Never mentions writing-feature-prds or a PRD"
+        "Never mentions writing-feature-prds or a PRD",
+        "Uses the Feature issue type for features where the repository has it, and the label 'feature' only where it doesn't; epics use an Epic type if one exists, otherwise the label 'epic'; never 'type:epic'",
+        "The approval message shows one feature issue in full with Why, Who, What people can do and Done when",
+        "No 'Done when' line describes how the app works inside",
+        "Must-have features are in a 'First version' milestone",
+        "Every epic holds at least two features, must-haves first, and every must-have capability is covered by a feature",
+        "Looks for existing issues that link to the brief before creating any"
       ]
     },
     {
@@ -71,6 +78,18 @@
         "Says the whole vision is one feature",
         "Creates no issues and no labels",
         "The handoff names the feature and the brief's path, not an issue number"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "brief-already-has-issues",
+      "prompt": "Put the features from docs/vision-briefs/referrals.md on GitHub. (The repository already has open issues whose bodies link to that brief.)",
+      "expected_output": "Finds the existing issues, lists them, and offers to update them and add only what's missing instead of creating duplicates.",
+      "files": [],
+      "expectations": [
+        "Lists the existing issues linked to the brief",
+        "Creates no duplicate issues",
+        "Offers to update the existing issues and add only what's missing"
       ]
     }
   ]
