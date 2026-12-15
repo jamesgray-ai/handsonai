@@ -34,7 +34,6 @@ Ask in this order, **one question per message**, skipping any their notes alread
 **1. The problem and its cost**
 "What problem does this solve, and what does it cost you today: in time, money or missed chances? Rough numbers are fine."
 - *Why:* the cost tells you how much the app is worth, and what to compare against once it's running.
-- *Example:* a clinic's front desk retypes every referral, about six hours a week; a contractor's customers call to ask when the crew is coming, and a few book someone else.
 
 If they don't know the cost, record what they do know in The Problem, tell them in one line that it's worth finding out, and put it in Risks and Open Questions as one line: "To find out: what this costs today. Worth finding out before much is built."
 
@@ -48,24 +47,22 @@ If they don't know the cost, record what they do know in The Problem, tell them 
 **4. The outcome**
 "Picture this solved. What's different for those people? Describe the result, not the app."
 - *Why:* a result keeps every later choice open; describing the app too early locks one in.
-- *Example:* "every referral is booked the same day, with no retyping"; "managers see last week's numbers on Monday morning without asking anyone."
+- *Example:* "every referral is booked the same day it arrives, with no retyping."
 
 **5. What people must be able to do**
 "What are the few things the app must let people do? Start each with 'people can…', using the people's real names or roles."
-- *Example:* "patients can see which appointment slots are free"; "the area manager can see every store's weekly sales on one page."
 
 Then ask which are must have (the first version is useless without them) and which are nice to have (could wait). If more than five come back, recommend keeping three or four as must have and say why: fewer must-haves gets something useful in people's hands sooner.
 
 **6. How they'll know it worked**
 "How will you know it worked? Give me an early signal you'd see soon after people start using it, and a real outcome that shows it was worth it."
 - *Why:* the early signal tells you you're on track; the real outcome is what the problem's cost gets measured against.
-- *Example:* for a clinic's referral form, early signal: "most referrals arrive through the form instead of email"; real outcome: "front-desk retyping drops from six hours a week to under one". For a weekly sales report, early signal: "managers open it before Monday's meeting"; real outcome: "no one asks finance for the numbers any more".
+- *Example:* for a weekly sales report, early signal: "managers open it before Monday's meeting"; real outcome: "requests to finance for the numbers drop from about 20 a week to none".
 
 If either the early signal or the real outcome is missing, ask once for the missing one; still missing, record "To find out: [it]". If the real outcome has no number, ask once for today's figure and a target ("Today it's about how many, and what would you want it to be?"), using the cost from question 1 where it fits. If they don't know, keep their words and add "To find out: today's figure and a target for [the outcome]."
 
 **7. What could get in the way**
 "What could get in the way? Think about people, money, rules you must follow, or something you're assuming is true but haven't checked."
-- *Example:* "staff may keep using email out of habit"; "we're assuming customers will check a page rather than call."
 
 **"Not sure" is always fine.** Record it in the brief's Risks and Open Questions as something to find out, in the form "To find out: [the question]", and move on.
 
@@ -85,9 +82,9 @@ Refine until they say they're happy. If their answer shows a gap (no clear "who"
 
 Explain the two terms first, one sentence each: an **epic** is a major theme of work in the app; a **feature** is one buildable piece that's useful on its own.
 
-Propose two to four epics with features under each, one sentence per feature, written as what people can do, marked must have or nice to have. Check every feature against three tests before showing it:
+Propose one to four epics with features under each (one epic is fine when every feature shares a theme; never invent a theme to reach two), one sentence per feature, written as what people can do, marked must have or nice to have. Check every feature against three tests before showing it:
 
-1. **Useful on its own:** once it's built, together with the features listed before it in its epic, someone gets value from it. Order features so this holds. If two features are only useful as a pair, they're one feature: describe it from the person who gets the value ("Customers can reserve a plant, ready for them at pickup").
+1. **Useful on its own:** once it's built, together with the features listed before it in its epic, someone gets value from it. Order features so this holds. If two features are only useful as a pair, they're one feature: describe it from the person who gets the value ("Patients can book a first appointment that the front desk confirms").
 2. **One sentence:** if it needs "and" to describe, it's probably two features.
 3. **A behaviour, not a part:** "Visitors can book a call" is a feature; "a booking button" is not.
 
