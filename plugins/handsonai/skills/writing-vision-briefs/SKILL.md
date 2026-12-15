@@ -59,7 +59,7 @@ Then ask which are must have (the first version is useless without them) and whi
 - *Why* (with the first of the two): the early signal tells you you're on track; the real outcome is what the problem's cost gets measured against.
 - *Example:* for a weekly sales report, early signal: "managers open it before Monday's meeting"; real outcome: "requests to finance for the numbers drop from about 20 a week to none".
 
-If either is still missing, record "To find out: [it]". If the real outcome has no number, ask once for today's figure and a target ("Today it's about how many, and what would you want it to be?"), using the cost from question 1 where it fits. If they don't know, keep their words and add "To find out: today's figure and a target for [the outcome]."
+If either is still missing, record "To find out: [it]". If the real outcome has no number, ask once for what's missing of today's figure and a target ("Today it's about how many, and what would you want it to be?"). Take today's figure from the notes or earlier answers when they give it, without asking again. If they don't know, keep their words and add "To find out: today's figure and a target for [the outcome]."
 
 **7. What could get in the way**
 "What could get in the way? Think about people, money, rules you must follow, or something you're assuming is true but haven't checked."
