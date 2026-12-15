@@ -1,117 +1,63 @@
-# Vision Brief: [Name]
+# Vision Brief Template
+
+Use these sections, in this order. Write in plain business language, in the leader's own words where possible. Nothing about how the app will be built, which tools or platforms it uses, or how long anything takes. The two examples (a physiotherapy clinic's referrals) show the shape of the opening sentence and of a measurable outcome, not wording to copy.
+
+---
+
+# Vision Brief: [Short name]
 
 **Date:** [date]
-**Author:** [name]
-**Status:** Draft | Approved | Parked
+**Owner:** [the leader's name or role]
+
+**In one sentence:** For [who], who [the problem], this lets them [the outcome].
+
+> *Example: "For the clinic's front desk and referring doctors, who lose hours and patients to retyped and lost referrals, this gets every referral into the diary the same day it arrives."*
 
 ## The Problem
 
-[Name the pain, how often it occurs, and what it costs. Be specific — vague problems lead to vague solutions. Include rough numbers on frequency, people affected, and cost in time or money. If impact isn't yet quantified, note that explicitly as a validation signal.]
-
-> *Example: "40% of new clients abandon setup before completing their first project. Each dropout costs ~$2,400 in lost annual revenue and generates a support ticket that takes 45 minutes to resolve. At current volume, that's 30+ hours/month of reactive support and ~$86K/year walking out the door."*
+[What goes wrong today and what it costs: time, money, missed chances. Rough numbers are fine. If the cost isn't known, say so here and list it under Risks and Open Questions.]
 
 ## Who Feels It
 
-[Who specifically? Their role, situation, and how often they encounter this problem.]
-
-## Stakeholders
-
-[Who else has a stake in this beyond the primary user?]
-
-- **Decision maker:** [Who approves building this?]
-- **Reviewers:** [Who should weigh in on the approach?]
-- **Affected parties:** [Who's impacted by the change, even if not the primary user?]
-
-> *Example: "Decision maker — VP of Customer Success (owns onboarding KPIs). Reviewers — Product lead (design direction), Engineering lead (feasibility). Affected parties — Sales team (sets onboarding expectations during demos), Support team (handles current dropout tickets)."*
-
-## Current State
-
-[How is this handled today? Workarounds, tools, manual processes — even ugly ones. What works, what doesn't, and what the user tolerates but shouldn't have to.]
-
-## Alternatives Considered
-
-[What existing solutions, tools, or approaches were explored? Why won't they work? This section justifies building something new.]
-
-- **[Alternative 1]:** [What it is, what's missing or why it doesn't fit]
-- **[Alternative 2]:** [What it is, what's missing or why it doesn't fit]
-- **Why build:** [One-sentence justification for a custom solution]
-
-> *Example: "Considered Intercom product tours (too rigid — can't adapt to user context), a longer onboarding call with CSMs (doesn't scale past 50 clients/month), and a self-serve knowledge base (already exists, completion rate is 23%). Building custom because the core gap is contextual guidance that adapts to where each client is stuck, which none of the off-the-shelf tools support."*
-
-## Strategic Context
-
-[Why now? What's changed that makes this important today? What happens if nothing is built? Include any competitive pressure, growth triggers, or shifting user expectations that create urgency.]
+[The people or roles who have the problem, roughly how many, and how it shows up for them.]
 
 ## The Vision
 
-[Describe the changed reality — not a solution, but what the world looks like when the problem is solved. Focus on the human outcome.]
-
-> *Example: "New clients reach their first 'aha moment' within 24 hours of signing up, without needing to contact support. By day three, they feel confident enough to invite their team. The onboarding experience itself becomes a selling point — clients mention it in referrals."*
+[What's different once this is solved: the result for those people, not a description of the app.]
 
 ## Key Capabilities
 
-[Ordered by priority — must-haves first, nice-to-haves last. Write from the user's perspective: what can they do, not what the system does internally.]
+[What the app must let people do, each starting "people can…" with the real people or roles named.]
 
-> *Example: "Users can pick up exactly where they left off — the system remembers their context and surfaces the next meaningful action, not just the next step in a checklist. If they get stuck, contextual guidance appears based on what they're trying to accomplish, not a generic FAQ link."*
+**Must have** (the first version is useless without these)
 
-1. **Must have:** [capability]
-2. **Must have:** [capability]
-3. **Nice to have:** [capability]
+- [People] can [do something].
 
-## Inspiration
+**Nice to have** (could wait for a later version; leave this heading out if there are none)
 
-[Optional. Products, features, or experiences — even in a different domain — that capture something close to what you're imagining. Name what specifically you admire about them. Also note any anti-inspiration — products that do this badly and what you'd want to avoid.]
+- [People] can [do something].
 
 ## What Success Looks Like
 
-- **Early signal (1-2 weeks):** [first measurable sign this is working]
-- **Real outcome (1-3 months):** [the business result that justifies the investment]
+- **Early signal:** [what you'd see soon after people start using it]
+- **Real outcome:** [the result that shows it was worth it: today's figure and a target, measured against the problem's cost. No figure yet: list it under Risks and Open Questions]
 
-> *Example: "Early signal — setup completion rate moves from 60% to 85% within two weeks of launch, and the average time-to-first-project drops from 3 days to under 24 hours. Real outcome — onboarding-related support tickets drop by 50%, freeing ~20 hours/month of team capacity. First-30-day churn decreases by at least 15%, recovering an estimated $40K+ annually."*
+> *Example: Early signal: "Most referrals arrive through the new form instead of fax or email." Real outcome: "Retyping drops from six hours a week to under one, and no referral is lost in a month."*
 
-## Risks & Assumptions
+## Risks and Open Questions
 
-- **Key assumption:** [what must be true for this to work]
-- **Biggest risk:** [what could derail this]
+[What could get in the way, the assumptions not yet checked, and every "not sure" from the conversation as "To find out: …".]
 
-> *Example: "Key assumption — clients abandon setup because the process is confusing, not because they've lost interest in the product. If abandonment is actually a buyer's-remorse problem, a better onboarding flow won't move the needle. Biggest risk — our current analytics don't distinguish between 'confused and gave up' vs. 'decided this isn't for me.' We may need to instrument drop-off tracking before we can validate the assumption — which means the first milestone might be measurement, not a new feature."*
-
-## Dependencies
-
-[What needs to exist before this can be built? Include technical prerequisites (data sources, APIs, platforms), organizational prerequisites (approvals, budget, team availability), and dependencies on other features or projects.]
-
-- [Dependency 1]
-- [Dependency 2]
-
-> *Example: "Requires: (1) analytics instrumentation to distinguish drop-off reasons (currently missing), (2) API access to the existing onboarding flow to inject contextual guidance, (3) CS team buy-in to reduce manual onboarding calls as the new flow ramps up."*
-
-## Constraints & Context
-
-[Budget, timeline, tech stack, team size, existing tools, audience.]
-
-## Open Questions
-
-- [Unresolved decisions]
-
-## Future Considerations
-
-[Ideas that came up during discovery but are out of scope for this vision. Worth remembering for later — a parking lot so good ideas don't get lost.]
-
-- [Future idea 1]
-- [Future idea 2]
+- [Risk or assumption]
+- To find out: [question]
 
 ## Feature Breakdown
 
-*(Added in Phase 3 — omit for single-feature visions)*
+[Added after the breakdown is agreed. Leave out the epic headings if the whole vision is one feature. Each epic holds at least two features, must-haves first; every must-have capability above is covered by a feature. Must-haves go in the "First version" milestone.]
 
-### Epic 1: [Name] (issue #XX)
+### Epic: [Name] (#[issue])
 
-- [ ] Feature 1a: [one-sentence description]
-- [ ] Feature 1b: [one-sentence description]
+- [ ] #[issue] [People can… one sentence] (must have)
+- [ ] #[issue] [People can… one sentence] (nice to have)
 
-### Epic 2: [Name] (issue #XX)
-
-- [ ] Feature 2a: [one-sentence description]
-- [ ] Feature 2b: [one-sentence description]
-
-**Recommended starting feature:** [Name] — [reason and sequencing strategy]
+**Recommended first feature:** #[issue] [Name], because [it tests the riskiest assumption: name it / it's the smallest piece that proves the idea works].

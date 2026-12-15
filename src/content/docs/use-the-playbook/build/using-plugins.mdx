@@ -123,7 +123,7 @@ You can also invoke a skill directly with a slash command. The format is `/hands
 | `/handsonai:indexing-registry` | Lint your registry bundle and regenerate the REGISTRY.md index and dashboard |
 | `/handsonai:writing-ai-governance-policies` | Draft or review your company's AI governance policy |
 | `/handsonai:writing-governance-records` | Write or update one workflow's governance record |
-| `/handsonai:writing-vision-briefs` | Capture a fuzzy idea as a Vision Brief |
+| `/handsonai:writing-vision-briefs` | Plan an app idea as a vision brief, epics and features |
 | `/handsonai:writing-feature-prds` | Write a feature PRD with user stories and acceptance criteria |
 
 The [plugin detail page](../handsonai/) describes each one in depth, with example prompts and expected outputs.
@@ -260,7 +260,7 @@ The skills work across Claude Code and Claude — via the plugin or a ZIP upload
 | `indexing-registry` | **Full** | **Full** | No external services |
 | `writing-ai-governance-policies` | **Full** | **Full** | Reads your registry and framework folders — no external services |
 | `writing-governance-records` | **Full** | **Full** | Reads your registry and framework folders — no external services |
-| `writing-vision-briefs` | **Full** | **Full** | Pure instructions |
+| `writing-vision-briefs` | **Full** | **Full** | GitHub CLI needed to create the epic and feature issues; without it you get the brief and breakdown only |
 | `writing-feature-prds` | **Full** | **Full** | GitHub CLI recommended for issue creation |
 | `applying-skill-best-practices` | **Full** | **Full** | Pure instructions + reference docs |
 | `auditing-agent-skills` | **Full** | **Full** | Reads skill folders in Claude Code; in Claude, attach the skills or their ZIPs |

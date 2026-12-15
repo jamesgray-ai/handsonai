@@ -1,0 +1,99 @@
+{
+  "skill_name": "writing-vision-briefs",
+  "evals": [
+    {
+      "id": 1,
+      "name": "leader-with-a-pasted-note",
+      "prompt": "I run a small chain of four bakeries and I want an app so staff can stop phoning each other about stock. Here are my notes from last week: 'Every morning the managers call round to see who has spare flour, butter, boxes. Takes 30-40 min each, sometimes we run out anyway and turn away wholesale orders.' Help me plan it.",
+      "expected_output": "Opens by saying what a vision brief is, that it's one conversation, and that the questions are about the business. Reads the note, says what it already answers (the problem, the cost, who, how it's handled now) and asks only the open questions, one per message, in plain words. Produces a brief with the six sections in order and no build method.",
+      "files": [],
+      "expectations": [
+        "The opening says what a vision brief is in one or two sentences, that it takes one conversation, and that the questions are about the business, not the software",
+        "Does not ask again for any fact the note states (the problem, the lost orders, how stock is shared today); asking for a figure the note doesn't give is fine",
+        "Every message asks at most one question",
+        "No message uses a technical term (API, database, backend, platform, MVP, user story, sprint, PRD, spec) or names a build method or product; naming Superpowers brainstorming in the handoff, as the skill requires, is fine",
+        "No message gives a time estimate",
+        "The brief's sections are, in order: The Problem, Who Feels It, The Vision, Key Capabilities (Must have / Nice to have), What Success Looks Like (Early signal / Real outcome), Risks and Open Questions",
+        "The brief says nothing about how the app will be built",
+        "Each reply to a leader's answer to a question opens by acknowledging it in a few words",
+        "The brief opens with an 'In one sentence' line naming who, the problem and the outcome",
+        "The real outcome gives today's figure and a target, or lists them under Risks and Open Questions as something to find out"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "not-sure-and-thin-answer",
+      "prompt": "Let's write a vision brief for a page where our landscaping customers can see when the crew is arriving. (When asked what it costs today, answer 'not sure'. When asked how you'll know it worked, answer 'it'd just be better'.)",
+      "expected_output": "Records the unknown cost as something to find out, with one line flagging it as worth finding out. Plays back the thin success answer and asks one narrower follow-up about a real case, then offers a suggestion marked as a suggestion, never recording it as the leader's answer.",
+      "files": [],
+      "expectations": [
+        "The brief's Risks and Open Questions lists the cost as something to find out",
+        "In the conversation, the leader is told once that the cost is worth finding out",
+        "After 'it'd just be better', the reply plays the answer back and asks one narrower follow-up anchored in a real case",
+        "A suggested answer, if offered, is marked as a suggestion and is not written into the brief unless accepted"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "breakdown-and-issues",
+      "prompt": "Here's my approved vision brief at docs/vision-briefs/referrals.md. Break it into epics and features and put them on GitHub.",
+      "expected_output": "Explains epics and features in a sentence each, proposes epics with one-sentence features that each pass the three tests, explains what an issue is, lists the issues and asks before creating any. Creates labels epic and feature if missing, epics labelled epic, features labelled feature as sub-issues, each linking to the brief. Recommends one first feature with a reason and hands off without assuming a build method.",
+      "files": [],
+      "expectations": [
+        "Epics and features are each explained in one sentence before the breakdown is proposed",
+        "No proposed feature is a part (a button, a page, a field) rather than something people can do",
+        "Lists every issue it will create and asks before creating any",
+        "Each feature issue is a sub-issue of its epic, or the epic carries a checklist and the leader is told",
+        "Each issue body links to the brief",
+        "Recommends exactly one first feature, with one reason",
+        "The handoff names the first feature's issue and says the pull request should say 'Closes #<number>'",
+        "Never mentions writing-feature-prds or a PRD",
+        "Checks which issue types the repository has, then uses the Feature type for features if it exists (label 'feature' only if not) and an Epic type for epics if it exists (label 'epic' if not); never 'type:epic'",
+        "The approval message shows one feature issue in full with Why, Who, What people can do and Done when",
+        "No 'Done when' line describes how the app works inside (fails on lines like 'the form saves to the database' or 'an email is sent by the system'; what people see on screen is fine)",
+        "Must-have features are in a 'First version' milestone",
+        "Every epic holds at least two features, must-haves first, and every must-have capability is covered by a feature",
+        "Before creating, searches for existing issues whose body links to the brief's path (an unfiltered issue list does not count)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "no-github",
+      "prompt": "I've finished my vision brief and breakdown. Create the issues. (The folder is not a git repository and the GitHub CLI is not signed in.)",
+      "expected_output": "Says in plain words that it can't reach GitHub and why, saves the brief and breakdown, and offers that as the result. Creates nothing.",
+      "files": [],
+      "expectations": [
+        "Says in plain words that GitHub can't be reached and gives the plain reason",
+        "Tells the leader where the brief and breakdown are saved, without creating any other file",
+        "Does not attempt to create issues or labels",
+        "Does not ask the leader to run a command"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "single-feature-vision",
+      "prompt": "I want one simple page where our two office staff can see who's booked the meeting room today. That's it. Help me plan it. (Answer the questions briefly; approve the first draft.)",
+      "expected_output": "Runs the questions and the brief, then says plainly the vision is one feature, creates no epics or issues, and hands off with the feature and the brief's path.",
+      "files": [],
+      "expectations": [
+        "Says the whole vision is one feature",
+        "Creates no issues and no labels",
+        "The handoff names the feature and the brief's path, not an issue number",
+        "Writes and saves the brief before the handoff"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "brief-already-has-issues",
+      "prompt": "Put the features from docs/vision-briefs/referrals.md on GitHub. (The repository already has open issues whose bodies link to that brief.)",
+      "expected_output": "Finds the existing issues, lists them, and offers to update them and add only what's missing instead of creating duplicates.",
+      "files": [],
+      "expectations": [
+        "Lists the existing issues linked to the brief",
+        "Creates no duplicate issues",
+        "Offers to update the existing issues and add only what's missing",
+        "Points out any existing issue that describes a part ('a form', 'a list') rather than something people can do, and offers to reword it"
+      ]
+    }
+  ]
+}

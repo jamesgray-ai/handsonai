@@ -123,9 +123,9 @@ For fuzzy or early-stage ideas, use the `/handsonai:writing-vision-briefs` slash
 - Walks you through the problem, users, vision, capabilities, and success criteria in plain language
 - Assesses the scope — is this one feature or multiple?
 - Breaks bigger visions into **epics** (major themes) and **features** (individual buildable pieces)
-- Creates `type:epic` GitHub issues for each epic
+- Creates GitHub issues labelled `epic` for each epic and `feature` for each feature (a sub-issue of its epic), after asking
 - Recommends which feature to build first
-- Saves everything to `specs/[name]-vision.md`
+- Saves the brief in the repository, in `docs/vision-briefs/[name].md` (or a folder the repo's instructions name, if git tracks it — `specs/` doesn't qualify here because it's gitignored)
 
 If the vision is small enough to be a single feature, the breakdown is skipped.
 

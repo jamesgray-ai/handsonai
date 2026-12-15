@@ -100,4 +100,4 @@ A coding agent has guardrails to prevent generating insecure code:
 - Anthropic — [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (December 19, 2024) — guardrails "where one model instance processes user queries while another screens them for inappropriate content or requests"
 - OpenAI — [A practical guide to building agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) (PDF, April 2025) — layered guardrails
 - OWASP Gen AI Security Project — [2025 Top 10 Risk & Mitigations for LLMs and Gen AI Apps](https://genai.owasp.org/llm-top-10/) (accessed 2026-10-24) — including prompt injection and excessive agency
-- Guardrails AI — [guardrailsai.com](https://guardrailsai.com/) (accessed 2026-10-24) — a framework for adding guardrails to LLM applications
+- Guardrails AI — [github.com/guardrails-ai/guardrails](https://github.com/guardrails-ai/guardrails) (accessed 2026-12-15; guardrailsai.com returned 404) — a framework for adding guardrails to LLM applications

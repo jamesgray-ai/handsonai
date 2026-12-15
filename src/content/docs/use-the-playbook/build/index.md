@@ -62,7 +62,7 @@ For turning ideas into shippable feature specs before you write code.
 
 | Component | What it does |
 |---|---|
-| `writing-vision-briefs` skill | Capture a fuzzy idea as a structured Vision Brief before writing a PRD |
+| `writing-vision-briefs` skill | Plan an app idea as a vision brief, then break it into epics and features tracked as GitHub issues |
 | `writing-feature-prds` skill | Create a PRD with user stories, acceptance criteria, and a GitHub issue |
 
 #### Building Skills — 3 skills
