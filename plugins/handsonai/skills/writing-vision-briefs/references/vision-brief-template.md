@@ -33,7 +33,7 @@ Use these sections, in this order. Write in plain business language, in the lead
 
 - [People] can [do something].
 
-**Nice to have** (could wait for a later version)
+**Nice to have** (could wait for a later version; leave this heading out if there are none)
 
 - [People] can [do something].
 

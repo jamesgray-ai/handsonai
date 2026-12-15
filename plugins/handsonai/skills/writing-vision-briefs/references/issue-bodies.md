@@ -24,7 +24,7 @@ From the vision brief: [link]
 
 > *Example, Done when:* "A doctor's office can send a referral without phoning or faxing." "The front desk sees the new referral without retyping anything."
 
-"Done when" lines describe what people can see or do, never how it works inside. Draft them from the feature, the capability it covers, and What Success Looks Like; the leader approves them with the sample issue.
+"Done when" lines describe what people can see or do, never how it works inside. Draft them from the feature and the capability it covers; each line is about this feature alone, never the whole project's goal (that belongs to the brief). The leader approves every feature's lines in the approval message.
 
 ## Epic issue
 
