@@ -57,7 +57,7 @@ No plugin support on your platform (Claude Free, ChatGPT Free/Go, Gemini, Cursor
 
 | Skill | Description |
 |-------|-------------|
-| `writing-vision-briefs` | Capture a fuzzy idea as a structured Vision Brief before writing a PRD |
+| `writing-vision-briefs` | Plan an app idea as a vision brief, then break it into epics and features tracked as GitHub issues |
 | `writing-feature-prds` | Create a PRD with user stories, acceptance criteria, and a GitHub issue |
 
 ### Skills — Building Skills

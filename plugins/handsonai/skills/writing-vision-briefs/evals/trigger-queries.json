@@ -1,0 +1,12 @@
+[
+  {"query": "I have an idea for an app for my team. Can you help me plan it before we build anything?", "should_trigger": true},
+  {"query": "write a vision brief for a customer booking page", "should_trigger": true},
+  {"query": "We keep losing referrals. I want some kind of tool to fix it but I don't know where to start.", "should_trigger": true},
+  {"query": "Help me turn this idea into a vision, epics and features", "should_trigger": true},
+  {"query": "break my app idea into epics and features and put them on GitHub", "should_trigger": true},
+  {"query": "Deconstruct my weekly status report workflow", "should_trigger": false},
+  {"query": "Plan the implementation of issue #12 in this codebase", "should_trigger": false},
+  {"query": "Write a governance record for my client onboarding workflow", "should_trigger": false},
+  {"query": "Fix the failing test in the booking form", "should_trigger": false},
+  {"query": "Which of my workflows are worth applying AI to?", "should_trigger": false}
+]

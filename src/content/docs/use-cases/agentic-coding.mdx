@@ -99,7 +99,7 @@ The key handoff: Step 0 produces a Vision Brief and breaks it into features → 
 
 ### Skills
 
-Steps 0 and 1 of the lifecycle are powered by two skills from the Agentic Coding plugin.
+Steps 0 and 1 of the lifecycle are powered by two skills from the Hands-on AI plugin.
 
 ---
 
@@ -107,48 +107,39 @@ Steps 0 and 1 of the lifecycle are powered by two skills from the Agentic Coding
 
 **Command:** `/handsonai:writing-vision-briefs`
 
-**What it does:** Guides you through capturing a fuzzy idea as a structured Vision Brief — a business-focused artifact that clarifies the problem, users, vision, capabilities, and success criteria in plain language. Then assesses the scope of your vision and breaks it into buildable features, so you know exactly what to build first.
+**What it does:** Plans an app idea in one conversation, written for business leaders rather than developers. Claude asks business questions only, one at a time, and writes a vision brief in plain language: The Problem, Who Feels It, The Vision, Key Capabilities (must have / nice to have), What Success Looks Like (early signal / real outcome), and Risks and Open Questions. Nothing in the brief assumes how the app will be built. Then it breaks the vision into epics and features, creates them as GitHub issues, and recommends one feature to start with.
 
-**When to use it:** Use this when you have an early-stage idea that isn't ready for a full spec. If you're not sure what you want to build, or you need help articulating the problem and desired outcome, start here before writing a PRD.
+**When to use it:** Use this when you have an idea for an app, tool or page and want to plan it before anything is built.
 
 **How it works:**
 
-1. **Discover** — Claude asks six questions one at a time: What's the problem? Who feels it? What does the ideal outcome look like? What must the solution do? How will you know it's working? What constraints exist? Multiple-choice options are offered where possible to reduce cognitive load
-2. **Refine** — Claude presents the draft Vision Brief and iterates with you until it captures the idea accurately
-3. **Scope** — Claude assesses the size of your vision. A big idea might contain multiple features that need to be built separately. Claude breaks the vision into **epics** (major themes) and **features** (individual buildable pieces), creates GitHub issues to track each epic, and recommends which feature to build first
-4. **Handoff** — Claude saves the brief (with the feature breakdown) to `specs/[name]-vision.md` and tells you to run `/handsonai:writing-feature-prds` for your first feature
+1. **Start** — Claude says what a vision brief is and asks whether you already have anything written (notes, an email, a slide). If you do, it reads it and asks only what it doesn't answer
+2. **Questions** — the problem and what it costs, who has it, how it's handled now, the outcome, what people must be able to do, how you'll know it worked, and what could get in the way. "Not sure" is always fine: it's recorded as something to find out
+3. **The brief** — Claude shows the draft and asks whether someone who wasn't in the conversation could say what it's for, who it's for and how they'd know it worked, then refines it with you
+4. **Breakdown** — Claude explains epics (major themes of work) and features (one buildable piece, useful on its own) and proposes both. Every feature must be useful on its own, fit in one sentence, and be something people can do rather than a part ("Visitors can book a call", not "a booking button")
+5. **Save and issues** — Claude saves the brief in your repository, lists the issues it will create, and asks first. Epics are labelled `epic`; features are labelled `feature` and added as sub-issues of their epic; each links back to the brief
+6. **Handoff** — Claude recommends one first feature and suggests how to start it. If you have the Superpowers plugin, that's brainstorming the feature before building anything; either way, the pull request that builds it says `Closes #[issue number]`
 
 **How visions become features:**
 
-A vision can be big — "modernize our onboarding" might contain several features. This skill breaks it down so you can build one piece at a time:
-
 ```
-Your Vision ("Modernize customer onboarding")
-  ├── Epic 1: Self-Service Signup (GitHub issue #10)
-  │     ├── Feature: Email verification step     ← build this first
-  │     ├── Feature: Profile setup wizard
-  │     └── Feature: Welcome tutorial
-  └── Epic 2: Admin Dashboard (GitHub issue #11)
-        ├── Feature: User activity feed
-        └── Feature: Onboarding progress tracker
+Your Vision ("Customers can reserve plants for pickup")
+  ├── Epic: Reserving plants (issue #1)
+  │     ├── Feature: Customers can see what's in stock at their centre   ← start here
+  │     └── Feature: Customers can reserve a plant for pickup
+  └── Epic: Running the day (issue #4)
+        └── Feature: Staff can see today's reservations
 ```
 
-Each **feature** becomes its own PRD in Step 1. You build and ship one feature at a time. If your vision is small enough to be a single feature, Claude skips the breakdown and moves straight to the handoff.
+If your vision is small enough to be a single feature, Claude says so and skips the issues.
 
 **Example prompts:**
 
-    "I have an idea for improving how we onboard new customers"
-    → Discovers the vision, breaks it into epics and features, recommends where to start
+    "I have an idea for an app so customers can book their own appointments"
+    "Help me plan a tool so my managers stop phoning each other about stock"
+    "Write a vision brief, epics and features for this idea: [paste your notes]"
 
-    "I'm thinking about adding some kind of notification system"
-    → Asks clarifying questions, scopes the work, identifies individual features
-
-    "What if we could let users customize their dashboard?"
-    → Captures the vision — if it's small enough, skips breakdown and hands off directly
-
-**What you'll get:** A Vision Brief at `specs/[name]-vision.md` with a clear problem statement, user description, vision, key capabilities, success criteria, constraints, and a feature breakdown showing exactly what to build and in what order.
-
-**Next step:** Run `/handsonai:writing-feature-prds` for your first feature and tell Claude which feature from the breakdown you're starting with. Claude will pull context from the Vision Brief and scope the PRD to that one feature — so you go from idea to spec without repeating yourself.
+**What you'll get:** A vision brief in your repository with its feature breakdown, GitHub issues for each epic and feature, and one recommended first feature.
 
 **Platform compatibility:** Claude Code &#10003;
 
@@ -233,7 +224,7 @@ For fuzzy or early-stage ideas, use the `/handsonai:writing-vision-briefs` slash
 - Walks you through the problem, users, vision, capabilities, and success criteria in plain language
 - Assesses the scope — is this one feature or multiple?
 - Breaks bigger visions into **epics** (major themes) and **features** (individual buildable pieces)
-- Creates `type:epic` GitHub issues for each epic
+- Creates GitHub issues labelled `epic` for each epic and `feature` for each feature (a sub-issue of its epic), after asking
 - Recommends which feature to build first
 - Saves everything to `specs/[name]-vision.md`
 
