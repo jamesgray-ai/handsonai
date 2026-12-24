@@ -88,3 +88,7 @@ jobs:
       - name: Registry compose and lint tests
         if: ${{ !cancelled() }}
         run: bash scripts/test-compose-registry.sh
+
+      - name: Release words (website and Slack text)
+        if: ${{ !cancelled() }}
+        run: node --test scripts/test-release-words.mjs
