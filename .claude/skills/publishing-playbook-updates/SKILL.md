@@ -34,7 +34,7 @@ Draft a curated changelog entry from recent git history, get approval, publish i
 
    Group changes by category:
    - **New Content** — New pages added to `src/content/docs/`
-   - **Plugins** — Changes to `plugins/` or `.claude/skills/` or `.claude/agents/`
+   - **Plugins** — Changes to `plugins/`, other than `plugins/handsonai/`: `releasing-the-plugin` announces those on jamesgray.ai and in Slack, and a second post here would repeat them
    - **Platform Updates** — Changes to `src/content/docs/platforms/`
    - **Builder Setup** — Changes to `src/content/docs/builder-setup/`
    - **Courses** — Changes to `src/content/docs/courses/`
